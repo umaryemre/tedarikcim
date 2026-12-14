@@ -27,7 +27,7 @@ Fazların genel listesi ve sırası [PLAN.md](PLAN.md) dosyasının 5. bölümü
 | Faz | Bittiğinde | Durum |
 |---|---|---|
 | [Faz 0 – Kurulum ve belgeler](faz-0.md) | Belgeler GitHub'da, boş uygulama derlenir | Tamamlandı |
-| [Faz 1 – Teknik altyapı](faz-1.md) | Denetimler yerelde ve GitHub'da geçer | Başlamadı |
+| [Faz 1 – Teknik altyapı](faz-1.md) | Denetimler yerelde ve GitHub'da geçer | Tamamlandı |
 | [Faz 2 – Veri modeli ve yetki](faz-2.md) | Yetki testleri geçer | Başlamadı |
 | [Faz 3 – Kimlik, profil ve doğrulama](faz-3.md) | Dört rolle giriş yapılır | Başlamadı |
 | [Faz 4 – Akış ve ilanlar](faz-4.md) | İlan açılır, doğru kişilere görünür | Başlamadı |
