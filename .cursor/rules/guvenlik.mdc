@@ -1,0 +1,53 @@
+---
+description: Güvenlik kuralları - RLS, yetki, girdi doğrulama, dosya yükleme, gizli anahtarlar, hız sınırı, yapay zekâ girdileri
+globs: src/**/*.ts,src/**/*.tsx,supabase/**/*.sql,next.config.ts
+alwaysApply: true
+---
+
+# Güvenlik
+
+## Yetki ve RLS
+- Her tabloda RLS açılır. Kuralı olmayan tablo içeren geçiş (migration) birleştirilmez.
+- Okuma, ekleme, güncelleme ve silme kuralları ayrı ayrı yazılır; `using (true)` yalnızca gerçekten herkese açık veride kullanılır.
+- Her sunucu işlemi (server action, route handler) önce oturumu, sonra rolü, sonra kaydın sahipliğini denetler.
+- Düğmeyi gizlemek yetki kontrolü değildir.
+- Rol, doğrulanmışlık ve sahiplik bilgisi istemciden gelen değerden değil, veritabanından okunur.
+- `security definer` işlevlerde `search_path` sabitlenir ve çağıranın yetkisi işlevin içinde denetlenir.
+
+## Girdi doğrulama
+- Her form, sunucu işlemi, adres parametresi ve dış servis yanıtı Zod şemasından geçer.
+- Aynı şema istemcide ve sunucuda kullanılır; sunucudaki kontrol her zaman çalışır.
+- Metinlerde en fazla uzunluk, sayılarda alt ve üst sınır bulunur.
+- `dangerouslySetInnerHTML` kullanılmaz; kullanıcı metni düz metin olarak basılır.
+- SQL metin birleştirerek kurulmaz; parametreli sorgu ya da Supabase istemcisi kullanılır.
+- Yönlendirme adresi kullanıcıdan geliyorsa yalnızca site içi yollar kabul edilir.
+
+## Dosyalar
+- Vergi levhası ve dekont özel depoda tutulur; en fazla 5 dakika geçerli imzalı bağlantıyla açılır.
+- İzinli türler: PDF, JPG, PNG. En fazla 5 MB. Tür, uzantıya değil dosya içeriğine bakılarak denetlenir.
+- Dosya adı sunucuda üretilir; kullanıcının verdiği ad yol olarak kullanılmaz.
+
+## Gizli anahtarlar
+- Anahtarlar yalnızca `.env*` dosyalarındadır ve depoya girmez. `.env.example` yalnızca değişken adlarını taşır.
+- `NEXT_PUBLIC_` öneki yalnızca tarayıcının görmesinde sakınca olmayan değerlere verilir.
+- Supabase yönetici anahtarı ve Claude API anahtarı yalnızca sunucuda çalışan dosyalarda okunur.
+- Hata mesajına ve günlüğe anahtar, parola, vergi numarası ya da IBAN yazılmaz.
+
+## Hız sınırı
+- Giriş, kayıt, parola sıfırlama, gönderi açma, mesaj ve yapay zekâ uçlarında sınır vardır.
+- Yapay zekâda ayrıca kullanıcı başına günlük kota uygulanır.
+
+## Yapay zekâ
+- Kullanıcı metni modele veri olarak gönderilir, talimatlardan açıkça ayrılır.
+- Modelin veritabanına yazma yetkisi yoktur; ürettiği öneriyi kullanıcı onaylar.
+- Model çıktısı da güvenilmez girdidir: Zod ile doğrulanır, düz metin olarak basılır.
+
+## İşlem kaydı
+- Yönetici kararları, rol değişiklikleri ve anlaşma durum geçişleri `islem_kaydi` ya da `anlasma_olaylari` tablosuna yazılır.
+- Bu tablolarda güncelleme ve silme kapalıdır.
+
+## Bitirmeden önce
+- [ ] Yetkisiz kullanıcı ve oturumsuz ziyaretçiyle denendi
+- [ ] Başkasının kayıt kimliğiyle istek gönderilip reddedildiği görüldü
+- [ ] Yeni tabloda RLS açık ve kuralları yazılı
+- [ ] Farkta (diff) gizli anahtar yok

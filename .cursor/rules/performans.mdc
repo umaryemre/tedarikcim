@@ -1,0 +1,44 @@
+---
+description: Performans ve hız kuralları - sayfalama, dizinler, sunucu bileşenleri, önbellek, görseller, yapay zekâ yanıtları
+globs: src/**/*.ts,src/**/*.tsx,supabase/**/*.sql,next.config.ts
+alwaysApply: false
+---
+
+# Performans ve Hız
+
+## Hedefler
+- En büyük içerik (LCP) ≤ 2,5 sn, etkileşim gecikmesi (INP) ≤ 200 ms, düzen kayması (CLS) ≤ 0,1.
+- Liste sorguları örnek veriyle 200 ms'nin altında kalır.
+
+## Sunucu ve istemci
+- Bileşen varsayılan olarak sunucu bileşenidir. `"use client"` yalnızca durum, olay ya da tarayıcı API'si gerektiğinde ve ağacın en ucunda kullanılır.
+- Veri sunucuda çekilir; ilk görünüm için `useEffect` içinde istek atılmaz.
+- Birbirine bağlı olmayan sorgular `Promise.all` ile birlikte çalıştırılır.
+- Projede `cacheComponents` açıktır: isteğe özgü veri okuyan bölüm (oturum, çerez, kişisel liste) `<Suspense>` içine alınır, ortak veri `"use cache"` ile önbelleğe alınır.
+- Kullanıcıya özel veri ortak önbelleğe konmaz.
+
+## Veritabanı
+- Sınırsız liste sorgusu yazılmaz. Akış, mesaj ve kayıtlar imleç tabanlı sayfalanır (sayfa başına en fazla 50).
+- Filtre, sıralama, birleştirme ve RLS kuralında kullanılan sütunlara dizin eklenir.
+- Yalnızca gereken sütunlar seçilir; `select *` kullanılmaz.
+- Döngü içinde sorgu atılmaz (N+1); ilişkili veri tek sorguda alınır.
+- RLS içinde `auth.uid()` yerine `(select auth.uid())` yazılır.
+- Sık okunan toplamlar (puan ortalaması, iş sayısı) saklanır, her istekte hesaplanmaz.
+
+## Görseller ve paket boyutu
+- Görseller yüklemeden önce küçültülür (uzun kenar en fazla 1600 px) ve `next/image` ile `sizes` verilerek gösterilir.
+- Yeni paket eklemeden önce aynı iş platformun kendisiyle yapılabiliyor mu diye bakılır.
+- Ağır bileşenler yalnızca gerektiğinde `next/dynamic` ile yüklenir.
+
+## Anlık veri
+- Realtime yalnızca açık sohbet ve bildirim için kullanılır; sayfadan çıkınca abonelik kapatılır.
+
+## Yapay zekâ
+- Yanıtlar akış halinde gösterilir.
+- Vektör bir kez hesaplanıp saklanır, yalnızca metin değişince yenilenir.
+- Basit işte ucuz model kullanılır; model adı `.env` içindedir.
+
+## Bitirmeden önce
+- [ ] Yeni liste sayfalı ve sorgusunda dizin var
+- [ ] Gereksiz `"use client"` yok
+- [ ] `npm run build` çıktısında beklenmeyen dinamik sayfa yok
