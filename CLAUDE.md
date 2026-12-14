@@ -4,15 +4,15 @@ Alıcıyı üretici ve toptancıyla buluşturan Türkçe B2B platform. Next.js (
 
 ## Önce oku
 
-1. `docs/SOZLESME.md`: klasör düzeni, adlandırma, roller, tablolar, sayfa haritası
-2. `docs/roadmap/faz-N.md`: üzerinde çalışılan fazın görevleri ve kabul ölçütleri
-3. `docs/KOD_HARITASI.md`: hangi dosya ne işe yarar
+Üzerinde çalışılan fazın dosyasını aç: `docs/roadmap/faz-N.md`. Başındaki "Önce oku" satırı gereken belge ve bölümleri söyler; yalnızca onları oku.
 
-Kod tabanını baştan taramak yerine bu üç dosyayı kullan. Ana plan: `docs/roadmap/PLAN.md`.
+- Ana planı (`docs/roadmap/PLAN.md`), diğer faz dosyalarını ve eski oturum kayıtlarını açma.
+- Kod tabanını tarama; dosya yerleri `docs/KOD_HARITASI.md` içindedir. Yalnızca değiştireceğin dosyaları oku.
+- Uzun komut çıktısının sadece ilgili satırlarını al. Faz raporu en fazla 10 satırdır.
 
 ## Dört ilke
 
-Ayrıntılı kurallar `.cursor/rules/` altındadır; ilgili işe başlamadan önce dosyasını oku.
+Ayrıntılı kurallar `.cursor/rules/` altındadır; faz dosyasının gösterdiği kadarını oku.
 
 - **Güvenlik** (`guvenlik.mdc`): her tabloda RLS, yetki sunucuda, her girdi Zod ile, gizli anahtar depoya girmez
 - **Performans** (`performans.mdc`): sunucu bileşeni varsayılan, listeler sayfalı, sorgulanan alanda dizin

@@ -2,6 +2,8 @@
 
 **Dal:** `faz-5-arama-stok` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 4
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 İlanların aranıp filtrelenmesini ve toptancının kademeli fiyatlı ürün kataloğunu kurmak.

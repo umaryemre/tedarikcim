@@ -2,6 +2,8 @@
 
 **Dal:** `faz-9-puan-itiraz` · **Model / efor:** Opus / medium, sonunda Opus / high inceleme · **Önkoşul:** Faz 8
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Anlaşma durumları, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Tamamlanan işlerin karşılıklı puanlanmasını ve anlaşmazlıkların kayıtlara dayanarak çözülmesini sağlamak.

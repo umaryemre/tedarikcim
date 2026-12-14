@@ -4,11 +4,17 @@
 **BARTIN MESLEK YÜKSEKOKULU**
 **ELEKTRONİK VE OTOMASYON BÖLÜMÜ**
 
-**2026–2027 FİNAL PROJE DOSYASI**
+Yapay Zekâ Operatörlüğü / Robotik ve Yapay Zekâ Programı
+
+**2026 – 2027 EĞİTİM-ÖĞRETİM YILI**
+
+# FİNAL PROJE DOSYASI
+
+Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri Proje Künyesi ve Teslim Formu
 
 </div>
 
-| Alan | Bilgi |
+| Proje Künye Alanı | Proje Bilgileri |
 |---|---|
 | **Projenin Adı** | Tedarikçim |
 | **Projenin Konusu ve Amacı** | Alıcıları üretici ve toptancılarla buluşturan, talep açma, teklif karşılaştırma ve sipariş takibi sağlayan yapay zekâ destekli B2B web platformu. |
@@ -18,8 +24,8 @@
 | **Öğrencinin Adı Soyadı** | Yunus Emre Umar |
 | **Öğrenci Numarası / Program** | 25018921057 / Yapay Zekâ Operatörlüğü |
 | **Dersin Adı ve Kodu** | Yapay Zekâ ve Bulut Teknolojileri / YZP203 |
-| **Teslim Tarihi** | [öğrenci dolduracak] |
 | **Danışman Öğretim Elemanı** | Öğr. Gör. Celal DEMİR |
+| **Teslim Tarihi** | [teslim günü yazılacak] |
 
 ---
 

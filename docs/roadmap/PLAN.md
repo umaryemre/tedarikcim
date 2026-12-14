@@ -1,7 +1,7 @@
 # Tedarikçim — Ana Plan
 
 Ürettirmek isteyenle üreticiyi, toptancıyla perakendeciyi buluşturan B2B platform.
-Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/roadmap/faz-N.md`) bölünür.
+Bu dosya ana plandır. Her fazın ayrıntısı ayrı dosyadadır (`docs/roadmap/faz-N.md`).
 
 ---
 
@@ -34,7 +34,7 @@ Hız ve az kod için seçildi. Kesin sürüm numaraları Faz 0'da `npm view` ile
 | Katman | Seçim | Neden |
 |---|---|---|
 | Uygulama | Next.js (App Router) + TypeScript | Ön yüz ve sunucu tek projede |
-| Veritabanı, kimlik, dosya, anlık mesaj | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Dört ayrı işi hazır verir, satır düzeyi güvenlik (RLS) sunar |
+| Veritabanı, kimlik, dosya, anlık mesaj | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Beş ayrı işi hazır verir, satır düzeyi güvenlik (RLS) sunar |
 | Arayüz | Tailwind + shadcn/ui | Tasarım emeği gerektirmeden düzgün görünüm |
 | Doğrulama | Zod | Her form ve sunucu işleminde girdi kontrolü |
 | AI | Claude API (ucuz işler `claude-haiku-5-5`, parça ayırma `claude-sonnet-5-5`), model adı `.env` içinde | Maliyet kontrolü |
@@ -49,7 +49,7 @@ Hız ve az kod için seçildi. Kesin sürüm numaraları Faz 0'da `npm view` ile
 
 | Katman | Model | Görev |
 |---|---|---|
-| Beyin | Fable (bu oturum), hızlı mod **kapalı** | Faz dosyalarını yazar, oturumları başlatır, raporları okur, karar verir. Kod yazmaz, kod okumaz. |
+| Beyin | Fable (yönetici oturum), hızlı mod **kapalı** | Faz dosyalarını yazar, oturumları başlatır, raporları okur, karar verir. Kod yazmaz, kod okumaz. |
 | Faz oturumu | Opus 5.5, efor medium ya da high, hızlı mod **her zaman açık** | Her faz ayrı bir oturumda (sohbette) çalışır. Formun D-a maddesi tam olarak bunu istiyor. |
 | Alt ajan | Opus 5.5, faz oturumunun içinden, hızlı mod **açık** | Dosyaları çakışmayan parçalar paralel yürür. |
 
@@ -68,7 +68,7 @@ Hızlı mod notu: oturum başlatırken model ve efor seçilebiliyor, hızlı mod
 ### Token kuralları
 
 1. **Tek ortak bağlam dosyası:** `docs/SOZLESME.md` (en fazla ~200 satır): tablo listesi, sayfa haritası, klasör düzeni, adlandırma kuralları. Her oturum kod tabanını taramak yerine bunu okur.
-2. **Faz dosyası kendi başına yeter:** amaç, dokunulacak dosyalar, kabul ölçütleri, kapsam dışı. En fazla ~150 satır.
+2. **Faz dosyası kendi başına yeter:** amaç, dokunulacak dosyalar, kabul ölçütleri, kapsam dışı. En fazla 80 satır.
 3. **Kısa rapor:** her oturum en fazla 10 satır döner: değişen dosyalar, test ve build sonucu, açık sorular.
 4. **Beyin kod okumaz:** kontrol `git diff --stat`, test çıktısı ve build sonucuyla yapılır. Ayrıntılı inceleme gerekiyorsa Opus inceleme ajanına verilir.
 5. **Faz sonunda harita güncellenir:** `docs/KOD_HARITASI.md`. Sonraki faz yeniden keşif yapmaz.
@@ -139,7 +139,7 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 |---|---|
 | Kapak sayfası | Faz 0: `README.md` kapaktaki alanlarla birebir aynı doldurulur |
 | A – Proje dosyası | Faz 0: klasör düzeni, GitHub bağlantısı, belge yapısı |
-| B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 14'de güncellenir |
+| B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 14'te güncellenir |
 | C-a, C-c – Faz faz yol haritası | `docs/roadmap/faz-0.md` … `faz-16.md`, her biri yapılacaklar listesi biçiminde |
 | C-b – Teknoloji ve sürümler | `docs/TEKNOLOJILER.md` |
 | C-d – Dört ilke | `.cursor/rules/` altında dört dosya + her faz dosyasında ilgili bölüm |
@@ -152,18 +152,19 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 
 ---
 
-## 7. Başlamadan önce senden gerekenler
+## 7. Dış gereksinimler
 
-1. Teslim tarihi.
-2. GitHub hesabı (depo oradan açılacak) ve projenin duracağı klasör.
-3. Supabase ve Vercel hesabı (ücretsiz katman yeter).
-4. Claude API anahtarı (AI özellikleri için; küçük bir bakiye gerekir).
-5. Alan adı. Form F maddesi "alan adı yönlendirilmiş" diyor.
-6. Kapak sayfası bilgileri: ad soyad, numara, dersin adı ve kodu.
+| Gereksinim | Ne zaman | Durum |
+|---|---|---|
+| GitHub deposu | Faz 0 | Hazır |
+| Kapak bilgileri | Faz 0 | Hazır; teslim tarihi teslim günü yazılır |
+| Supabase ve Vercel hesabı (ücretsiz katman yeter) | Faz 16 | Bekliyor; o zamana kadar yerel Supabase kullanılır |
+| Claude API anahtarı | Faz 16 | Bekliyor; o zamana kadar sahte sağlayıcı kullanılır |
+| Alan adı | Faz 16 | Bekliyor |
 
 ## 8. Riskler
 
 - **Kapsam büyük.** Kurulumdan sonra 16 faz var. Süre sıkışırsa ilk kısılacaklar sırasıyla: üreticiye öneri (AI 4), parça bazlı teklif, mesaj maskeleme.
-- **Form canlı site istiyor.** "Canlıya almayacağız" dediysen bile E ve F maddeleri canlı sunucu, SSL ve alan adı arıyor; Faz 15 ve 16 bu yüzden planda.
+- **Form canlı site istiyor.** E ve F maddeleri canlı sunucu, SSL ve alan adı istiyor; Faz 15 ve 16 bu yüzden planda.
 - **Örnek veri.** Sistem boş görünmesin diye Faz 2'de örnek veri yüklenir; demoda bunun örnek olduğu söylenmeli.
 - **AI maliyeti.** Uçlarda hız sınırı ve kullanıcı başına günlük kota olacak.

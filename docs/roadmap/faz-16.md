@@ -2,6 +2,8 @@
 
 **Dal:** `faz-16-canli` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 15
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Roller · `.cursor/rules/` → `guvenlik.mdc`
+
 ## Amaç
 
 Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda açmak ve teslim dosyasını tamamlamak (formun F maddesi).

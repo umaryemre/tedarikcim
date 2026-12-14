@@ -2,6 +2,8 @@
 
 **Dal:** `faz-3-kimlik` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 2
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Klasör düzeni, Roller, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Kayıt, giriş, profil ve firma doğrulama akışını kurmak. Faz sonunda alıcı, üretici, toptancı ve yönetici hesaplarıyla giriş yapılabilir.

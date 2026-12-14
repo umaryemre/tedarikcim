@@ -2,6 +2,8 @@
 
 **Dal:** `faz-12-ai-eslestirme` · **Model / efor:** Opus / high · **Önkoşul:** Faz 11
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`
+
 ## Amaç
 
 Alıcıya ürününü üreten ya da benzerini satan firmaları, üreticiye de kendi işine uyan açık talepleri göstermek.
