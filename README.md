@@ -15,9 +15,9 @@
 | **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Claude API |
 | **Canlı Sunucu (Demo) URL** | [yayında eklenecek] |
 | **GitHub Kaynak Kod Linki** | https://github.com/umaryemre/tedarikcim |
-| **Öğrencinin Adı Soyadı** | [öğrenci dolduracak] |
-| **Öğrenci Numarası / Program** | [öğrenci dolduracak] |
-| **Dersin Adı ve Kodu** | [öğrenci dolduracak] |
+| **Öğrencinin Adı Soyadı** | Yunus Emre Umar |
+| **Öğrenci Numarası / Program** | 25018921057 / Yapay Zekâ Operatörlüğü |
+| **Dersin Adı ve Kodu** | Yapay Zekâ ve Bulut Teknolojileri / YZP203 |
 | **Teslim Tarihi** | [öğrenci dolduracak] |
 | **Danışman Öğretim Elemanı** | Öğr. Gör. Celal DEMİR |
 
