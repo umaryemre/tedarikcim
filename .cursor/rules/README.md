@@ -9,4 +9,4 @@ Bu klasör projenin dört ilkesini ayrıntılı ve denetlenebilir kurallar halin
 | `kullanici-deneyimi.mdc` | Kullanıcı deneyimi: boş, yükleniyor ve hata halleri, sipariş adım çubuğu, Türkçe alan hataları, telefon genişliği |
 | `tasarim.mdc` | Ön yüz tasarım kalitesi: tek palet, tek yazı tipi, shadcn bileşenleri, tutarlı boşluk, erişilebilirlik |
 
-İlkelerin özeti [docs/plan/PLAN.md](../../docs/plan/PLAN.md) dosyasının 4. bölümündedir; kök dizindeki `CLAUDE.md` bu dosyalara yönlendirir.
+İlkelerin özeti [docs/roadmap/PLAN.md](../../docs/roadmap/PLAN.md) dosyasının 4. bölümündedir; kök dizindeki `CLAUDE.md` bu dosyalara yönlendirir.

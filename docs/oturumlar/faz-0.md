@@ -18,6 +18,8 @@
 - `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md`.
 - `README.md`: klasör hiyerarşisi ve belge tablosu depodaki duruma göre düzeltildi.
 
+**Sonraki düzenleme (14 Aralık 2026):** Danışmanın en az 10 faz istemesi üzerine yol haritası Faz 0 ve 16 faza bölündü; `docs/plan/` klasörünün adı `docs/roadmap/` oldu.
+
 ## Sonuçlar
 
 | Denetim | Sonuç |
@@ -28,9 +30,9 @@
 
 ## Kalanlar
 
-- Teknik altyapı: shadcn/ui, Supabase yapılandırması, `.env.example`, Vitest, GitHub Actions, Türkçe başlangıç sayfası. Kullanıcının kararıyla bu oturumun dışında bırakıldı; [faz-0.md](../plan/faz-0.md) içinde işaretsiz duruyor.
-- Künyedeki öğrenci bilgileri ve teslim tarihi öğrenci tarafından doldurulacak.
+- Teknik altyapı: shadcn/ui, Supabase yapılandırması, `.env.example`, Vitest, GitHub Actions, Türkçe başlangıç sayfası. Kullanıcının kararıyla bu oturumun dışında bırakıldı; sonradan ayrı bir faz oldu: [faz-1.md](../roadmap/faz-1.md).
+- Künyedeki teslim tarihi. (Öğrenci ve ders bilgileri sonradan eklendi.)
 
 ## Açık sorular
 
-- Faz 6'daki benzerlik araması için vektör modeli seçilmedi; Türkçe metinlerle denenerek karar verilecek.
+- Faz 12'deki benzerlik araması için vektör modeli seçilmedi; Türkçe metinlerle denenerek karar verilecek.

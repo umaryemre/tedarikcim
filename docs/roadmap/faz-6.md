@@ -1,6 +1,6 @@
-# Faz 3 – Teklif
+# Faz 6 – Teklif
 
-**Dal:** `faz-3-teklif` · **Model / efor:** Opus / high · **Önkoşul:** Faz 2
+**Dal:** `faz-6-teklif` · **Model / efor:** Opus / high · **Önkoşul:** Faz 5
 
 ## Amaç
 
@@ -32,7 +32,7 @@
 ### Test ve belge
 - [ ] Birim testleri: toplam maliyet, teklif verme yetkisi, kabul kuralları
 - [ ] Aynı anda iki kabul denemesinde yalnızca birinin başarılı olduğunu gösteren test
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-3.md`
+- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-6.md`
 - [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
@@ -49,7 +49,7 @@
 
 ## Kapsam dışı
 
-Anlaşma sonrası adımlar ve mesajlaşma (Faz 4), karşı teklif/pazarlık turu, açık artırma, yapay zekâ ile teklif değerlendirme.
+Anlaşma sonrası adımlar (Faz 7), mesajlaşma (Faz 8), karşı teklif/pazarlık turu, açık artırma, yapay zekâ ile teklif değerlendirme.
 
 ## Dört ilke
 

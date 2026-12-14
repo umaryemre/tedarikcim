@@ -1,20 +1,12 @@
-# Faz 8 – Yayın
+# Faz 16 – Canlı Yayın ve Teslim
 
-**Dal:** `faz-8-yayin` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 7
+**Dal:** `faz-16-canli` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 15
 
 ## Amaç
 
-Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda çalışır hale getirmek ve teslim dosyasını tamamlamak.
+Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda açmak ve teslim dosyasını tamamlamak (formun F maddesi).
 
 ## Yapılacaklar
-
-### Yayına hazırlık (form E)
-- [ ] Üretim derlemesinin (`npm run build`, `npm run start`) yerelde denenmesi
-- [ ] Ortam değişkenlerinin listesi; canlı ve yerel değerlerin ayrılması
-- [ ] Uygulama açılışında eksik ortam değişkeninin anlaşılır hatayla bildirilmesi
-- [ ] Site başlığı, açıklaması, simgesi, `robots.txt` ve site haritası
-- [ ] Kullanım koşulları ve KVKK aydınlatma metni sayfaları
-- [ ] Türkçe 404 ve genel hata sayfaları
 
 ### Canlı veritabanı
 - [ ] Canlı Supabase projesi; geçişlerin sırayla uygulanması
@@ -23,7 +15,7 @@ Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda çalışır hale getir
 - [ ] Kimlik e-postalarının yönlendirme adreslerinin canlı alan adına ayarlanması
 - [ ] Yedek alma ve geri dönüş adımlarının yazılması
 
-### Yayın (form F)
+### Yayın
 - [ ] Vercel projesi ve GitHub bağlantısı; `main` dalından otomatik yayın
 - [ ] Ortam değişkenlerinin Vercel'e girilmesi
 - [ ] Alan adının yönlendirilmesi ve SSL sertifikasının doğrulanması
@@ -36,22 +28,26 @@ Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda çalışır hale getir
 - [ ] Telefonda gerçek cihazla deneme
 
 ### Teslim
-- [ ] `README.md` künyesinde canlı adres, öğrenci bilgileri ve teslim tarihi
+- [ ] `README.md` künyesinde canlı adres ve teslim tarihi
 - [ ] `docs/TEST_RAPORU.md` dosyasına canlı test sonuçları
 - [ ] Hocanın formundaki A–F maddelerinin tek tek kontrolü
-- [ ] `docs/oturumlar/faz-8.md`; son birleştirme isteği ve `v1.0.0` etiketi
+- [ ] `v1.0.0` etiketi
+
+### Test ve belge
+- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-16.md`
+- [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
-`README.md`, `docs/`, `src/app/` (yasal sayfalar, hata sayfaları, üst veriler), `next.config.ts`, Vercel ve Supabase panelleri (depo dışında)
+`README.md`, `docs/`, Vercel ve Supabase panelleri (depo dışında)
 
 ## Kabul ölçütleri
 
 - [ ] Site kendi alan adında `https://` ile, uyarısız açılır
 - [ ] Canlı duman testinin tamamı geçer
-- [ ] Depoda ve geçmişinde gizli anahtar yoktur
 - [ ] Önceki sürüme dönüş bir kez denenmiştir
 - [ ] README'deki her bağlantı çalışır
+- [ ] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
@@ -69,9 +65,9 @@ Gerçek ödeme altyapısı, mobil uygulama mağazaları, reklam ve pazarlama, s�
 - [ ] Lighthouse ölçümü canlı adreste yinelenir ve rapora yazılır
 
 **Kullanıcı deneyimi**
-- [ ] İlk kez gelen ziyaretçi, ana sayfada platformun ne yaptığını tek bakışta anlar
 - [ ] Sistemdeki verinin örnek olduğu demoda açıkça belirtilir
+- [ ] Canlı sitede yarım kalmış bağlantı ya da boş sayfa yoktur
 
 **Ön yüz tasarım kalitesi**
-- [ ] Bağlantı paylaşıldığında görünen başlık ve görsel hazırdır
-- [ ] Hata ve yasal sayfalar uygulamanın kendi düzenini kullanır
+- [ ] Canlı görünüm yerelle aynıdır; yazı tipi ve görseller eksiksiz yüklenir
+- [ ] Gerçek telefonda düzen ve dokunma alanları kontrol edilir

@@ -32,26 +32,26 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 
 | Paket | Güncel sürüm | Ne zaman | Neden |
 |---|---|---|---|
-| `shadcn` (shadcn/ui) | 4.24.1 | Faz 0 teknik altyapı | Erişilebilir hazır bileşenler; kodu projeye kopyalanır, dışa bağımlılık yaratmaz |
-| `vitest` | 5.1.2 | Faz 0 teknik altyapı | Durum makinesi, puanlama, vergi numarası gibi iş kurallarının hızlı birim testi |
-| `supabase` (komut satırı) | 3.6.0 | Faz 0 teknik altyapı | Yerel veritabanı, geçişler ve tür üretimi |
-| `@supabase/supabase-js` | 2.120.0 | Faz 1 | Veritabanı, kimlik, dosya ve anlık mesaj için tek istemci |
-| `@supabase/ssr` | 0.12.7 | Faz 1 | Oturumun Next.js sunucusunda çerezle okunması |
-| `zod` | 4.6.7 | Faz 1 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
-| `@anthropic-ai/sdk` | 1.20.0 | Faz 6 | Claude API'nin resmî istemcisi |
-| `@playwright/test` | 1.66.0 | Faz 7 | Kritik akışların gerçek tarayıcıda uçtan uca testi |
+| `shadcn` (shadcn/ui) | 4.24.1 | Faz 1 | Erişilebilir hazır bileşenler; kodu projeye kopyalanır, dışa bağımlılık yaratmaz |
+| `vitest` | 5.1.2 | Faz 1 | Durum makinesi, puanlama, vergi numarası gibi iş kurallarının hızlı birim testi |
+| `supabase` (komut satırı) | 3.6.0 | Faz 1 | Yerel veritabanı, geçişler ve tür üretimi |
+| `@supabase/supabase-js` | 2.120.0 | Faz 2 | Veritabanı, kimlik, dosya ve anlık mesaj için tek istemci |
+| `@supabase/ssr` | 0.12.7 | Faz 3 | Oturumun Next.js sunucusunda çerezle okunması |
+| `zod` | 4.6.7 | Faz 3 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
+| `@anthropic-ai/sdk` | 1.20.0 | Faz 11 | Claude API'nin resmî istemcisi |
+| `@playwright/test` | 1.66.0 | Faz 14 | Kritik akışların gerçek tarayıcıda uçtan uca testi |
 
 ## Hizmetler
 
 | Hizmet | Kullanım | Ne zaman | Neden |
 |---|---|---|---|
 | GitHub | Kaynak kod, dallar, birleştirme istekleri | Faz 0 (kullanılıyor) | Sürüm geçmişi ve inceleme tek yerde |
-| Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
-| Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 6 | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
-| Vercel | Canlı yayın, alan adı, SSL | Faz 8 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
+| Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1–2 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
+| Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
+| Vercel | Canlı yayın, alan adı, SSL | Faz 16 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
 
 ## Sürüm kararları
 
 - **TypeScript 5.9.3:** npm'de 7.0.2 yayında. Proje, iskeletin kurduğu 5 ana sürümünde kalır; ana sürüm yükseltmesi ayrı bir iş olarak, lint ve build denenerek yapılır.
-- **Next.js 16.5.0, Tailwind CSS 4.3.3, ESLint 10.16.0:** daha yeni küçük sürümler var (16.5.1, 4.3.5, 10.17.0). Yükseltme, teknik altyapı adımında topluca yapılır.
-- **Vektör modeli:** Faz 6'da Türkçe metinlerle ölçülerek seçilecek; şu an karar verilmiş bir model yoktur.
+- **Next.js 16.5.0, Tailwind CSS 4.3.3, ESLint 10.16.0:** daha yeni küçük sürümler var (16.5.1, 4.3.5, 10.17.0). Yükseltme, Faz 1'de topluca yapılır.
+- **Vektör modeli:** Faz 12'de Türkçe metinlerle ölçülerek seçilecek; şu an karar verilmiş bir model yoktur.
