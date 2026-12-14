@@ -1,7 +1,7 @@
 # Tedarikçim — Ana Plan
 
 Ürettirmek isteyenle üreticiyi, toptancıyla perakendeciyi buluşturan B2B platform.
-Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/yol-haritasi/faz-N.md`) bölünür.
+Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/plan/faz-N.md`) bölünür.
 
 ---
 
@@ -132,7 +132,7 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 | Kapak sayfası | Faz 0: `README.md` kapaktaki alanlarla birebir aynı doldurulur |
 | A – Proje dosyası | Faz 0: klasör düzeni, GitHub bağlantısı, belge yapısı |
 | B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 7'de güncellenir |
-| C-a, C-c – Faz faz yol haritası | `docs/yol-haritasi/faz-0.md` … `faz-8.md`, her biri yapılacaklar listesi biçiminde |
+| C-a, C-c – Faz faz yol haritası | `docs/plan/faz-0.md` … `faz-8.md`, her biri yapılacaklar listesi biçiminde |
 | C-b – Teknoloji ve sürümler | `docs/TEKNOLOJILER.md` |
 | C-d – Dört ilke | `.cursor/rules/` altında dört dosya + her faz dosyasında ilgili bölüm |
 | C-e – GitHub | Her faz ayrı dal ve birleştirme isteği, düzenli commit geçmişi |
