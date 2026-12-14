@@ -5,10 +5,10 @@ Alıcıyı üretici ve toptancıyla buluşturan Türkçe B2B platform. Next.js (
 ## Önce oku
 
 1. `docs/SOZLESME.md`: klasör düzeni, adlandırma, roller, tablolar, sayfa haritası
-2. `docs/plan/faz-N.md`: üzerinde çalışılan fazın görevleri ve kabul ölçütleri
+2. `docs/roadmap/faz-N.md`: üzerinde çalışılan fazın görevleri ve kabul ölçütleri
 3. `docs/KOD_HARITASI.md`: hangi dosya ne işe yarar
 
-Kod tabanını baştan taramak yerine bu üç dosyayı kullan. Ana plan: `docs/plan/PLAN.md`.
+Kod tabanını baştan taramak yerine bu üç dosyayı kullan. Ana plan: `docs/roadmap/PLAN.md`.
 
 ## Dört ilke
 

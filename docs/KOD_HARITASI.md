@@ -31,7 +31,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `README.md` | Proje dosyası: künye, kurulum, klasör yapısı |
 | `PROJE_MAKALESI.md` | Proje makalesi |
 | `CLAUDE.md` | Yapay zekâ oturumları için kısa kural özeti |
-| `docs/plan/` | Ana plan ve faz dosyaları |
+| `docs/roadmap/` | Ana plan ve faz dosyaları |
 | `docs/TEKNOLOJILER.md` | Sürümler ve seçim nedenleri |
 | `docs/SOZLESME.md` | Adlandırma, roller, tablolar, sayfa haritası |
 | `docs/oturumlar/` | Oturum kayıtları |

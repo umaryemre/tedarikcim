@@ -68,10 +68,10 @@ tedarikcim/
 │       ├── kullanici-deneyimi.mdc
 │       └── tasarim.mdc
 ├── docs/
-│   ├── plan/                     Ana plan ve faz faz yol haritası
+│   ├── roadmap/                  Ana plan ve faz faz yol haritası
 │   │   ├── README.md
 │   │   ├── PLAN.md
-│   │   └── faz-0.md … faz-8.md   Her faz için yapılacaklar listesi
+│   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
 │   │   └── faz-0.md
@@ -93,11 +93,11 @@ Sonraki adımlarda eklenecek klasörler:
 
 | Klasör | İçerik | Ne zaman |
 |---|---|---|
-| `src/components/` | Arayüz bileşenleri (shadcn/ui ve projeye özgü) | Faz 0 teknik altyapı |
-| `.github/workflows/` | Otomatik lint, test ve build denetimi | Faz 0 teknik altyapı |
-| `supabase/` | Veritabanı yapılandırması ve geçişleri | Faz 0 teknik altyapı, Faz 1 |
-| `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 1 |
-| `e2e/` | Uçtan uca testler | Faz 7 |
+| `src/components/` | Arayüz bileşenleri (shadcn/ui ve projeye özgü) | Faz 1 |
+| `.github/workflows/` | Otomatik lint, test ve build denetimi | Faz 1 |
+| `supabase/` | Veritabanı yapılandırması ve geçişleri | Faz 1–2 |
+| `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 2 |
+| `e2e/` | Uçtan uca testler | Faz 14 |
 
 ## Dokümantasyon Yapısı
 
@@ -105,15 +105,15 @@ Sonraki adımlarda eklenecek klasörler:
 |---|---|---|---|---|
 | Proje dosyası | [README.md](README.md) | Künye, özet, kurulum, klasör yapısı, belge listesi | Kapak sayfası, A | Hazır |
 | Proje makalesi | [PROJE_MAKALESI.md](PROJE_MAKALESI.md) | Problem tanımı, çözüm mimarisi, hedef kitle, kazanımlar | B | Hazır |
-| Ana plan | [docs/plan/PLAN.md](docs/plan/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
-| Faz yol haritası | [docs/plan/](docs/plan/) | Her faz için amaç, yapılacaklar, kabul ölçütleri, dört ilke | C-a, C-c, C-d | Hazır |
+| Ana plan | [docs/roadmap/PLAN.md](docs/roadmap/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
+| Faz yol haritası | [docs/roadmap/](docs/roadmap/) | Her faz için amaç, yapılacaklar, kabul ölçütleri, dört ilke | C-a, C-c, C-d | Hazır |
 | Teknolojiler ve sürümler | [docs/TEKNOLOJILER.md](docs/TEKNOLOJILER.md) | Paketlerin kesin sürümleri ve seçilme nedenleri | C-b | Hazır |
 | Dört ilke | [.cursor/rules/](.cursor/rules/) | Güvenlik, performans, kullanıcı deneyimi, tasarım kuralları | C-d | Hazır |
 | Kural özeti | [CLAUDE.md](CLAUDE.md) | Oturumların okuyacağı belgeler ve çalışma kuralları | C-d | Hazır |
 | Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
 | Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
 | Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 kaydı hazır |
-| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 7'de yazılacak |
+| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 13–14'te yazılacak |
 
 ## GitHub
 

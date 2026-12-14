@@ -1,10 +1,10 @@
-# Faz 4 – Anlaşma ve İletişim
+# Faz 7 – Anlaşma ve Sipariş
 
-**Dal:** `faz-4-anlasma` · **Model / efor:** Opus / high (durum makinesi, mesajlaşma), Opus / medium (ekranlar) · **Önkoşul:** Faz 3
+**Dal:** `faz-7-siparis` · **Model / efor:** Opus / high · **Önkoşul:** Faz 6
 
 ## Amaç
 
-Kabul edilen teklifi baştan sona izlenebilir bir siparişe dönüştürmek; tarafların sistem içinden haberleşmesini sağlamak.
+Kabul edilen teklifi, kapora ve numune adımlarıyla baştan sona izlenebilir bir siparişe dönüştürmek.
 
 ## Yapılacaklar
 
@@ -28,49 +28,38 @@ Kabul edilen teklifi baştan sona izlenebilir bir siparişe dönüştürmek; tar
 - [ ] Zaman çizelgesi: kim, ne zaman, hangi adımı yaptı
 - [ ] "Anlaşmalarım" listesi (bende bekleyenler önde)
 
-### Mesajlaşma ve bildirim
-- [ ] Teklif ve anlaşma bazlı sohbet, anlık ileti (Supabase Realtime)
-- [ ] Anlaşma öncesi mesajlarda telefon ve IBAN maskeleme (saf işlev, birim testli)
-- [ ] Bildirimler: yeni teklif, kabul/ret, durum değişikliği, yeni mesaj
-- [ ] Okunmamış sayacı, tümünü okundu yapma
-
 ### Test ve belge
 - [ ] Bir siparişi iki hesapla baştan sona yürüten deneme
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-4.md`
+- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-7.md`
 - [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
-`src/lib/anlasma/`, `src/lib/mesaj/`, `src/lib/bildirim/`, `src/app/(uygulama)/anlasmalar/`, `src/app/(uygulama)/mesajlar/`, `src/app/(uygulama)/bildirimler/`, `src/components/anlasma/`, `src/components/mesaj/`, `supabase/migrations/`
+`src/lib/anlasma/`, `src/app/(uygulama)/anlasmalar/`, `src/components/anlasma/`, `supabase/migrations/`
 
 ## Kabul ölçütleri
 
 - [ ] Bir sipariş anlaşıldıdan tamamlandıya kadar yürür; her adım zaman çizelgesinde görünür
 - [ ] Sırası gelmeyen taraf, isteği elle gönderse de durumu değiştiremez
 - [ ] Aynı geçişe iki kez basılması ikinci bir olay kaydı oluşturmaz
-- [ ] Maskeleme boşluk, tire, nokta ve `+90` ile yazılmış numaraları yakalar; adet ve fiyatları bozmaz
-- [ ] İki tarayıcıda mesaj, sayfa yenilenmeden görünür
 - [ ] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
-Platform üzerinden ödeme, kargo takibi, fatura, e-posta/SMS bildirimi, sesli ve görüntülü görüşme, itirazın karara bağlanması (Faz 5).
+Mesajlaşma ve bildirim (Faz 8), itirazın karara bağlanması (Faz 9), platform üzerinden ödeme, kargo takibi, fatura.
 
 ## Dört ilke
 
 **Güvenlik**
 - [ ] Durum yalnızca sunucudaki geçiş işleviyle değişir; tabloya doğrudan güncelleme RLS ile kapalı
 - [ ] Dekont özel depoda; yalnızca iki taraf ve itiraz varsa yönetici süreli bağlantıyla açar
-- [ ] Maskeleme sunucuda, kayıttan önce yapılır; ham numara karşı tarafa hiç gitmez
-- [ ] Mesaj göndermede hız sınırı; Realtime kanalları da yetki kontrolünden geçer
 
 **Performans ve hız**
-- [ ] Mesajlar sondan başa sayfalanır; sohbet açılışında en fazla 50 mesaj
-- [ ] Yalnızca açık sohbetin kanalı dinlenir, sayfadan çıkınca bırakılır
+- [ ] Anlaşma listesi sayfalıdır; taraf ve durum sütunlarında dizin vardır
+- [ ] Sipariş ekranı anlaşma, kapora ve olayları tek sorguda alır
 
 **Kullanıcı deneyimi**
 - [ ] Her durumda tek cümleyle "şimdi ne olacak, sıra kimde" bilgisi
-- [ ] Gönderilemeyen mesaj kaybolmaz, "yeniden gönder" sunulur
 - [ ] Platformun para tutmadığı, kapora adımında açıkça yazılır
 
 **Ön yüz tasarım kalitesi**

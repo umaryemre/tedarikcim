@@ -77,7 +77,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 1 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 6 |
 
-Tablolar Faz 1'de açılır; ekranları ilgili fazda yazılır.
+Tablolar Faz 2'de açılır; ekranları ilgili fazda yazılır.
 
 ## Sabit değerler
 

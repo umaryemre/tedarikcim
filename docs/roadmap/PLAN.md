@@ -1,7 +1,7 @@
 # Tedarikçim — Ana Plan
 
 Ürettirmek isteyenle üreticiyi, toptancıyla perakendeciyi buluşturan B2B platform.
-Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/plan/faz-N.md`) bölünür.
+Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/roadmap/faz-N.md`) bölünür.
 
 ---
 
@@ -113,15 +113,23 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 
 | Faz | İçerik | Model / efor | Bittiğinde |
 |---|---|---|---|
-| **0 – Kurulum** | Depo, proje iskeleti, sürümlerin sabitlenmesi, `README.md` (kapak sayfasıyla aynı bilgiler), `PROJE_MAKALESI.md`, kural dosyaları, `SOZLESME.md`, faz dosyaları, GitHub'a ilk gönderim, lint ve build denetimi | Opus / medium (belgelerin içeriğini beyin yazar) | Boş uygulama yerelde açılır, depo GitHub'da |
-| **1 – Veri modeli ve kimlik** | Tüm tablolar ve geçişler, RLS, kayıt ve giriş, roller, profil, doğrulama başvurusu, örnek veri (50 üretici, 20 toptancı, 30 talep) | Opus / high (şema, RLS) + Opus / medium (ekranlar, örnek veri) | Dört rolle giriş yapılır, yetki testleri geçer |
-| **2 – Akış ve ilanlar** | Akış, gönderi türleri, görünürlük seçimi, kategori, arama ve filtre, toptan stok kataloğu | Opus / medium | Talep ve stok ilanı açılır, doğru kişilere görünür |
-| **3 – Teklif** | Teklif formu, parça bazlı teklif, karşılaştırma tablosu, kabul ve ret | Opus / high | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir |
-| **4 – Anlaşma ve iletişim** | Durum makinesi, kapora kaydı ve dekont, numune adımları, mesajlaşma, bildirim, maskeleme | Opus / high (durum makinesi) + Opus / high (mesajlaşma) + Opus / medium (ekranlar) | Bir sipariş baştan sona yürür |
-| **5 – Güven** | Puanlama, itiraz, yönetici paneli, işlem kaydı | Opus / medium, sonunda Opus / high inceleme | İtiraz açılır, yönetici karar verir, puan profile yansır |
-| **6 – AI** | Talep düzenleyici, parça ayırıcı, vektör araması ve eşleştirme, üreticiye öneri | Opus / high (tasarım) + Opus / high (kod) | "Elektrikli yükselen masa" talebi parçalara ayrılır, üretici önerilir |
-| **7 – Sağlamlaştırma** | Güvenlik denetimi, performans ölçümü, kullanılabilirlik turu, uç durum denemeleri, uçtan uca testler | Opus / high (denetim) + Opus / medium (düzeltmeler) | Denetim bulguları kapatılır, test raporu yazılır |
-| **8 – Yayın** | Production build, `.env` ayarları, canlı veritabanı geçişleri, Vercel'e yükleme, alan adı ve SSL, canlı duman testi | Opus / medium | Site alan adında SSL ile açık |
+| **[0](faz-0.md) – Kurulum ve belgeler** | Depo, proje iskeleti, `README.md`, `PROJE_MAKALESI.md`, yol haritası, kural dosyaları, `TEKNOLOJILER.md`, `SOZLESME.md` | Opus / medium | Belgeler GitHub'da, boş uygulama derlenir |
+| **[1](faz-1.md) – Teknik altyapı** | shadcn/ui, yerel Supabase, `.env.example`, Vitest, GitHub Actions | Opus / medium | Denetimler yerelde ve GitHub'da geçer |
+| **[2](faz-2.md) – Veri modeli ve yetki** | Tüm tablolar ve geçişler, RLS, dosya depoları, örnek veri (50 üretici, 20 toptancı, 30 talep) | Opus / high | Yetki testleri geçer |
+| **[3](faz-3.md) – Kimlik, profil ve doğrulama** | Kayıt ve giriş, roller, profil, vergi numarası kontrolü, doğrulama başvurusu | Opus / medium | Dört rolle giriş yapılır |
+| **[4](faz-4.md) – Akış ve ilanlar** | Gönderi türleri, görünürlük seçimi, akış, gönderi ayrıntısı | Opus / medium | İlan açılır, doğru kişilere görünür |
+| **[5](faz-5.md) – Arama ve toptan stok** | Metin araması, filtreler, stok kataloğu, kademeli fiyat | Opus / medium | İlan aranıp bulunur, adede göre fiyat doğru çıkar |
+| **[6](faz-6.md) – Teklif** | Teklif formu, parça bazlı teklif, karşılaştırma tablosu, kabul ve ret | Opus / high | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir |
+| **[7](faz-7.md) – Anlaşma ve sipariş** | Durum makinesi, kapora kaydı ve dekont, numune adımları, sipariş ekranı | Opus / high | Bir sipariş baştan sona yürür |
+| **[8](faz-8.md) – Mesajlaşma ve bildirim** | Anlık sohbet, telefon/IBAN maskeleme, uygulama içi bildirim | Opus / high | İki hesap anlık yazışır, bildirim alır |
+| **[9](faz-9.md) – Puanlama ve itiraz** | Karşılıklı puan, itiraz açma, yönetici kararı | Opus / medium, sonunda high inceleme | İtiraz karara bağlanır, puan profile yansır |
+| **[10](faz-10.md) – Yönetici paneli** | Başvurular, ilan ve kullanıcı denetimi, işlem kaydı | Opus / medium, sonunda high inceleme | Her yönetici kararı kayda geçer |
+| **[11](faz-11.md) – AI: talep ve parça** | Talep düzenleyici, parça ayırıcı, kota, sahte sağlayıcı | Opus / high | "Elektrikli yükselen masa" talebi parçalara ayrılır |
+| **[12](faz-12.md) – AI: arama ve eşleştirme** | Vektör araması, parça başına üretici, üreticiye uygun talep önerisi | Opus / high | Parçalara uygun üretici önerilir |
+| **[13](faz-13.md) – Güvenlik ve performans denetimi** | Yetki ve saldırı denemeleri, Lighthouse, yavaş sorgular | Opus / high | Kritik bulgular kapatılır |
+| **[14](faz-14.md) – Testler ve uç durumlar** | Uçtan uca testler, uç durumlar, kullanılabilirlik, test raporu | Opus / medium | Dört senaryo geçer, rapor yazılır |
+| **[15](faz-15.md) – Yayına hazırlık** | Üretim derlemesi, ortam değişkenleri, yasal sayfalar, hata sayfaları | Opus / medium | Uygulama canlıya alınabilir durumda |
+| **[16](faz-16.md) – Canlı yayın ve teslim** | Canlı veritabanı, Vercel, alan adı ve SSL, canlı duman testi, teslim | Opus / medium | Site alan adında SSL ile açık |
 
 ---
 
@@ -131,16 +139,16 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 |---|---|
 | Kapak sayfası | Faz 0: `README.md` kapaktaki alanlarla birebir aynı doldurulur |
 | A – Proje dosyası | Faz 0: klasör düzeni, GitHub bağlantısı, belge yapısı |
-| B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 7'de güncellenir |
-| C-a, C-c – Faz faz yol haritası | `docs/plan/faz-0.md` … `faz-8.md`, her biri yapılacaklar listesi biçiminde |
+| B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 14'de güncellenir |
+| C-a, C-c – Faz faz yol haritası | `docs/roadmap/faz-0.md` … `faz-16.md`, her biri yapılacaklar listesi biçiminde |
 | C-b – Teknoloji ve sürümler | `docs/TEKNOLOJILER.md` |
 | C-d – Dört ilke | `.cursor/rules/` altında dört dosya + her faz dosyasında ilgili bölüm |
 | C-e – GitHub | Her faz ayrı dal ve birleştirme isteği, düzenli commit geçmişi |
 | D-a – Ayrı sohbet | Her faz ayrı oturum; oturum kayıtları `docs/oturumlar/` altına özetlenir |
 | D-b – Yerelde hatasız | Her faz sonunda build ve test kapısı |
-| D-c – Testler ve uç durumlar | Faz 7 + `docs/TEST_RAPORU.md` |
-| E – Yayına hazır | Faz 8'in ilk yarısı |
-| F – Canlıda | Faz 8'in ikinci yarısı |
+| D-c – Testler ve uç durumlar | Faz 13–14 + `docs/TEST_RAPORU.md` |
+| E – Yayına hazır | Faz 15 |
+| F – Canlıda | Faz 16 |
 
 ---
 
@@ -155,7 +163,7 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 
 ## 8. Riskler
 
-- **Kapsam büyük.** Dokuz faz var. Süre sıkışırsa ilk kısılacaklar sırasıyla: üreticiye öneri (AI 4), parça bazlı teklif, mesaj maskeleme.
-- **Form canlı site istiyor.** "Canlıya almayacağız" dediysen bile E ve F maddeleri canlı sunucu, SSL ve alan adı arıyor; Faz 8 bu yüzden planda.
-- **Örnek veri.** Sistem boş görünmesin diye Faz 1'de örnek veri yüklenir; demoda bunun örnek olduğu söylenmeli.
+- **Kapsam büyük.** Kurulumdan sonra 16 faz var. Süre sıkışırsa ilk kısılacaklar sırasıyla: üreticiye öneri (AI 4), parça bazlı teklif, mesaj maskeleme.
+- **Form canlı site istiyor.** "Canlıya almayacağız" dediysen bile E ve F maddeleri canlı sunucu, SSL ve alan adı arıyor; Faz 15 ve 16 bu yüzden planda.
+- **Örnek veri.** Sistem boş görünmesin diye Faz 2'de örnek veri yüklenir; demoda bunun örnek olduğu söylenmeli.
 - **AI maliyeti.** Uçlarda hız sınırı ve kullanıcı başına günlük kota olacak.
