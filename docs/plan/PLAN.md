@@ -1,7 +1,7 @@
 # Tedarikçim — Ana Plan
 
 Ürettirmek isteyenle üreticiyi, toptancıyla perakendeciyi buluşturan B2B platform.
-Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/yol-haritasi/faz-N.md`) bölünür.
+Bu dosya ana plandır. Her fazın ayrıntısı Faz 0'da ayrı dosyalara (`docs/plan/faz-N.md`) bölünür.
 
 ---
 
@@ -50,8 +50,10 @@ Hız ve az kod için seçildi. Kesin sürüm numaraları Faz 0'da `npm view` ile
 | Katman | Model | Görev |
 |---|---|---|
 | Beyin | Fable (bu oturum), hızlı mod **kapalı** | Faz dosyalarını yazar, oturumları başlatır, raporları okur, karar verir. Kod yazmaz, kod okumaz. |
-| Faz oturumu | Sonnet ya da Opus, hızlı mod **açık** | Her faz ayrı bir oturumda (sohbette) çalışır. Formun D-a maddesi tam olarak bunu istiyor. |
-| Alt ajan | Faz oturumunun içinden | Dosyaları çakışmayan parçalar paralel yürür. |
+| Faz oturumu | Opus 5.5, efor medium ya da high, hızlı mod **her zaman açık** | Her faz ayrı bir oturumda (sohbette) çalışır. Formun D-a maddesi tam olarak bunu istiyor. |
+| Alt ajan | Opus 5.5, faz oturumunun içinden, hızlı mod **açık** | Dosyaları çakışmayan parçalar paralel yürür. |
+
+Sonnet kullanılmaz: tüm faz oturumları ve alt ajanlar Opus 5.5 ile çalışır. Yalnızca beyin (Fable) hızlı mod kapalı çalışır.
 
 Hızlı mod notu: oturum başlatırken model ve efor seçilebiliyor, hızlı mod ise oturum başladıktan sonra ayrı bir ayarla açılıyor ve uygulama her oturum için onay isteyebilir. Hızlı mod hızlı mod tarifesinden faturalanır; token sayısını değil, birim maliyeti artırır.
 
@@ -60,8 +62,8 @@ Hızlı mod notu: oturum başlatırken model ve efor seçilebiliyor, hızlı mod
 | İş türü | Model | Efor |
 |---|---|---|
 | Veri modeli, RLS kuralları, sipariş durum makinesi, AI eşleştirme tasarımı, güvenlik denetimi | Opus | high |
-| Teklif akışı, mesajlaşma, AI uçlarının kodlanması | Sonnet | high |
-| Sayfalar, formlar, listeler, yönetici paneli, örnek veri, belgeler, testler | Sonnet | medium |
+| Teklif akışı, mesajlaşma, AI uçlarının kodlanması | Opus | high |
+| Sayfalar, formlar, listeler, yönetici paneli, örnek veri, belgeler, testler | Opus | medium |
 
 ### Token kuralları
 
@@ -111,15 +113,15 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 
 | Faz | İçerik | Model / efor | Bittiğinde |
 |---|---|---|---|
-| **0 – Kurulum** | Depo, proje iskeleti, sürümlerin sabitlenmesi, `README.md` (kapak sayfasıyla aynı bilgiler), `PROJE_MAKALESI.md`, kural dosyaları, `SOZLESME.md`, faz dosyaları, GitHub'a ilk gönderim, lint ve build denetimi | Sonnet / medium (belgelerin içeriğini beyin yazar) | Boş uygulama yerelde açılır, depo GitHub'da |
-| **1 – Veri modeli ve kimlik** | Tüm tablolar ve geçişler, RLS, kayıt ve giriş, roller, profil, doğrulama başvurusu, örnek veri (50 üretici, 20 toptancı, 30 talep) | Opus / high (şema, RLS) + Sonnet / medium (ekranlar, örnek veri) | Dört rolle giriş yapılır, yetki testleri geçer |
-| **2 – Akış ve ilanlar** | Akış, gönderi türleri, görünürlük seçimi, kategori, arama ve filtre, toptan stok kataloğu | Sonnet / medium | Talep ve stok ilanı açılır, doğru kişilere görünür |
-| **3 – Teklif** | Teklif formu, parça bazlı teklif, karşılaştırma tablosu, kabul ve ret | Sonnet / high | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir |
-| **4 – Anlaşma ve iletişim** | Durum makinesi, kapora kaydı ve dekont, numune adımları, mesajlaşma, bildirim, maskeleme | Opus / high (durum makinesi) + Sonnet / high (mesajlaşma) + Sonnet / medium (ekranlar) | Bir sipariş baştan sona yürür |
-| **5 – Güven** | Puanlama, itiraz, yönetici paneli, işlem kaydı | Sonnet / medium, sonunda Opus / high inceleme | İtiraz açılır, yönetici karar verir, puan profile yansır |
-| **6 – AI** | Talep düzenleyici, parça ayırıcı, vektör araması ve eşleştirme, üreticiye öneri | Opus / high (tasarım) + Sonnet / high (kod) | "Elektrikli yükselen masa" talebi parçalara ayrılır, üretici önerilir |
-| **7 – Sağlamlaştırma** | Güvenlik denetimi, performans ölçümü, kullanılabilirlik turu, uç durum denemeleri, uçtan uca testler | Opus / high (denetim) + Sonnet / medium (düzeltmeler) | Denetim bulguları kapatılır, test raporu yazılır |
-| **8 – Yayın** | Production build, `.env` ayarları, canlı veritabanı geçişleri, Vercel'e yükleme, alan adı ve SSL, canlı duman testi | Sonnet / medium | Site alan adında SSL ile açık |
+| **0 – Kurulum** | Depo, proje iskeleti, sürümlerin sabitlenmesi, `README.md` (kapak sayfasıyla aynı bilgiler), `PROJE_MAKALESI.md`, kural dosyaları, `SOZLESME.md`, faz dosyaları, GitHub'a ilk gönderim, lint ve build denetimi | Opus / medium (belgelerin içeriğini beyin yazar) | Boş uygulama yerelde açılır, depo GitHub'da |
+| **1 – Veri modeli ve kimlik** | Tüm tablolar ve geçişler, RLS, kayıt ve giriş, roller, profil, doğrulama başvurusu, örnek veri (50 üretici, 20 toptancı, 30 talep) | Opus / high (şema, RLS) + Opus / medium (ekranlar, örnek veri) | Dört rolle giriş yapılır, yetki testleri geçer |
+| **2 – Akış ve ilanlar** | Akış, gönderi türleri, görünürlük seçimi, kategori, arama ve filtre, toptan stok kataloğu | Opus / medium | Talep ve stok ilanı açılır, doğru kişilere görünür |
+| **3 – Teklif** | Teklif formu, parça bazlı teklif, karşılaştırma tablosu, kabul ve ret | Opus / high | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir |
+| **4 – Anlaşma ve iletişim** | Durum makinesi, kapora kaydı ve dekont, numune adımları, mesajlaşma, bildirim, maskeleme | Opus / high (durum makinesi) + Opus / high (mesajlaşma) + Opus / medium (ekranlar) | Bir sipariş baştan sona yürür |
+| **5 – Güven** | Puanlama, itiraz, yönetici paneli, işlem kaydı | Opus / medium, sonunda Opus / high inceleme | İtiraz açılır, yönetici karar verir, puan profile yansır |
+| **6 – AI** | Talep düzenleyici, parça ayırıcı, vektör araması ve eşleştirme, üreticiye öneri | Opus / high (tasarım) + Opus / high (kod) | "Elektrikli yükselen masa" talebi parçalara ayrılır, üretici önerilir |
+| **7 – Sağlamlaştırma** | Güvenlik denetimi, performans ölçümü, kullanılabilirlik turu, uç durum denemeleri, uçtan uca testler | Opus / high (denetim) + Opus / medium (düzeltmeler) | Denetim bulguları kapatılır, test raporu yazılır |
+| **8 – Yayın** | Production build, `.env` ayarları, canlı veritabanı geçişleri, Vercel'e yükleme, alan adı ve SSL, canlı duman testi | Opus / medium | Site alan adında SSL ile açık |
 
 ---
 
@@ -130,7 +132,7 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 | Kapak sayfası | Faz 0: `README.md` kapaktaki alanlarla birebir aynı doldurulur |
 | A – Proje dosyası | Faz 0: klasör düzeni, GitHub bağlantısı, belge yapısı |
 | B – Makale | Faz 0: `PROJE_MAKALESI.md` (problem, çözüm mimarisi, hedef kitle, kazanımlar); Faz 7'de güncellenir |
-| C-a, C-c – Faz faz yol haritası | `docs/yol-haritasi/faz-0.md` … `faz-8.md`, her biri yapılacaklar listesi biçiminde |
+| C-a, C-c – Faz faz yol haritası | `docs/plan/faz-0.md` … `faz-8.md`, her biri yapılacaklar listesi biçiminde |
 | C-b – Teknoloji ve sürümler | `docs/TEKNOLOJILER.md` |
 | C-d – Dört ilke | `.cursor/rules/` altında dört dosya + her faz dosyasında ilgili bölüm |
 | C-e – GitHub | Her faz ayrı dal ve birleştirme isteği, düzenli commit geçmişi |

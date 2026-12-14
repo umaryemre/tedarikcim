@@ -1,0 +1,47 @@
+---
+description: Kullanıcı deneyimi kuralları - ekran halleri, formlar, sipariş adımları, dil, telefon genişliği
+globs: src/app/**/*.tsx,src/components/**/*.tsx
+alwaysApply: false
+---
+
+# Kullanıcı Deneyimi
+
+## Ekran halleri
+Veri gösteren her ekranda dört hal bulunur:
+- **Dolu:** olağan görünüm.
+- **Boş:** neden boş olduğunu ve ne yapılabileceğini söyler ("Henüz teklif gelmedi. Teklif geldiğinde bildirim alırsınız.").
+- **Yükleniyor:** içeriğin yerini tutan iskelet; düzen kaymaz.
+- **Hata:** ne olduğunu anlatır, "Yeniden dene" sunar; teknik ayrıntı göstermez.
+
+## Formlar
+- Hata mesajı ilgili alanın altında, Türkçe ve çözümü söyleyen biçimdedir: "En az adet 1 olmalı", "Geçersiz değer" değil.
+- Hata olduğunda yazılanlar kaybolmaz; odak ilk hatalı alana gider.
+- Gönderirken düğme kilitlenir ve durumu yazar ("Gönderiliyor…"); çift gönderim engellenir.
+- Zorunlu alanlar baştan bellidir; uzun form mantıklı bölümlere ayrılır.
+- Doğru klavye açılır: sayıda `inputMode="decimal"`, telefonda `type="tel"`, e-postada `type="email"`.
+
+## Sipariş ve durumlar
+- Sipariş ekranında adım çubuğu her zaman görünür.
+- Sıradaki adımın ne olduğu ve kimde olduğu tek cümleyle yazılır ("Sıra üreticide: kaporayı aldığını onaylaması bekleniyor").
+- Kullanıcının yapabileceği tek ana eylem öne çıkar.
+
+## Geri bildirim ve güven
+- Her işlemin sonucu görünür biçimde bildirilir.
+- Geri alınamayan işlem (teklif kabulü, iptal, itiraz) sonucunu anlatan bir onay penceresi ister.
+- Yapay zekâ çıktısı "öneri" olarak etiketlenir ve düzenlenebilir.
+- Platformun para tutmadığı, kapora adımında açıkça yazılır.
+
+## Dil ve biçim
+- Arayüz dili sade Türkçedir, kullanıcıya "siz" diye seslenilir.
+- Para `1.250,00 ₺`, tarih `14 Aralık 2026` biçimindedir; `Intl` ve `tr-TR` kullanılır.
+- Aynı kavram her yerde aynı sözcükle anılır: talep, teklif, anlaşma, kapora, numune.
+
+## Telefon
+- Her ekran 360 px genişlikte yatay kaydırma olmadan kullanılır.
+- Dokunma alanı en az 44×44 px'tir.
+- Geniş tablolar telefonda kart listesine dönüşür.
+
+## Bitirmeden önce
+- [ ] Boş, yükleniyor ve hata hali görüldü
+- [ ] 360 px genişlikte denendi
+- [ ] Formun hata mesajları tek tek görüldü

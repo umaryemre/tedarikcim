@@ -1,0 +1,122 @@
+<div align="center">
+
+**T.C. BARTIN ÜNİVERSİTESİ**
+**BARTIN MESLEK YÜKSEKOKULU**
+**ELEKTRONİK VE OTOMASYON BÖLÜMÜ**
+
+**2026–2027 FİNAL PROJE DOSYASI**
+
+</div>
+
+| Alan | Bilgi |
+|---|---|
+| **Projenin Adı** | Tedarikçim |
+| **Projenin Konusu ve Amacı** | Alıcıları üretici ve toptancılarla buluşturan, talep açma, teklif karşılaştırma ve sipariş takibi sağlayan yapay zekâ destekli B2B web platformu. |
+| **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Claude API |
+| **Canlı Sunucu (Demo) URL** | [yayında eklenecek] |
+| **GitHub Kaynak Kod Linki** | https://github.com/umaryemre/tedarikcim |
+| **Öğrencinin Adı Soyadı** | [öğrenci dolduracak] |
+| **Öğrenci Numarası / Program** | [öğrenci dolduracak] |
+| **Dersin Adı ve Kodu** | [öğrenci dolduracak] |
+| **Teslim Tarihi** | [öğrenci dolduracak] |
+| **Danışman Öğretim Elemanı** | Öğr. Gör. Celal DEMİR |
+
+---
+
+## Proje Özeti
+
+Tedarikçim; alıcı, üretici, toptancı ve yönetici rollerinin bulunduğu bir B2B platformudur. Alıcı bir üretim ya da toptan alım talebi açar; üreticiler ve toptancılar bu talebe birim fiyat, en az adet, teslim süresi, numune ve kalıp maliyeti içeren teklifler verir. Alıcı teklifleri bir tabloda karşılaştırıp birini kabul ettiğinde anlaşma oluşur ve sipariş; kapora, numune, üretim ve teslim adımlarından geçerek izlenir. Platform para tutmaz; kapora doğrudan üreticiye gönderilir, sisteme yalnızca kaydı ve dekontu girilir. Firmalar vergi numarası ve vergi levhasıyla doğrulanır, anlaşmazlıkları yönetici çözer. Bir yapay zekâ yardımcısı serbest metinle yazılmış talebi teknik bir forma çevirir, ürünü parçalara ayırır ve sistemde uygun üretici arar.
+
+Ayrıntılı açıklama için: [PROJE_MAKALESI.md](PROJE_MAKALESI.md)
+
+## Kurulum
+
+Gereksinimler: Node.js 24 ve npm 11 (geliştirmede Node 24.22.0, npm 11.19.1 kullanıldı).
+
+```bash
+git clone https://github.com/umaryemre/tedarikcim.git
+cd tedarikcim
+npm install
+npm run dev
+```
+
+Uygulama `http://localhost:3000` adresinde açılır.
+
+Diğer komutlar:
+
+```bash
+npm run lint    # ESLint denetimi
+npm run build   # Üretim derlemesi
+```
+
+Uygulama şu an ortam değişkeni gerektirmez. Supabase ve Claude API anahtarları gerektiğinde değişken adları `.env.example` dosyasıyla verilecek; gerçek `.env` dosyası depoya girmez.
+
+## Klasör Hiyerarşisi
+
+Depoda bugün bulunan dosya ve klasörler:
+
+```
+tedarikcim/
+├── README.md                     Proje dosyası: künye, kurulum, yapı (bu dosya)
+├── PROJE_MAKALESI.md             Proje makalesi: problem, mimari, hedef kitle, kazanımlar
+├── CLAUDE.md                     Yapay zekâ oturumları için kısa kural özeti
+├── .cursor/
+│   └── rules/                    Dört ilkenin ayrıntılı kuralları
+│       ├── README.md
+│       ├── guvenlik.mdc
+│       ├── performans.mdc
+│       ├── kullanici-deneyimi.mdc
+│       └── tasarim.mdc
+├── docs/
+│   ├── plan/                     Ana plan ve faz faz yol haritası
+│   │   ├── README.md
+│   │   ├── PLAN.md
+│   │   └── faz-0.md … faz-8.md   Her faz için yapılacaklar listesi
+│   ├── oturumlar/                Geliştirme oturumlarının özetleri
+│   │   ├── README.md
+│   │   └── faz-0.md
+│   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
+│   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
+│   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
+├── public/                       Statik dosyalar (simgeler)
+├── src/
+│   └── app/                      Next.js App Router: düzen, sayfa, genel stiller
+├── package.json                  Komutlar ve bağımlılıklar
+├── package-lock.json             Kilitli sürümler
+├── next.config.ts                Next.js ayarları
+├── tsconfig.json                 TypeScript ayarları
+├── eslint.config.mjs             Lint kuralları
+└── .gitignore                    Depoya girmeyen dosyalar
+```
+
+Sonraki adımlarda eklenecek klasörler:
+
+| Klasör | İçerik | Ne zaman |
+|---|---|---|
+| `src/components/` | Arayüz bileşenleri (shadcn/ui ve projeye özgü) | Faz 0 teknik altyapı |
+| `.github/workflows/` | Otomatik lint, test ve build denetimi | Faz 0 teknik altyapı |
+| `supabase/` | Veritabanı yapılandırması ve geçişleri | Faz 0 teknik altyapı, Faz 1 |
+| `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 1 |
+| `e2e/` | Uçtan uca testler | Faz 7 |
+
+## Dokümantasyon Yapısı
+
+| Belge | Yol | İçerik | Formdaki karşılığı | Durum |
+|---|---|---|---|---|
+| Proje dosyası | [README.md](README.md) | Künye, özet, kurulum, klasör yapısı, belge listesi | Kapak sayfası, A | Hazır |
+| Proje makalesi | [PROJE_MAKALESI.md](PROJE_MAKALESI.md) | Problem tanımı, çözüm mimarisi, hedef kitle, kazanımlar | B | Hazır |
+| Ana plan | [docs/plan/PLAN.md](docs/plan/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
+| Faz yol haritası | [docs/plan/](docs/plan/) | Her faz için amaç, yapılacaklar, kabul ölçütleri, dört ilke | C-a, C-c, C-d | Hazır |
+| Teknolojiler ve sürümler | [docs/TEKNOLOJILER.md](docs/TEKNOLOJILER.md) | Paketlerin kesin sürümleri ve seçilme nedenleri | C-b | Hazır |
+| Dört ilke | [.cursor/rules/](.cursor/rules/) | Güvenlik, performans, kullanıcı deneyimi, tasarım kuralları | C-d | Hazır |
+| Kural özeti | [CLAUDE.md](CLAUDE.md) | Oturumların okuyacağı belgeler ve çalışma kuralları | C-d | Hazır |
+| Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
+| Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
+| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 kaydı hazır |
+| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 7'de yazılacak |
+
+## GitHub
+
+Kaynak kod: https://github.com/umaryemre/tedarikcim
+
+Her faz ayrı bir dalda (`faz-N-...`) geliştirilir ve `main` dalına birleştirme isteğiyle (pull request) alınır. Commit mesajları Türkçedir ve `feat:`, `fix:`, `docs:`, `chore:` önekleriyle yazılır.
