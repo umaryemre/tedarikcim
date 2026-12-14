@@ -58,26 +58,26 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 
 | Tablo | İçerik | Faz |
 |---|---|---|
-| `profiller` | Kullanıcı adı ve iletişim bilgisi (`auth.users` ile bire bir) | 1 |
-| `kullanici_rolleri` | Kullanıcı–rol eşleşmesi | 1 |
-| `firmalar` | Firma adı, vergi numarası, şehir, yetenekler, kapora oranı, doğrulanma durumu | 1 |
-| `dogrulama_basvurulari` | Vergi levhası, durum, ret gerekçesi | 1 |
-| `kategoriler` | Ürün kategorileri | 1 |
-| `gonderiler` | Üç türde ilan, görünürlük, adet, durum | 1 |
-| `gonderi_parcalari` | Üretim talebinin parçaları | 1 |
-| `stok_urunleri`, `fiyat_kademeleri` | Toptancı kataloğu ve adede göre fiyat | 1 |
-| `teklifler` | Fiyat, en az adet, süre, numune, kalıp maliyeti, durum | 1 |
-| `anlasmalar` | Kabul edilen teklif, taraflar, sabitlenen kapora oranı, durum | 1 |
-| `anlasma_olaylari` | Durum geçişlerinin değişmez kaydı | 1 |
-| `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 1 |
-| `sohbetler`, `mesajlar` | Teklif ve anlaşma bazlı yazışma | 1 |
-| `bildirimler` | Uygulama içi bildirim | 1 |
-| `puanlar` | Karşılıklı değerlendirme | 1 |
-| `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 1 |
-| `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 1 |
-| `ai_kullanimi` | Kota ve maliyet takibi | 6 |
+| `profiller` | Kullanıcı adı ve iletişim bilgisi (`auth.users` ile bire bir) | 2 |
+| `kullanici_rolleri` | Kullanıcı–rol eşleşmesi | 2 |
+| `firmalar` | Firma adı, vergi numarası, şehir, yetenekler, kapora oranı, doğrulanma durumu | 2 |
+| `dogrulama_basvurulari` | Vergi levhası, durum, ret gerekçesi | 2 |
+| `kategoriler` | Ürün kategorileri | 2 |
+| `gonderiler` | Üç türde ilan, görünürlük, adet, durum | 2 |
+| `gonderi_parcalari` | Üretim talebinin parçaları | 2 |
+| `stok_urunleri`, `fiyat_kademeleri` | Toptancı kataloğu ve adede göre fiyat | 2 |
+| `teklifler` | Fiyat, en az adet, süre, numune, kalıp maliyeti, durum | 2 |
+| `anlasmalar` | Kabul edilen teklif, taraflar, sabitlenen kapora oranı, durum | 2 |
+| `anlasma_olaylari` | Durum geçişlerinin değişmez kaydı | 2 |
+| `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
+| `sohbetler`, `mesajlar` | Teklif ve anlaşma bazlı yazışma | 2 |
+| `bildirimler` | Uygulama içi bildirim | 2 |
+| `puanlar` | Karşılıklı değerlendirme | 2 |
+| `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 2 |
+| `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
+| `ai_kullanimi` | Kota ve maliyet takibi | 11 |
 
-Tablolar Faz 2'de açılır; ekranları ilgili fazda yazılır.
+Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 
 ## Sabit değerler
 
@@ -107,19 +107,19 @@ Yan dallar: `iptal` ve `itirazda`. Toptan alımda "üretici" yerine toptancı ge
 
 | Adres | Sayfa | Erişim | Faz |
 |---|---|---|---|
-| `/` | Tanıtım | Herkes | 2 |
-| `/giris`, `/kayit`, `/parola-sifirla` | Kimlik | Oturumsuz | 1 |
-| `/profil` | Profil ve firma bilgileri | Oturumlu | 1 |
-| `/dogrulama` | Doğrulama başvurusu | Üretici, toptancı | 1 |
-| `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 2 |
-| `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Oturumlu / görünürlüğe göre | 2 |
-| `/stok`, `/stok/[id]` | Toptan stok kataloğu | Herkes; düzenleme toptancı | 2 |
-| `/gonderi/[id]/teklifler` | Karşılaştırma tablosu | Talep sahibi | 3 |
-| `/tekliflerim` | Verilen teklifler | Üretici, toptancı | 3 |
-| `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 4 |
-| `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 4 |
-| `/firma/[id]` | Firma profili, puanlar | Herkes | 5 |
-| `/yonetim` | Başvuru, ilan, kullanıcı, itiraz, işlem kaydı | Yönetici | 1 ve 5 |
+| `/` | Tanıtım | Herkes | 1 |
+| `/giris`, `/kayit`, `/parola-sifirla` | Kimlik | Oturumsuz | 3 |
+| `/profil` | Profil ve firma bilgileri | Oturumlu | 3 |
+| `/dogrulama` | Doğrulama başvurusu | Üretici, toptancı | 3 |
+| `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 4–5 |
+| `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Oturumlu / görünürlüğe göre | 4 |
+| `/stok`, `/stok/[id]` | Toptan stok kataloğu | Herkes; düzenleme toptancı | 5 |
+| `/gonderi/[id]/teklifler` | Karşılaştırma tablosu | Talep sahibi | 6 |
+| `/tekliflerim` | Verilen teklifler | Üretici, toptancı | 6 |
+| `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |
+| `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
+| `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |
+| `/yonetim` | Başvuru, ilan, kullanıcı, itiraz, işlem kaydı | Yönetici | 3, 9 ve 10 |
 
 ## Ortak davranış
 

@@ -18,7 +18,6 @@ Projenin temelini atmak: depo, çalışan boş uygulama, proje dosyası, makale,
 - [x] `README.md`: kapak künyesi, özet, kurulum, klasör hiyerarşisi, belge tablosu, GitHub bağlantısı
 - [x] `PROJE_MAKALESI.md`: problem, çözüm mimarisi, hedef kitle, kazanımlar
 - [x] Künyedeki öğrenci ve ders bilgileri
-- [ ] Künyedeki teslim tarihi
 
 ### Yol haritası (form C)
 - [x] Ana plan: `docs/roadmap/PLAN.md`

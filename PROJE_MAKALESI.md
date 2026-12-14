@@ -30,14 +30,14 @@ Platformda dört rol vardır: **alıcı** (ürettirmek ya da toptan almak isteye
 - **Doğrulama:** Firma vergi numarasını girer; numaranın biçimi ve sağlama basamağı denetlenir. Ardından vergi levhası yüklenir ve yönetici onaylarsa firma "doğrulanmış" rozeti alır. Gerçek bir Gelir İdaresi sorgusu yapılmaz.
 - **Anlaşmazlık:** Taraflardan biri itiraz açabilir. Yönetici, anlaşmaya ait yazışmaları ve sipariş geçmişini okuyarak kararını gerekçesiyle yazar.
 - **Yönetici paneli:** Doğrulama başvuruları, ilan ve kullanıcı denetimi, itirazlar ve işlem kaydı buradan yönetilir.
-- **AI yardımcısı:** Serbest metinle yazılmış bir talebi teknik bir istek formuna çevirir ve eksik bilgileri kullanıcıya sorar. Ürünü parçalara ayırır ve her parça için uygun üreticileri önerir. "Sistemde bunu üreten ya da benzerini satan var mı?" sorusunu yanıtlar ve üreticiye kendi alanına uyan açık talepleri gösterir. Arama ve eşleştirme veritabanındaki metin araması ile yapılır; dil modeli yalnızca talebi düzenlemek, parçalara ayırmak ve sonuçları sıralamak için kullanılır. Yapay zekâ veritabanına yazamaz, yalnızca öneri üretir.
+- **AI yardımcısı:** Serbest metinle yazılmış bir talebi teknik bir istek formuna çevirir ve eksik bilgileri kullanıcıya sorar. Ürünü parçalara ayırır ve her parça için uygun üreticileri önerir. "Sistemde bunu üreten ya da benzerini satan var mı?" sorusunu yanıtlar ve üreticiye kendi alanına uyan açık talepleri gösterir. Arama ve eşleştirme, veritabanında metin araması ile vektör (anlam) aramasının birleştirilmesiyle yapılır; dil modeli talebi düzenlemek, parçalara ayırmak ve önerinin nedenini yazmak için kullanılır. Yapay zekâ veritabanına yazamaz, yalnızca öneri üretir.
 
 ### Teknoloji Katmanları
 
 | Katman | Seçim |
 |---|---|
 | Uygulama (ön yüz ve sunucu) | Next.js (App Router) ve TypeScript |
-| Veritabanı, kimlik, dosya, anlık mesaj | Supabase: PostgreSQL, Auth, Storage, Realtime |
+| Veritabanı, kimlik, dosya, anlık mesaj | Supabase: PostgreSQL (pgvector ile), Auth, Storage, Realtime |
 | Arayüz | Tailwind CSS ve shadcn/ui bileşenleri |
 | Girdi doğrulama | Zod |
 | Yapay zekâ | Claude API |
@@ -58,7 +58,7 @@ flowchart LR
     R --> K
     N --> AI[AI katmanı<br/>Claude API]
     AI -->|yalnızca öneri| N
-    S -->|metin araması| N
+    S -->|metin ve vektör araması| N
 ```
 
 ## Hedef Kitle
