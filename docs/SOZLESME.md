@@ -15,12 +15,14 @@ src/
 │   └── api/              yalnızca akışlı yanıt gereken uçlar (AI)
 ├── components/
 │   ├── ui/               shadcn bileşenleri
+│   ├── ortak/            her modülün kullandığı durumlar: boş, yükleniyor, hata
 │   └── <modul>/          modüle özgü bileşenler (gonderi, teklif, anlasma…)
 └── lib/
     ├── supabase/         sunucu ve tarayıcı istemcileri, üretilen türler
     ├── yetki/            oturum ve rol kontrolü
     └── <modul>/          sema.ts, sorgular.ts, islemler.ts, kurallar.ts
 supabase/
+├── config.jsonc          yerel servis ayarları
 ├── migrations/           sıralı geçişler
 └── seed.sql              örnek veri
 ```
@@ -125,5 +127,7 @@ Yan dallar: `iptal` ve `itirazda`. Toptan alımda "üretici" yerine toptancı ge
 
 - Sunucu işlemi sırası: oturum → Zod → yetki → işlem → kayıt → sonuç.
 - İşlemler hata fırlatmak yerine `{ tamam: true, veri }` ya da `{ tamam: false, hata, alanHatalari? }` döndürür.
+- Boş, yükleniyor ve hata halleri `src/components/ortak/` bileşenleriyle gösterilir; modüle özel kopyası yazılmaz.
+- Her geçiş yeni tabloda RLS'yi kendisi açar ve gereken rollere tablo başına açık `grant` yazar; yeni tablo API'ye kendiliğinden açılmaz (`service_role` dahil).
 - Platform para tutmaz; yalnızca kapora kaydı ve dekont saklanır.
 - Dört ilkenin ayrıntısı `.cursor/rules/` altındadır.

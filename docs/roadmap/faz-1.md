@@ -11,33 +11,33 @@ Boş iskeleti geliştirmeye hazır hale getirmek: arayüz bileşenleri, yerel ve
 ## Yapılacaklar
 
 ### Arayüz temeli
-- [ ] shadcn/ui kurulumu ve temel bileşenler
-- [ ] Başlangıç sayfasının Türkçe ve sade bir sayfayla değiştirilmesi (`lang="tr"`, başlık, açıklama)
-- [ ] Ortak boş durum, yükleniyor ve hata bileşenleri
+- [x] shadcn/ui kurulumu ve temel bileşenler
+- [x] Başlangıç sayfasının Türkçe ve sade bir sayfayla değiştirilmesi (`lang="tr"`, başlık, açıklama)
+- [x] Ortak boş durum, yükleniyor ve hata bileşenleri
 
 ### Yerel ortam
-- [ ] Supabase yerel yapılandırması (`supabase/config.toml`)
-- [ ] `.env.example`
-- [ ] Yerel kurulum adımlarının README'ye yazılması
+- [x] Supabase yerel yapılandırması (`supabase/config.jsonc`)
+- [x] `.env.example`
+- [x] Yerel kurulum adımlarının README'ye yazılması
 
 ### Test ve otomatik denetim
-- [ ] Vitest kurulumu ve ilk birim testi
-- [ ] GitHub Actions: lint, tip denetimi, test, build
+- [x] Vitest kurulumu ve ilk birim testi
+- [x] GitHub Actions: lint, tip denetimi, test, build
 
 ### Test ve belge
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-1.md`
-- [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
+- [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-1.md`
+- [x] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
-`package.json`, `src/app/`, `src/components/ui/`, `src/components/ortak/`, `supabase/config.toml`, `.env.example`, `.github/workflows/`, `README.md`
+`package.json`, `src/app/`, `src/components/ui/`, `src/components/ortak/`, `supabase/config.jsonc`, `.env.example`, `.github/workflows/`, `README.md`
 
 ## Kabul ölçütleri
 
-- [ ] Testler yerelde ve GitHub Actions'ta geçer
-- [ ] Depoyu yeni indiren biri README'deki adımlarla uygulamayı açabilir
-- [ ] Yerel Supabase tek komutla başlar
-- [ ] Lint, test ve build yerelde hatasız geçer
+- [x] Testler yerelde ve GitHub Actions'ta geçer
+- [x] Depoyu yeni indiren biri README'deki adımlarla uygulamayı açabilir
+- [x] Yerel Supabase tek komutla başlar
+- [x] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
@@ -46,17 +46,17 @@ Veritabanı tabloları (Faz 2), giriş ekranları (Faz 3), herhangi bir iş öze
 ## Dört ilke
 
 **Güvenlik**
-- [ ] GitHub Actions yalnızca okuma yetkisiyle çalışır
-- [ ] `.env.example` yalnızca değişken adlarını taşır, gerçek değer içermez
+- [x] GitHub Actions yalnızca okuma yetkisiyle çalışır
+- [x] `.env.example` yalnızca değişken adlarını taşır, gerçek değer içermez
 
 **Performans ve hız**
-- [ ] Yalnızca kullanılacak shadcn bileşenleri eklenir
-- [ ] GitHub Actions'ta paket önbelleği açıktır
+- [x] Yalnızca kullanılacak shadcn bileşenleri eklenir
+- [x] GitHub Actions'ta paket önbelleği açıktır
 
 **Kullanıcı deneyimi**
-- [ ] Sayfa dili Türkçe olarak tanımlı
-- [ ] Hata bileşeni ne olduğunu ve ne yapılabileceğini Türkçe yazar
+- [x] Sayfa dili Türkçe olarak tanımlı
+- [x] Hata bileşeni ne olduğunu ve ne yapılabileceğini Türkçe yazar
 
 **Ön yüz tasarım kalitesi**
-- [ ] Renk ve boşluk değişkenleri shadcn kurulumuyla `globals.css` içinde tanımlı
-- [ ] Bileşenler 360 px genişlikte ve klavyeyle denenir
+- [x] Renk ve boşluk değişkenleri shadcn kurulumuyla `globals.css` içinde tanımlı
+- [x] Bileşenler 360 px genişlikte ve klavyeyle denenir

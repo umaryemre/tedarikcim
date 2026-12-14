@@ -37,7 +37,7 @@ Ayrıntılı açıklama için: [PROJE_MAKALESI.md](PROJE_MAKALESI.md)
 
 ## Kurulum
 
-Gereksinimler: Node.js 24 ve npm 11 (geliştirmede Node 24.22.0, npm 11.19.1 kullanıldı).
+Gereksinimler: Node.js 24 ve npm 11 (geliştirmede Node 24.22.0, npm 11.19.1 kullanıldı). Yerel veritabanı için ayrıca Docker ya da OrbStack gerekir.
 
 ```bash
 git clone https://github.com/umaryemre/tedarikcim.git
@@ -48,14 +48,30 @@ npm run dev
 
 Uygulama `http://localhost:3000` adresinde açılır.
 
-Diğer komutlar:
+### Yerel veritabanı
+
+Docker açıkken:
 
 ```bash
-npm run lint    # ESLint denetimi
-npm run build   # Üretim derlemesi
+npm run db:baslat    # Yerel Supabase'i başlatır
+npm run db:durum     # Adresleri ve yerel anahtarları gösterir
+npm run db:durdur    # Durdurur; veriler korunur
 ```
 
-Uygulama şu an ortam değişkeni gerektirmez. Supabase ve Claude API anahtarları gerektiğinde değişken adları `.env.example` dosyasıyla verilecek; gerçek `.env` dosyası depoya girmez.
+İlk başlatma birkaç GB imaj indirir ve bağlantı hızına göre uzun sürebilir. API `http://127.0.0.1:54321`, yerel e-posta kutusu `http://127.0.0.1:54324` adresindedir.
+
+Uygulama şu an veritabanına bağlanmaz ve ortam değişkeni gerektirmez; tanıtım sayfası Docker olmadan da açılır. Gerekecek değişkenlerin adları `.env.example` dosyasındadır. Gerçek değerler `.env.local` dosyasına yazılır ve depoya girmez.
+
+### Denetim komutları
+
+```bash
+npm run lint         # ESLint denetimi
+npm run typecheck    # TypeScript denetimi
+npm test             # Birim testleri
+npm run build        # Üretim derlemesi
+```
+
+Aynı dört denetim her birleştirme isteğinde GitHub Actions'ta da çalışır.
 
 ## Klasör Hiyerarşisi
 
@@ -80,18 +96,28 @@ tedarikcim/
 │   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
-│   │   └── faz-0.md
+│   │   └── faz-0.md, faz-1.md
 │   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
 │   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
 │   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
-├── public/                       Statik dosyalar (simgeler)
 ├── src/
-│   └── app/                      Next.js App Router: düzen, sayfa, genel stiller
+│   ├── app/                      Next.js App Router: düzen, sayfalar, genel stiller
+│   └── components/
+│       ├── ui/                   shadcn/ui bileşenleri
+│       └── ortak/                Boş, yükleniyor ve hata durumları, testleri
+├── supabase/
+│   └── config.jsonc              Yerel Supabase ayarları
+├── .github/workflows/
+│   └── denetim.yml               Otomatik lint, tip denetimi, test ve build
 ├── package.json                  Komutlar ve bağımlılıklar
 ├── package-lock.json             Kilitli sürümler
 ├── next.config.ts                Next.js ayarları
 ├── tsconfig.json                 TypeScript ayarları
 ├── eslint.config.mjs             Lint kuralları
+├── vitest.config.mts             Birim testi ayarları
+├── components.json               shadcn/ui ayarları
+├── .env.example                  Ortam değişkeni adları
+├── .nvmrc                        Node.js sürümü
 └── .gitignore                    Depoya girmeyen dosyalar
 ```
 
@@ -99,9 +125,7 @@ Sonraki adımlarda eklenecek klasörler:
 
 | Klasör | İçerik | Ne zaman |
 |---|---|---|
-| `src/components/` | Arayüz bileşenleri (shadcn/ui ve projeye özgü) | Faz 1 |
-| `.github/workflows/` | Otomatik lint, test ve build denetimi | Faz 1 |
-| `supabase/` | Veritabanı yapılandırması ve geçişleri | Faz 1–2 |
+| `supabase/migrations/` | Veritabanı geçişleri | Faz 2 |
 | `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 2 |
 | `e2e/` | Uçtan uca testler | Faz 14 |
 
@@ -118,11 +142,11 @@ Sonraki adımlarda eklenecek klasörler:
 | Kural özeti | [CLAUDE.md](CLAUDE.md) | Oturumların okuyacağı belgeler ve çalışma kuralları | C-d | Hazır |
 | Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
 | Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
-| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 kaydı hazır |
+| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 ve 1 kayıtları hazır |
 | Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 13–14'te yazılacak |
 
 ## GitHub
 
 Kaynak kod: https://github.com/umaryemre/tedarikcim
 
-Her faz ayrı bir dalda (`faz-N-...`) geliştirilir ve `main` dalına birleştirme isteğiyle (pull request) alınır. Commit mesajları Türkçedir ve `feat:`, `fix:`, `docs:`, `chore:` önekleriyle yazılır.
+Her faz ayrı bir dalda (`faz-N-...`) geliştirilir ve `main` dalına birleştirme isteğiyle (pull request) alınır. Commit mesajları Türkçedir ve `feat:`, `fix:`, `docs:`, `test:`, `chore:` önekleriyle yazılır.
