@@ -1,0 +1,50 @@
+{
+  // Yerel Supabase ayarları. Yazılmayan her alan varsayılan değerini alır.
+  // Tüm alanlar: https://supabase.com/docs/guides/local-development/cli/config
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "tedarikcim",
+
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    // Tek istekte dönebilecek en çok satır.
+    "max_rows": 100,
+    // Canlı projeyle aynı: yeni tablo API'ye kendiliğinden açılmaz,
+    // geçişte tablo başına açık `grant` yazılır.
+    "auto_expose_new_tables": false
+  },
+
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://127.0.0.1:3000"],
+    "enable_anonymous_sign_ins": false
+  },
+
+  // Dışarı e-posta gitmez; gönderilenler http://127.0.0.1:54324 adresinde okunur.
+  "local_smtp": { "enabled": true, "port": 54324 },
+
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "10MiB",
+    "analytics": { "enabled": false },
+    "vector": { "enabled": false }
+  },
+
+  // Anlık mesaj fazında (Faz 8) açılacak.
+  "realtime": { "enabled": false },
+
+  // Disk ve bellek tasarrufu için kapalı.
+  "studio": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}
