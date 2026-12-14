@@ -11,8 +11,8 @@
 | Alan | Bilgi |
 |---|---|
 | **Projenin Adı** | Tedarikçim |
-| **Projenin Konusu ve Amacı** | Ürettirmek ya da toptan almak isteyen alıcıyı üretici ve toptancıyla buluşturan Türkçe B2B web platformu. Amaç; talep açma, teklif toplama, teklifleri karşılaştırma, anlaşma ve sipariş adımlarını izleme, doğrulanmış firmalarla güvenli iletişim kurma süreçlerini tek bir yerde toplamaktır. |
-| **Kullanılan Temel Teknolojiler** | Next.js (App Router) + TypeScript, Supabase (PostgreSQL, Auth, Storage, Realtime), Tailwind CSS + shadcn/ui, Zod, Claude API, Vitest, Playwright |
+| **Projenin Konusu ve Amacı** | Alıcıları üretici ve toptancılarla buluşturan, talep açma, teklif karşılaştırma ve sipariş takibi sağlayan yapay zekâ destekli B2B web platformu. |
+| **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Claude API |
 | **Canlı Sunucu (Demo) URL** | [yayında eklenecek] |
 | **GitHub Kaynak Kod Linki** | https://github.com/umaryemre/tedarikcim |
 | **Öğrencinin Adı Soyadı** | [öğrenci dolduracak] |
@@ -49,31 +49,55 @@ npm run lint    # ESLint denetimi
 npm run build   # Üretim derlemesi
 ```
 
-Ortam değişkenleri (Supabase ve Claude API anahtarları) için `.env.example` dosyası Faz 0'da eklenecek; gerçek `.env` dosyası depoya girmez.
+Uygulama şu an ortam değişkeni gerektirmez. Supabase ve Claude API anahtarları gerektiğinde değişken adları `.env.example` dosyasıyla verilecek; gerçek `.env` dosyası depoya girmez.
 
 ## Klasör Hiyerarşisi
 
+Depoda bugün bulunan dosya ve klasörler:
+
 ```
 tedarikcim/
-├── README.md               Proje dosyası: künye, kurulum, yapı (bu dosya)
-├── PROJE_MAKALESI.md       Proje makalesi: problem, mimari, hedef kitle, kazanımlar
-├── CLAUDE.md               Yapay zekâ oturumları için kısa kural özeti (Faz 0)
+├── README.md                     Proje dosyası: künye, kurulum, yapı (bu dosya)
+├── PROJE_MAKALESI.md             Proje makalesi: problem, mimari, hedef kitle, kazanımlar
+├── CLAUDE.md                     Yapay zekâ oturumları için kısa kural özeti
 ├── .cursor/
-│   └── rules/              Dört ilke: güvenlik, performans, kullanıcı deneyimi, tasarım
-├── .github/
-│   └── workflows/          Sürekli entegrasyon: lint, tip denetimi, test, build (Faz 0)
+│   └── rules/                    Dört ilkenin ayrıntılı kuralları
+│       ├── README.md
+│       ├── guvenlik.mdc
+│       ├── performans.mdc
+│       ├── kullanici-deneyimi.mdc
+│       └── tasarim.mdc
 ├── docs/
-│   ├── PLAN.md             Ana plan: kapsam, teknoloji, çalışma düzeni, fazlar
-│   ├── TEKNOLOJILER.md     Kullanılan paketler ve kesin sürümleri (Faz 0)
-│   ├── SOZLESME.md         Ortak bağlam: klasör düzeni, adlandırma, sayfa haritası (Faz 0)
-│   ├── KOD_HARITASI.md     Dosya ve klasörlerin güncel haritası (her faz sonunda)
-│   ├── yol-haritasi/       Faz faz yapılacaklar listeleri (faz-0.md … faz-8.md)
-│   └── oturumlar/          Her geliştirme oturumunun özeti
-├── public/                 Statik dosyalar (simgeler, görseller)
+│   ├── plan/                     Ana plan ve faz faz yol haritası
+│   │   ├── README.md
+│   │   ├── PLAN.md
+│   │   └── faz-0.md … faz-8.md   Her faz için yapılacaklar listesi
+│   ├── oturumlar/                Geliştirme oturumlarının özetleri
+│   │   ├── README.md
+│   │   └── faz-0.md
+│   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
+│   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
+│   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
+├── public/                       Statik dosyalar (simgeler)
 ├── src/
-│   └── app/                Next.js App Router sayfaları, düzen ve genel stiller
-└── supabase/               Veritabanı yapılandırması ve geçişleri (Faz 0–1)
+│   └── app/                      Next.js App Router: düzen, sayfa, genel stiller
+├── package.json                  Komutlar ve bağımlılıklar
+├── package-lock.json             Kilitli sürümler
+├── next.config.ts                Next.js ayarları
+├── tsconfig.json                 TypeScript ayarları
+├── eslint.config.mjs             Lint kuralları
+└── .gitignore                    Depoya girmeyen dosyalar
 ```
+
+Sonraki adımlarda eklenecek klasörler:
+
+| Klasör | İçerik | Ne zaman |
+|---|---|---|
+| `src/components/` | Arayüz bileşenleri (shadcn/ui ve projeye özgü) | Faz 0 teknik altyapı |
+| `.github/workflows/` | Otomatik lint, test ve build denetimi | Faz 0 teknik altyapı |
+| `supabase/` | Veritabanı yapılandırması ve geçişleri | Faz 0 teknik altyapı, Faz 1 |
+| `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 1 |
+| `e2e/` | Uçtan uca testler | Faz 7 |
 
 ## Dokümantasyon Yapısı
 
@@ -81,14 +105,15 @@ tedarikcim/
 |---|---|---|---|---|
 | Proje dosyası | [README.md](README.md) | Künye, özet, kurulum, klasör yapısı, belge listesi | Kapak sayfası, A | Hazır |
 | Proje makalesi | [PROJE_MAKALESI.md](PROJE_MAKALESI.md) | Problem tanımı, çözüm mimarisi, hedef kitle, kazanımlar | B | Hazır |
-| Ana plan | [docs/PLAN.md](docs/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
-| Faz yol haritası | [docs/yol-haritasi/](docs/yol-haritasi/) | Her faz için amaç, yapılacaklar, kabul ölçütleri | C-a, C-c | Faz 0'da tamamlanıyor |
-| Teknolojiler ve sürümler | `docs/TEKNOLOJILER.md` | Paketlerin kesin sürümleri ve seçilme nedenleri | C-b | Faz 0'da tamamlanıyor |
-| Dört ilke | [.cursor/rules/](.cursor/rules/) | Güvenlik, performans, kullanıcı deneyimi, tasarım kuralları | C-d | Faz 0'da tamamlanıyor |
-| Ortak sözleşme | `docs/SOZLESME.md` | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | C-d | Faz 0'da tamamlanıyor |
-| Kod haritası | `docs/KOD_HARITASI.md` | Dosya ve klasörlerin kısa haritası | A | Faz 0'da tamamlanıyor |
-| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0'da tamamlanıyor |
-| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 7 |
+| Ana plan | [docs/plan/PLAN.md](docs/plan/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
+| Faz yol haritası | [docs/plan/](docs/plan/) | Her faz için amaç, yapılacaklar, kabul ölçütleri, dört ilke | C-a, C-c, C-d | Hazır |
+| Teknolojiler ve sürümler | [docs/TEKNOLOJILER.md](docs/TEKNOLOJILER.md) | Paketlerin kesin sürümleri ve seçilme nedenleri | C-b | Hazır |
+| Dört ilke | [.cursor/rules/](.cursor/rules/) | Güvenlik, performans, kullanıcı deneyimi, tasarım kuralları | C-d | Hazır |
+| Kural özeti | [CLAUDE.md](CLAUDE.md) | Oturumların okuyacağı belgeler ve çalışma kuralları | C-d | Hazır |
+| Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
+| Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
+| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 kaydı hazır |
+| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 7'de yazılacak |
 
 ## GitHub
 

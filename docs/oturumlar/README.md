@@ -10,4 +10,4 @@ Her faz için bir dosya bulunur: `faz-0.md`, `faz-1.md` … Her dosyada:
 - Açılan birleştirme isteğinin (pull request) bağlantısı
 - Açık kalan sorular
 
-Ayrıntılı çalışma düzeni için [docs/PLAN.md](../PLAN.md) dosyasının 3. bölümüne bakın.
+Ayrıntılı çalışma düzeni için [docs/plan/PLAN.md](../plan/PLAN.md) dosyasının 3. bölümüne bakın.
