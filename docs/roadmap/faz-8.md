@@ -2,6 +2,8 @@
 
 **Dal:** `faz-8-mesajlasma` · **Model / efor:** Opus / high · **Önkoşul:** Faz 7
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Tarafların teklif ve anlaşma üzerinden sistem içinde anlık yazışmasını, önemli gelişmelerden bildirimle haberdar olmasını sağlamak.

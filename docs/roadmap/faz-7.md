@@ -2,6 +2,8 @@
 
 **Dal:** `faz-7-siparis` · **Model / efor:** Opus / high · **Önkoşul:** Faz 6
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Anlaşma durumları, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Kabul edilen teklifi, kapora ve numune adımlarıyla baştan sona izlenebilir bir siparişe dönüştürmek.

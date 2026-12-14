@@ -2,6 +2,8 @@
 
 **Dal:** `faz-6-teklif` · **Model / efor:** Opus / high · **Önkoşul:** Faz 5
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Sabit değerler, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Üretici ve toptancıların taleplere teklif vermesini, alıcının teklifleri aynı ölçütlerle karşılaştırıp birini kabul etmesini sağlamak.

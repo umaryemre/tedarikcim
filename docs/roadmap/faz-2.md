@@ -2,6 +2,8 @@
 
 **Dal:** `faz-2-veri-modeli` · **Model / efor:** Opus / high · **Önkoşul:** Faz 1
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Adlandırma, Roller, Tablolar, Sabit değerler, Anlaşma durumları · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`
+
 ## Amaç
 
 Projenin bütün tablolarını, satır düzeyi yetki kurallarını (RLS), dosya depolarını ve örnek veriyi kurmak. Sonraki fazlar bu temelin üstüne yalnızca ekran ve iş kuralı ekler.

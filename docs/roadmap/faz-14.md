@@ -2,6 +2,8 @@
 
 **Dal:** `faz-14-testler` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 13
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Roller, Anlaşma durumları, Sayfa haritası · `.cursor/rules/` → `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Temel akışları baştan sona otomatik denemek, uç durumları zorlamak, gerçek kişilerle denemek ve sonuçları raporlamak (formun D-c maddesi).

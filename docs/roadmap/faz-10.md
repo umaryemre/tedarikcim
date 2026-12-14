@@ -2,6 +2,8 @@
 
 **Dal:** `faz-10-yonetici` · **Model / efor:** Opus / medium, sonunda Opus / high inceleme · **Önkoşul:** Faz 9
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Roller, Tablolar, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Yöneticinin başvuruları, ilanları, kullanıcıları ve itirazları tek yerden yönettiği, her kararın kayda geçtiği paneli tamamlamak.

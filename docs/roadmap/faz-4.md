@@ -2,6 +2,8 @@
 
 **Dal:** `faz-4-akis` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 3
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Sabit değerler, Sayfa haritası, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Kullanıcıların talep ve stok ilanı açtığı, akışta gördüğü bölümü kurmak. Faz sonunda her ilan yalnızca görmesi gereken kişilere görünür.

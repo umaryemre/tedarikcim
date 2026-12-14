@@ -2,6 +2,8 @@
 
 **Dal:** `faz-13-denetim` · **Model / efor:** Opus / high · **Önkoşul:** Faz 12
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Roller, Tablolar · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`
+
 ## Amaç
 
 Yeni özellik eklemeden uygulamanın güvenliğini denemek, hızını ölçmek ve bulguları kapatmak.

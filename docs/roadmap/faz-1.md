@@ -2,6 +2,8 @@
 
 **Dal:** `faz-1-altyapi` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 0
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Klasör düzeni, Adlandırma · `.cursor/rules/` → `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Boş iskeleti geliştirmeye hazır hale getirmek: arayüz bileşenleri, yerel veritabanı, test altyapısı ve her gönderimde çalışan otomatik denetim.

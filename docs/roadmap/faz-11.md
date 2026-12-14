@@ -2,6 +2,8 @@
 
 **Dal:** `faz-11-ai-talep` · **Model / efor:** Opus / high · **Önkoşul:** Faz 6 (parça bazlı teklif)
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Tablolar, Ortak davranış · `.cursor/rules/` → `guvenlik.mdc`, `performans.mdc`, `kullanici-deneyimi.mdc`
+
 ## Amaç
 
 Alıcının ürününü teknik olarak tarif etmesine ve üretilebilir parçalara ayırmasına yardım etmek. Yapay zekâ yalnızca öneri üretir; son karar kullanıcınındır.

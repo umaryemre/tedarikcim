@@ -4,6 +4,7 @@ Bu klasör ana planı ([PLAN.md](PLAN.md)) ve projenin faz faz yol haritasını 
 
 Her faz için bir dosya bulunur: `faz-0.md` … `faz-16.md`. Her dosya işaret kutulu bir yapılacaklar listesidir ve şu bölümlerden oluşur:
 
+- **Önce oku:** oturumun okuyacağı belge ve bölümler; gerisi açılmaz
 - **Amaç:** fazın sonunda ne elde edilecek
 - **Yapılacaklar:** işaret kutulu görev listesi
 - **Dokunulacak alanlar:** değişecek klasör ve dosyalar
@@ -12,6 +13,14 @@ Her faz için bir dosya bulunur: `faz-0.md` … `faz-16.md`. Her dosya işaret k
 - **Dört ilke:** güvenlik, performans, kullanıcı deneyimi ve tasarım açısından bu faza özgü maddeler
 
 Fazların genel listesi ve sırası [PLAN.md](PLAN.md) dosyasının 5. bölümündedir.
+
+## Token dostu düzen (form C-c)
+
+- Her faz ayrı dosyada ve ayrı sohbette yürür; bir sohbet yalnızca kendi faz dosyasını açar.
+- Faz dosyası en fazla 80 satırdır ve kendi başına yeter: ana planı ya da diğer fazları okumak gerekmez.
+- Dosyanın başındaki "Önce oku" satırı, hangi belgenin hangi bölümünün okunacağını söyler.
+- Kod tabanı taranmaz; dosya yerleri `docs/KOD_HARITASI.md` içindedir ve her faz sonunda güncellenir.
+- Faz sonunda en fazla 10 satır rapor verilir; ayrıntı `docs/oturumlar/` altına yazılır.
 
 ## Fazlar
 

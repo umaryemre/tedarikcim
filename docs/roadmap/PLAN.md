@@ -68,7 +68,7 @@ Hızlı mod notu: oturum başlatırken model ve efor seçilebiliyor, hızlı mod
 ### Token kuralları
 
 1. **Tek ortak bağlam dosyası:** `docs/SOZLESME.md` (en fazla ~200 satır): tablo listesi, sayfa haritası, klasör düzeni, adlandırma kuralları. Her oturum kod tabanını taramak yerine bunu okur.
-2. **Faz dosyası kendi başına yeter:** amaç, dokunulacak dosyalar, kabul ölçütleri, kapsam dışı. En fazla ~150 satır.
+2. **Faz dosyası kendi başına yeter:** amaç, dokunulacak dosyalar, kabul ölçütleri, kapsam dışı. En fazla 80 satır.
 3. **Kısa rapor:** her oturum en fazla 10 satır döner: değişen dosyalar, test ve build sonucu, açık sorular.
 4. **Beyin kod okumaz:** kontrol `git diff --stat`, test çıktısı ve build sonucuyla yapılır. Ayrıntılı inceleme gerekiyorsa Opus inceleme ajanına verilir.
 5. **Faz sonunda harita güncellenir:** `docs/KOD_HARITASI.md`. Sonraki faz yeniden keşif yapmaz.

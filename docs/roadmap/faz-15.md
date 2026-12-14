@@ -2,6 +2,8 @@
 
 **Dal:** `faz-15-yayina-hazirlik` · **Model / efor:** Opus / medium · **Önkoşul:** Faz 14
 
+**Önce oku (yalnızca bunlar):** `docs/KOD_HARITASI.md` · `docs/SOZLESME.md` → Klasör düzeni, Sayfa haritası · `.cursor/rules/` → `guvenlik.mdc`, `kullanici-deneyimi.mdc`, `tasarim.mdc`
+
 ## Amaç
 
 Uygulamayı canlıya alınabilir duruma getirmek: üretim derlemesi, ortam değişkenleri, yasal sayfalar ve hata sayfaları (formun E maddesi).
