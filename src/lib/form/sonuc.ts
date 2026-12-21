@@ -13,6 +13,8 @@ export const ALAN_HATASI = "Formda düzeltilmesi gereken alanlar var.";
 export const ASKIDA = "Hesabınız askıda olduğu için bu işlemi yapamazsınız. Gerekçe sayfanın üstünde yazar; görünmüyorsa sayfayı yenileyin.";
 /** Askıdaki hesabın yazmasını reddeden veritabanı tetikleyicisinin hata kodu. */
 export const ASKIDA_KODU = "AH001";
+export const BAGLANTI_YOK =
+  "Sunucuya ulaşılamadı. Bağlantınızı denetleyip yeniden gönderin; yazdıklarınız duruyor.";
 export const OTURUM_YOK = "Oturumunuz kapanmış. Yeniden giriş yapıp tekrar deneyin.";
 
 /**

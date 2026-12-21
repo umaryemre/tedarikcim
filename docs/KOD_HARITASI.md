@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 13. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır.
+**Son güncelleme:** Faz 14. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır. Temel akışlar uçtan uca testlerle denenir.
 
 ## Uygulama
 
@@ -16,7 +16,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/favicon.ico` | Site simgesi |
 | `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
 | `src/instrumentation-client.ts` | Tarayıcıda ilk çalışan kod: Zod'un `eval` denemesini kapatır (CSP) |
-| `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir |
+| `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir (sunucu işlemi isteğini yönlendirmez); `proxy.test.ts` |
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
 | `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
 | `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar |
@@ -38,7 +38,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/yonetim/itirazlar/` | İtiraz listesi (`?liste=kararli`, imleçli); `[id]` itirazın dosyası: açıklama, yanıt, adımlar, dekont, yazışma, karar |
 | `src/app/api/ai/` | `talep/route.ts`, `parca/route.ts`: öneri uçları; gövdeleri `lib/ai/oneri.ts` içindedir |
 | `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `ListeKarti` (ilan, ürün ve firma kartının ortak gövdesi, `IZGARA`); `SonucIletisi`; `ust-menu` (`HesapMenusu`, `UstMenu`; iki sabit satır), `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe) |
-| `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak, isteğe bağlı onay penceresi (`onay`); etiket, alan, yardım metni |
+| `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak, isteğe bağlı onay penceresi (`onay`), koparsa bağlantı iletisi; etiket, alan, yardım metni |
 | `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
 | `src/components/gonderi/` | `gonderi-karti` (kart, liste, iskelet), `gonderi-formu`, `parca-listesi`, `gorsel-alani`, `rozetler`, `durum-dugmesi`; `filtre-cubugu` (istemci), `etkin-filtreler` |
 | `src/components/stok/` | `urun-karti`, `urun-formu`, `kademe-listesi`, `fiyat-tablosu`, `fiyat-hesaplayici` (istemci), `rozetler`, `urun-durumu-dugmesi` |
@@ -101,6 +101,10 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `tests/olcum/sorgular.test.ts` | Büyük veride uygulamanın sorgu süreleri; sınır 200 ms |
 | `tests/degerlendirme/ornek-talepler.json` | Aramanın değerlendirme kümesi: talep ve beklenen firma |
 | `vitest.yetki.config.mts`, `scripts/yetki-testi.mjs` | Yetki testi ayarı ve betiği |
+| `e2e/duzenek.ts`, `e2e/yardimci.ts` | Uçtan uca testlerin ortak düzeneği (örnek hesap açma ve silme, oturum, konsol denetimi) ve yardımcıları (Mailpit'ten e-posta, veri kurma, adım düğmesi) |
+| `e2e/kayit-dogrulama`, `teklif-kabul`, `siparis`, `itiraz` (`.spec.ts`) | Dört temel akış |
+| `e2e/yetkisiz-erisim`, `uc-durumlar`, `klavye`, `ekranlar` (`.spec.ts`) | Yetkisiz erişim; çift basma, iki sekme, kopan bağlantı, çevrimdışı, yavaş bağlantı, oturum, aşırı girdiler, dış servisler; klavye; üç genişlikte ekran ve axe denetimi |
+| `playwright.config.ts`, `scripts/e2e.mjs` | Uçtan uca test ayarı (3100 portu, üretim derlemesi) ve betiği (adresleri `supabase status` çıktısından okur) |
 | `vitest.olcum.config.mts`, `scripts/buyuk-veri.sql` | Sorgu ölçümünün ayarı ve 10.000 ilanlık verisi (yalnızca yerel) |
 | `scripts/lighthouse-olc.mjs` | Dört ekranın Lighthouse ölçümü; Lighthouse ayrıca kurulur (dosyanın başında yazar) |
 | `scripts/yerel-supabase.mjs` | Betiklerin ortak işlevi: adresleri `supabase status` çıktısından okur |
@@ -119,7 +123,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/config.jsonc` | Yerel Supabase servisleri ve portları |
 | `.env.example` | Ortam değişkeni adları |
 | `.nvmrc` | Node sürümü; GitHub Actions da bunu okur |
-| `.github/workflows/denetim.yml` | Her birleştirme isteğinde lint, tip denetimi, test, build; ayrı işte yerel Supabase açılıp yetki testleri |
+| `.github/workflows/denetim.yml` | Her birleştirme isteğinde lint, tip denetimi, test, build; ayrı işlerde yerel Supabase açılıp yetki testleri ve uçtan uca testler |
 | `.gitignore` | Depoya girmeyenler (`.env`, derleme çıktıları) |
 
 ## Belgeler ve kurallar
@@ -133,7 +137,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `docs/roadmap/` | Ana plan ve faz dosyaları |
 | `docs/TEKNOLOJILER.md` | Sürümler ve seçim nedenleri |
 | `docs/DEGERLENDIRME.md` | Vektör modeli karşılaştırması ve önerilerin sonuç tablosu |
-| `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları, önce/sonra değerleri |
+| `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları (Faz 13); uçtan uca testler, uç durumlar, ekran denetimi, kullanılabilirlik yönergesi (Faz 14) |
 | `docs/SOZLESME.md` | Adlandırma, roller, tablolar, sayfa haritası |
 | `docs/oturumlar/` | Oturum kayıtları |
 | `.cursor/rules/` | Dört ilkenin ayrıntılı kuralları |
@@ -152,6 +156,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run db:durum` | Yerel adresler ve anahtarlar |
 | `npm run db:sifirla` | Yerel veritabanını baştan kurar: geçişler ve örnek veri |
 | `npm run test:yetki` | Yetki testleri (yerel Supabase açık olmalı; atlanmaz, açık değilse hata verir) |
+| `npm run test:e2e` | Uçtan uca testler; uygulamayı derleyip 3100 portunda açar (yerel Supabase açık olmalı; ilk kez `npx playwright install chromium`) |
 | `npm run olc:sorgu` | Sorgu sürelerini ölçer; önce `scripts/buyuk-veri.sql` yüklenir |
 | `npm run db:tipler` | Veritabanı türlerini yeniden üretir |
 | `npm run ai:vektor` | Bekleyen vektörleri hesaplar; ilk çalıştırmada modeli indirir (yaklaşık 215 MB, `.modeller/`) |

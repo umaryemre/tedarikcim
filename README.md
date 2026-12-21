@@ -60,6 +60,7 @@ npm run db:durum     # Adresleri ve yerel anahtarları gösterir
 npm run db:durdur    # Durdurur; veriler korunur
 npm run db:sifirla   # Veritabanını baştan kurar: geçişler ve örnek veri
 npm run test:yetki   # Yetki testleri (yerel Supabase açık olmalı)
+npm run test:e2e     # Uçtan uca testler: uygulamayı derleyip gerçek tarayıcıyla dener
 npm run db:tipler    # Veritabanı türlerini src/lib/supabase/veritabani.ts içine üretir
 ```
 
@@ -78,7 +79,9 @@ npm test             # Birim testleri
 npm run build        # Üretim derlemesi
 ```
 
-Aynı dört denetim her birleştirme isteğinde GitHub Actions'ta da çalışır.
+Aynı dört denetim her birleştirme isteğinde GitHub Actions'ta da çalışır; ayrı işlerde yerel Supabase açılıp yetki ve uçtan uca testler de çalışır.
+
+Uçtan uca testler (`npm run test:e2e`) Playwright ile Chromium kullanır; ilk kez `npx playwright install chromium` gerekir. Yerel Supabase açık olmalıdır. Uygulama 3100 portunda üretim derlemesiyle açılır. Her test kendi örnek hesaplarını açıp siler, testler paralel çalışır; sonuçlar [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) içindedir.
 
 ## Klasör Hiyerarşisi
 
@@ -121,9 +124,10 @@ tedarikcim/
 │   ├── sablonlar/                Kayıt onayı ve parola sıfırlama e-postaları
 │   └── seed.sql                  Örnek veri (yalnızca yerel)
 ├── tests/yetki/                  Gerçek yerel veritabanına karşı yetki testleri
-├── scripts/                      Yardımcı betikler (`yetki-testi.mjs`)
+├── e2e/                          Uçtan uca testler (Playwright): akışlar, uç durumlar, ekranlar
+├── scripts/                      Yardımcı betikler (`yetki-testi.mjs`, `e2e.mjs`)
 ├── .github/workflows/
-│   └── denetim.yml               Otomatik lint, tip denetimi, test ve build
+│   └── denetim.yml               Otomatik lint, tip denetimi, test, build, yetki ve uçtan uca testler
 ├── package.json                  Komutlar ve bağımlılıklar
 ├── package-lock.json             Kilitli sürümler
 ├── next.config.ts                Next.js ayarları
@@ -131,17 +135,12 @@ tedarikcim/
 ├── eslint.config.mjs             Lint kuralları
 ├── vitest.config.mts             Birim testi ayarları
 ├── vitest.yetki.config.mts       Yetki testi ayarları
+├── playwright.config.ts          Uçtan uca test ayarları
 ├── components.json               shadcn/ui ayarları
 ├── .env.example                  Ortam değişkeni adları
 ├── .nvmrc                        Node.js sürümü
 └── .gitignore                    Depoya girmeyen dosyalar
 ```
-
-Sonraki adımlarda eklenecek klasörler:
-
-| Klasör | İçerik | Ne zaman |
-|---|---|---|
-| `e2e/` | Uçtan uca testler | Faz 14 |
 
 ## Dokümantasyon Yapısı
 
@@ -157,7 +156,7 @@ Sonraki adımlarda eklenecek klasörler:
 | Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
 | Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
 | Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 ve 1 kayıtları hazır |
-| Test raporu | [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) | Testler, uç durumlar, sonuçlar | D-c | Güvenlik ve performans hazır; uçtan uca testler Faz 14'te |
+| Test raporu | [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) | Testler, uç durumlar, sonuçlar | D-c | Güvenlik, performans, uçtan uca testler ve uç durumlar hazır; gerçek kişilerle deneme bekliyor |
 
 ## GitHub
 

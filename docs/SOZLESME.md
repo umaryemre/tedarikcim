@@ -277,6 +277,16 @@ Puan:
 - Üst alan iki sabit satırdır (`HesapMenusu`, `UstMenu`); menü alt satıra kırılırsa sayfa kayar.
 - Yeni tablo `tests/yetki/rol-matrisi.test.ts` içindeki üç listeden birine yazılır.
 
+## Testler (Faz 14)
+
+- Dört test katmanı: birim (`src/**/*.test.ts`, `npm test`), yetki (`tests/yetki/`, `npm run test:yetki`), uçtan uca (`e2e/`, `npm run test:e2e`) ve ölçüm (`tests/olcum/`).
+- Uçtan uca test her zaman `e2e/duzenek.ts` içindeki `test` ile yazılır: `hesap()` örnek hesap açar ve test sonunda siler, `oturum()` ayrı çerezli oturum açar. Testler birbirinin verisine dayanmaz, paralel çalışır.
+- Örnek hesaplar `…@e2e.tedarikcim.test` adresindedir; deneme hesapları (`demo.*`) giriş sınırına takılmamak için uçtan uca testte kullanılmaz.
+- Testin sonunda tarayıcı konsolu denetlenir: hata, yakalanmamış istisna ya da 400 ve üstü yanıt testi düşürür. Bilerek üretilen hata `test.use({ beklenenHatalar: [/…/] })` ile tek bir düzenli ifadeyle yazılır.
+- Öğeler rol ve erişilebilir adla bulunur (`getByRole`, `getByLabel`); sınıf adı ya da `data-*` seçici kullanılmaz. Erişilebilir adı olmayan öğe testte de bulunamaz.
+- Yeni sayfa `e2e/ekranlar.spec.ts` içindeki ilgili role eklenir; üç genişlikte taşma, başlık, yazı boyutu ve axe denetiminden geçer.
+- Form gönderiminde ağ koparsa `IslemFormu` hata ekranına düşmez, `BAGLANTI_YOK` iletisini gösterir. `proxy` sunucu işlemi isteklerini (`next-action` başlıklı POST) girişe yönlendirmez; oturumu işlem denetler.
+
 ## Örnek veri ve deneme hesapları
 
 `npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (biri dört parçalı "Elektrikli yükselen masa"), 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
