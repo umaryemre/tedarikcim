@@ -29,7 +29,7 @@ type IslemFormuProps = {
   sema: z.ZodType;
   /** Birden fazla değer alan alanlar (onay kutuları). */
   coklu?: readonly string[];
-  gonder: string;
+  gonder: ReactNode;
   gonderiliyor: string;
   /** Başarılı sonuçta form yerine yalnızca ileti gösterilir. */
   basariylaKapan?: boolean;

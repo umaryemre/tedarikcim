@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SohbetDugmesi } from "@/components/mesaj/sohbet-dugmesi";
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -71,6 +72,9 @@ export function VerilenTeklifKarti({ teklif, bugun }: { teklif: VerilenTeklif; b
             </Button>
             <GeriCekDugmesi teklifId={teklif.id} ilan={baslik} />
           </div>
+        )}
+        {(teklif.durum === "beklemede" || teklif.durum === "kabul") && (
+          <SohbetDugmesi teklifId={teklif.id} kime={`alıcı, ${baslik}`} />
         )}
       </CardContent>
     </Card>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { z } from "zod";
 import { IZGARA } from "@/components/gonderi/gonderi-karti";
 import { BosDurum } from "@/components/ortak/bos-durum";
 import { Sayfalar } from "@/components/ortak/liste-gezinme";
@@ -37,9 +38,15 @@ export default function TekliflerimSayfasi({ searchParams }: PageProps<"/teklifl
 }
 
 async function Icerik({ searchParams }: Pick<PageProps<"/tekliflerim">, "searchParams">) {
-  const [oturum, { imlec: hamImlec, sonuc }] = await Promise.all([oturumIste(YOL), searchParams]);
+  const [oturum, { imlec: hamImlec, sonuc, teklif }] = await Promise.all([oturumIste(YOL), searchParams]);
   const imlec = imlecOku(hamImlec);
-  const { teklifler, sonraki } = await verilenTeklifleriOku({ verenId: oturum.kullaniciId, imlec });
+  // Bildirimden gelen bağlantı tek teklifi gösterir.
+  const teklifId = z.uuid().safeParse(teklif).data;
+  const { teklifler, sonraki } = await verilenTeklifleriOku({
+    verenId: oturum.kullaniciId,
+    imlec,
+    teklifId,
+  });
   const ileti = typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
   const bugun = gunYaz(new Date());
 
@@ -54,6 +61,11 @@ async function Icerik({ searchParams }: Pick<PageProps<"/tekliflerim">, "searchP
             </li>
           ))}
         </ul>
+      ) : teklifId ? (
+        <BosDurum
+          baslik="Teklif bulunamadı"
+          aciklama="Bu teklif size ait değil ya da silinmiş. Bütün tekliflerinizi listeden açabilirsiniz."
+        />
       ) : imlec ? (
         <BosDurum
           baslik="Daha eski teklif yok"
@@ -76,7 +88,7 @@ async function Icerik({ searchParams }: Pick<PageProps<"/tekliflerim">, "searchP
       )}
       <Sayfalar
         ad="teklifler"
-        basYolu={imlec && YOL}
+        basYolu={(imlec || teklifId) && YOL}
         sonrakiYol={sonraki && `${YOL}?imlec=${encodeURIComponent(sonraki)}`}
       />
     </>

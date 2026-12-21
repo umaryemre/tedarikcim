@@ -83,7 +83,7 @@ export async function anlasmaAyrintisi(istemci: SupabaseClient<Database>, id: st
   const { data, error } = await istemci
     .from("anlasmalar")
     .select(
-      `id, gonderi_id, tur, baslik, talep_aciklamasi, parca_ad, parca_aciklamasi, adet, durum, numune,
+      `id, gonderi_id, teklif_id, tur, baslik, talep_aciklamasi, parca_ad, parca_aciklamasi, adet, durum, numune,
        alici_id, alici_ad, saglayici_id, saglayici_ad, birim_fiyat_kurus, kalip_maliyeti_kurus,
        numune_ucreti_kurus, kapora_orani, kapora_tutari_kurus, olusturulma, guncellenme,
        teklif:teklifler(sure_gun, not_metni, kalip_maliyeti_kurus, numune_ucreti_kurus),

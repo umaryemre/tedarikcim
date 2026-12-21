@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { SohbetDugmesi } from "@/components/mesaj/sohbet-dugmesi";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -133,6 +134,9 @@ function Karar({ teklif, ...tablo }: TabloProps & { teklif: GelenTeklif }) {
           firmaAdi={teklif.firma?.ad ?? "Teklif veren"}
           ozet={engel ? undefined : kabulOzeti(tablo, teklif)}
         />
+      )}
+      {(teklif.durum === "beklemede" || teklif.durum === "kabul") && (
+        <SohbetDugmesi teklifId={teklif.id} kime={teklif.firma?.ad ?? "teklif veren"} />
       )}
     </div>
   );

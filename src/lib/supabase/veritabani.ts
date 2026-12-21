@@ -449,14 +449,14 @@ isOneToOne: false
                   ]
                 },"sohbetler": {
                   Row: {
-                    "alici_id": string,"anlasma_id": string | null,"id": string,"olusturulma": string,"saglayici_id": string,"teklif_id": string | null
+                    "alici_ad": string,"alici_id": string,"anlasma_id": string | null,"baslik": string,"id": string,"olusturulma": string,"parca_ad": string | null,"saglayici_ad": string,"saglayici_id": string,"son_mesaj_zamani": string | null,"teklif_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alici_id": string,"anlasma_id"?: string | null,"id"?: string,"olusturulma"?: string,"saglayici_id": string,"teklif_id"?: string | null
+                    "alici_ad"?: string,"alici_id": string,"anlasma_id"?: string | null,"baslik"?: string,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id": string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
                   }
                   Update: {
-                    "alici_id"?: string,"anlasma_id"?: string | null,"id"?: string,"olusturulma"?: string,"saglayici_id"?: string,"teklif_id"?: string | null
+                    "alici_ad"?: string,"alici_id"?: string,"anlasma_id"?: string | null,"baslik"?: string,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id"?: string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -669,6 +669,9 @@ isOneToOne: false
 "ilan_anlasmasi_tamam":
 { Args: { "p_gonderi_id": string }; Returns: boolean
                            },
+"iletisim_maskele":
+{ Args: { "p_metin": string }; Returns: string
+                           },
 "kapora_gonder":
 { Args: { "p_anlasma_id": string,"p_dekont_yolu"?: string,"p_gonderim_tarihi": string,"p_surum": string }; Returns: undefined
                            },
@@ -677,6 +680,9 @@ isOneToOne: false
                            },
 "rol_var_mi":
 { Args: { "p_rol": Database["public"]['Enums']["rol"] }; Returns: boolean
+                           },
+"sohbet_ac":
+{ Args: { "p_teklif_id": string }; Returns: string
                            },
 "stok_urunu_kaydet":
 { Args: { "p_aciklama": string,"p_ad": string,"p_birim": string,"p_gorsel_yolu"?: string,"p_id"?: string,"p_kademeler": Json,"p_kategori_id": string,"p_stok_adedi": number }; Returns: string

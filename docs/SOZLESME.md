@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -74,12 +74,12 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `anlasmalar` | Kabul edilen teklif, taraflar, talep metninin kopyası, sabitlenen kapora oranı ve tutarı, durum, sıranın kimde olduğu | 2, 7 |
 | `anlasma_olaylari` | Durum geçişlerinin değişmez kaydı | 2 |
 | `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
-| `sohbetler`, `mesajlar` | Teklif ve anlaşma bazlı yazışma | 2 |
-| `bildirimler` | Uygulama içi bildirim | 2 |
+| `sohbetler`, `mesajlar` | Teklif başına tek sohbet (kabulde anlaşmaya bağlanır), başlık ve taraf adlarının kopyası, son mesaj zamanı; mesajlar | 2, 8 |
+| `bildirimler` | Uygulama içi bildirim: tür, ilgili kaydın adı, ayrıntı, bağlantı, okundu | 2, 8 |
 | `puanlar` | Karşılıklı değerlendirme | 2 |
 | `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 2 |
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
-| `hiz_sinirlari` | Giriş, kayıt, parola, başvuru ve ilan deneme sayaçları (özetlenmiş anahtar) | 3 |
+| `hiz_sinirlari` | Giriş, kayıt, parola, başvuru, ilan, mesaj ve benzeri deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 11 |
 
 Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
@@ -136,7 +136,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 Kurallar:
 
 - Yetkisiz sütun yazılamaz: `firmalar.dogrulandi`, puan ve sayaç sütunları, `anlasmalar.durum`, `kapora_kayitlari.onaylandi` için istemciye sütun yetkisi verilmez. Rozet yalnızca yönetici başvuruyu onaylayınca tetikleyiciyle verilir.
-- Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı da bu kalıptadır (Faz 7); sohbet açma ve bildirim yazma sunucudadır (Faz 8).
+- Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı da bu kalıptadır (Faz 7); sohbet açma da böyledir, bildirimi tetikleyiciler yazar (Faz 8).
 - `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
 - Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
@@ -196,6 +196,16 @@ Kurallar:
 - İlan başlığı, açıklaması, parça ve taraf adları anlaşma açılırken kopyalanır (`anlasmalar_kopya`); ekran ilandan değil anlaşmadan okur.
 - `kapora_kayitlari` ve `itirazlar` satırı yalnızca `olay_id` doluysa siparişin parçasıdır. Doğrudan eklenen satır yok sayılır; Faz 9 itiraz listesi de buna göre süzmelidir.
 - Dekont `/anlasmalar/[id]/dekont/[kayit]` adresinden 60 saniyelik bağlantıyla açılır. Yönetici, kayda bağlı dekontu yalnızca itiraz varsa açar (depo kuralı).
+
+## Mesajlaşma ve bildirim (Faz 8)
+
+- Bir teklifin tek sohbeti vardır; `sohbet_ac(p_teklif_id)` açar ya da var olanı döndürür (`42501` taraf değil, `SH001` kapanmış teklif). Teklif kabul edilince aynı sohbetin `anlasma_id` alanı dolar. Mesajsız sohbet listede görünmez.
+- Anlaşma yokken telefon ve IBAN kayıttan önce `[gizlendi]` olur. Kalıplar hem `iletisimMaskele()` hem veritabanındaki `iletisim_maskele()` içindedir; yetki testi ikisini karşılaştırır. **Biri değişirse öteki de değişir.** API'ye doğrudan yazılan mesaj da tetikleyiciyle gizlenir.
+- Mesajın kimliğini tarayıcı üretir; aynı kimlikle yeniden gönderilen mesaj ikinci kez yazılmaz. Sınır: dakikada 30 mesaj (sunucuda ve veritabanında, `PT429`).
+- Mesajlar sondan başa 50'şer okunur (`mesajSayfasi`); sohbet, bildirim ve anlaşma listeleri aynı imleç biçimini kullanır.
+- Canlı veri `postgres_changes` ile gelir; yayında yalnızca `mesajlar` ve `bildirimler` vardır ve her satır dinleyenin RLS kuralından geçer. Sohbet kanalı yalnızca sohbet sayfası açıkken, bildirim kanalı oturum açıkken dinlenir. **Bu iki tablonun okuma kuralı değişirse canlı yayın da değişir.**
+- Bildirimi doğuran kayıtla aynı işlemde tetikleyici yazar: `yeni_teklif`, `teklif_ret`, `teklif_kabul`, `yeni_mesaj` ve anlaşma durumunun adı (`kapora_ulasmadi`, `numune_duzeltme` ayrı). Ekran metni `bildirimMetni(tur)` ile gelir. `anlasma_olaylari` satırı, onu yapmayan tarafa kendiliğinden bildirilir; yapan taraf değilse ikisine de.
+- Okunmamış mesajlar için sohbet başına tek bildirim tutulur. Sohbet açılınca mesajlar ve bildirimi okundu olur.
 
 ## Örnek veri ve deneme hesapları
 

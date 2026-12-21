@@ -20,6 +20,9 @@ const SINIRLAR = {
   urun: { kisi: { sinir: 120, saniye: 60 * DAKIKA }, ip: { sinir: 600, saniye: 60 * DAKIKA } },
   teklif: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
   anlasma: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
+  // Veritabanı da dakikada 30 mesajla sınırlar.
+  mesaj: { kisi: { sinir: 30, saniye: DAKIKA }, ip: { sinir: 150, saniye: DAKIKA } },
+  sohbet: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
 } satisfies Record<string, { kisi: Sinir; ip: Sinir }>;
 
 export const HIZ_SINIRI_ILETISI = "Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.";
