@@ -64,6 +64,21 @@ export const ITIRAZ_DURUMU_ETIKETI: Record<Turler["itiraz_durumu"], string> = {
   karara_baglandi: "Karara bağlandı",
 };
 
+export const ITIRAZ_NEDENI_ETIKETI: Record<Turler["itiraz_nedeni"], string> = {
+  kapora: "Kapora anlaşmazlığı",
+  gecikme: "Teslim gecikti",
+  kalite: "Ürün kusurlu ya da numuneye uymuyor",
+  eksik_teslim: "Eksik ya da yanlış teslim",
+  iletisim: "Karşı taraf yanıt vermiyor",
+  diger: "Diğer",
+};
+
+export const ITIRAZ_SONUCU_ETIKETI: Record<Turler["itiraz_sonucu"], string> = {
+  surdur: "Sipariş sürüyor",
+  iptal: "Anlaşma iptal edildi",
+  tamamlandi: "Sipariş tamamlandı sayıldı",
+};
+
 /** İzinli kapora oranları (yüzde). Veritabanındaki check kısıtıyla aynıdır. */
 export const KAPORA_ORANLARI = [10, 30, 50] as const;
 
@@ -111,6 +126,7 @@ export const KISIT_ILETILERI: Record<string, string> = {
   mesajlar_icerik_uzunluk: "Mesaj 1 ile 2000 karakter arasında olmalıdır.",
   puanlar_puan_aralik: "Puan 1 ile 5 arasında olmalıdır.",
   puanlar_anlasma_puanlayan_tekil: "Bu anlaşma için zaten puan verdiniz.",
+  puanlar_yorum_uzunluk: "Yorum en fazla 1000 karakter olabilir.",
   itirazlar_gerekce_uzunluk: "İtiraz gerekçesi 10 ile 2000 karakter arasında olmalıdır.",
   anlasma_olaylari_aciklama_uzunluk: "Açıklama en fazla 1000 karakter olabilir.",
   kapora_kayitlari_tarih_aralik: "Gönderim tarihi anlaşma günü ile bugün arasında olmalıdır.",

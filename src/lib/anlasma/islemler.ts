@@ -1,10 +1,9 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { dosyaTuruBul } from "@/lib/dogrulama/kurallar";
 import { kisitIletisi } from "@/lib/etiketler";
+import { belgeSil, belgeYukle } from "@/lib/form/dosya";
 import {
   ALAN_HATASI,
   alanHatasi,
@@ -14,7 +13,6 @@ import {
   type Sonuc,
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
 import { oturumOku } from "@/lib/yetki/oturum";
 import { eylemDurumu } from "./kurallar";
@@ -59,7 +57,7 @@ function sayfalariYenile(anlasmaId: string) {
 }
 
 /**
- * Kapora gönderimi dışındaki bütün adımlar. Yetkiyi, sırayı ve sürümü, anlaşmayı
+ * Kapora gönderimi ve itiraz dışındaki bütün adımlar. Yetkiyi, sırayı ve sürümü, anlaşmayı
  * kilitleyen veritabanı işlevi denetler; işlev kullanıcının oturumuyla çağrılır.
  */
 export async function anlasmayiIlerlet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
@@ -115,17 +113,10 @@ export async function kaporaBildir(_onceki: Sonuc | null, form: FormData): Promi
 
     let yol: string | undefined;
     if (dekont) {
-      const baytlar = new Uint8Array(await dekont.arrayBuffer());
-      const tur = dosyaTuruBul(baytlar);
-      if (!tur) {
-        return alan("dekont", "Dosyanın içeriği PDF, JPG ya da PNG değil. Başka bir dosya seçin.");
-      }
-      // Yol sunucuda üretilir; kullanıcının dosya adı kullanılmaz.
-      yol = `${oturum.kullaniciId}/${anlasma_id}/${randomUUID()}.${tur.uzanti}`;
-      const yukleme = await supabase.storage
-        .from(DEPO)
-        .upload(yol, baytlar, { contentType: tur.mime });
-      if (yukleme.error) return hatayiYaz("dekont-yukle", yukleme.error);
+      const klasor = `${oturum.kullaniciId}/${anlasma_id}`;
+      const yukleme = await belgeYukle(supabase, { depo: DEPO, klasor, alan: "dekont", dosya: dekont });
+      if ("hata" in yukleme) return yukleme.hata;
+      yol = yukleme.yol;
     }
 
     const { error } = await supabase.rpc("kapora_gonder", {
@@ -137,10 +128,7 @@ export async function kaporaBildir(_onceki: Sonuc | null, form: FormData): Promi
     if (error) {
       // Kod varsa veritabanı işlemi geri almıştır; sahipsiz dosya silinir. Bağlantı
       // koptuysa kayıt yazılmış olabilir, dosyaya dokunulmaz.
-      if (yol && error.code) {
-        const silme = await yonetimIstemcisi().storage.from(DEPO).remove([yol]);
-        if (silme.error) hatayiYaz("dekont-temizle", silme.error);
-      }
+      if (yol && error.code) await belgeSil(DEPO, yol);
       const tarihHatasi = error.message.includes("kapora_kayitlari_tarih_aralik");
       if (tarihHatasi) return alan("gonderim_tarihi", kisitIletisi(error.message)!);
       return gecisHatasi("kapora-gonder", error);

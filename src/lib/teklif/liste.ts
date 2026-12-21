@@ -66,7 +66,7 @@ export async function karsilastirma(istemci: SupabaseClient<Database>, gonderiId
        parcalar:gonderi_parcalari(id, ad, adet),
        teklifler!teklifler_gonderi_id_fkey(id, parca_id, birim_fiyat_kurus, en_az_adet, sure_gun,
          numune, numune_ucreti_kurus, kalip_maliyeti_kurus, not_metni, durum, ret_nedeni,
-         gecerlilik_tarihi, olusturulma, guncellenme, firma(ad, sehir, dogrulandi), anlasma:anlasmalar(id))`,
+         gecerlilik_tarihi, olusturulma, guncellenme, firma(id, ad, sehir, dogrulandi), anlasma:anlasmalar(id))`,
     )
     .eq("id", gonderiId)
     .neq("teklifler.durum", "geri_cekildi")

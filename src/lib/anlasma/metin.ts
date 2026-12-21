@@ -114,6 +114,11 @@ export function olayAdi(onceki: AnlasmaDurumu | null, yeni: AnlasmaDurumu): stri
   if (onceki === "kapora_gonderildi" && yeni === "anlasildi") return "Kaporanın ulaşmadığı bildirildi";
   if (onceki === "numune_gonderildi" && yeni === "kapora_onaylandi") return "Numunede düzeltme istendi";
   if (yeni === "itirazda") return "İtiraz açıldı";
+  if (onceki === "itirazda") {
+    if (yeni === "iptal") return "İtiraz kararı: anlaşma iptal edildi";
+    if (yeni === "tamamlandi") return "İtiraz kararı: sipariş tamamlandı sayıldı";
+    return "İtiraz kararı: sipariş kaldığı adımdan sürüyor";
+  }
   return ANLASMA_DURUMU_ETIKETI[yeni];
 }
 
@@ -222,15 +227,16 @@ export function eylemMetni(
       return {
         dugme: "İtiraz aç",
         soru: "İtiraz açılsın mı?",
-        sonuc: `Sipariş durur ve yönetici karar verene kadar ilerlemez. Gerekçenizi ${karsi} ve yönetici görür; yönetici dekontu da açabilir. İtiraz geri alınamaz.`,
+        sonuc: `Sipariş durur ve yönetici karar verene kadar ilerlemez. Yazdıklarınızı ${karsi} ve yönetici görür; yönetici mesajlarınızı ve dekontu da okur. İtiraz geri alınamaz.`,
         onayla: "İtirazı aç",
-        aciklama: "İtiraz gerekçesi",
-        ileti: "İtirazınız kaydedildi.",
+        aciklama: "Ne oldu?",
+        ileti: "İtirazınız kaydedildi ve sipariş durdu.",
       };
   }
 }
 
-/** Son olayın açıklamasının başlığı: "Üreticinin açıklaması". */
-export function aciklamaBasligi(taraf: Taraf, tur: GonderiTuru, ben: Taraf): string {
+/** Son olayın açıklamasının başlığı: "Üreticinin açıklaması". Taraf yoksa yöneticidir. */
+export function aciklamaBasligi(taraf: Taraf | null, tur: GonderiTuru, ben: Taraf): string {
+  if (!taraf) return "Yöneticinin kararı";
   return taraf === ben ? "Açıklamanız" : `${TAMLAYAN[tarafAdi(taraf, tur)]} açıklaması`;
 }

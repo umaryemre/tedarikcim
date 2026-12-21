@@ -85,8 +85,8 @@ export async function anlasmaAyrintisi(istemci: SupabaseClient<Database>, id: st
     .select(
       `id, gonderi_id, teklif_id, tur, baslik, talep_aciklamasi, parca_ad, parca_aciklamasi, adet, durum, numune,
        alici_id, alici_ad, saglayici_id, saglayici_ad, birim_fiyat_kurus, kalip_maliyeti_kurus,
-       numune_ucreti_kurus, kapora_orani, kapora_tutari_kurus, olusturulma, guncellenme,
-       teklif:teklifler(sure_gun, not_metni, kalip_maliyeti_kurus, numune_ucreti_kurus),
+       numune_ucreti_kurus, kapora_orani, kapora_tutari_kurus, puan_bitis, olusturulma,
+       guncellenme, teklif:teklifler(sure_gun, not_metni, kalip_maliyeti_kurus, numune_ucreti_kurus),
        olaylar:anlasma_olaylari(id, onceki_durum, yeni_durum, yapan_id, aciklama, olusturulma),
        kaporalar:kapora_kayitlari(id, tutar_kurus, gonderim_tarihi, dekont_yolu, onaylandi,
          ulasmadi_zamani, olusturulma)`,
