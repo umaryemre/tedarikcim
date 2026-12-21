@@ -31,6 +31,14 @@ export function iletisimEpostasi(): string | null {
   return deger && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deger) ? deger : null;
 }
 
+/**
+ * Tanıtım sürümü mü? `NEXT_PUBLIC_ORNEK_VERI=1` ise her sayfanın üstünde verinin örnek
+ * olduğu yazar. Canlı örnek veri yüklüyken açık tutulur (docs/YAYIN.md).
+ */
+export function ornekVeriUyarisiAcik(deger: string | undefined = process.env.NEXT_PUBLIC_ORNEK_VERI): boolean {
+  return deger?.trim() === "1";
+}
+
 /** Arama motorlarına açık, oturum istemeyen sayfalar. */
 export const ACIK_SAYFALAR: readonly { yol: string; siklik: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { yol: "/", siklik: "monthly" },

@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AskiUyarisi } from "@/components/ortak/aski-uyarisi";
+import { OrnekVeriUyarisi } from "@/components/ortak/ornek-veri-uyarisi";
 import { HesapMenusu, UstMenu } from "@/components/ortak/ust-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SITE_ACIKLAMASI, SITE_ADI, siteAdresi } from "@/lib/site";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${geist.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <OrnekVeriUyarisi />
         <header className="border-b">
           <div className="mx-auto w-full max-w-5xl px-4 py-2 sm:px-6">
             <div className="flex h-11 items-center justify-between gap-4">

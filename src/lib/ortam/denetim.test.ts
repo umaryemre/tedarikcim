@@ -68,10 +68,22 @@ describe("ortamiDenetle", () => {
     expect(adlar({ ...TAM, AI_SAGLAYICI: "sahte" }, true)).toEqual(["uyari:AI_SAGLAYICI"]);
   });
 
+  it("örnek veri şeridi yalnızca \"1\" ile açılır, başka değeri uyarır", () => {
+    expect(adlar({ ...TAM, NEXT_PUBLIC_ORNEK_VERI: "1" }, true)).toEqual([]);
+    expect(adlar({ ...TAM, NEXT_PUBLIC_ORNEK_VERI: "evet" })).toEqual(["uyari:NEXT_PUBLIC_ORNEK_VERI"]);
+  });
+
   it("listede bütün denetlenen adlar vardır", () => {
     const liste = new Set(ORTAM_DEGISKENLERI.map(({ ad }) => ad));
     const hepsi = ortamiDenetle(
-      { AI_TALEP_MODELI: "x", AI_PARCA_MODELI: "x", AI_GUNLUK_KOTA: "x", AI_SAGLAYICI: "x", AI_VEKTOR: "x" },
+      {
+        AI_TALEP_MODELI: "x",
+        AI_PARCA_MODELI: "x",
+        AI_GUNLUK_KOTA: "x",
+        AI_SAGLAYICI: "x",
+        AI_VEKTOR: "x",
+        NEXT_PUBLIC_ORNEK_VERI: "x",
+      },
       true,
     );
     for (const { ad } of hepsi) expect(liste.has(ad), ad).toBe(true);
