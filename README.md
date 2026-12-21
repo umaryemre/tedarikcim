@@ -79,6 +79,17 @@ npm test             # Birim testleri
 npm run build        # Üretim derlemesi
 ```
 
+### Canlıya geçiş
+
+```bash
+npm run canli:ornek-veri       # canlıya yüklenecek örnek veri (yöneticisiz, parolasız, "(Örnek)" adlı)
+npm run canli:duman -- https://<alan-adı>   # https, yönlendirmeler, başlıklar, açık sayfalar
+npm run test:canli             # dört rolle giriş ve temel akış (CANLI_* değişkenleriyle)
+npm run belge:baglanti         # README ve belgelerdeki bağlantılar (--dis ile dış adresler)
+```
+
+Adımların sırası, gereken değişkenler ve `scripts/canli-denetim.sql`: [docs/YAYIN.md](docs/YAYIN.md).
+
 Aynı dört denetim her birleştirme isteğinde GitHub Actions'ta da çalışır; ayrı işlerde yerel Supabase açılıp yetki ve uçtan uca testler de çalışır.
 
 Uçtan uca testler (`npm run test:e2e`) Playwright ile Chromium kullanır; ilk kez `npx playwright install chromium` gerekir. Yerel Supabase açık olmalıdır. Uygulama 3100 portunda üretim derlemesiyle açılır. Her test kendi örnek hesaplarını açıp siler, testler paralel çalışır; sonuçlar [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) içindedir.
@@ -106,10 +117,14 @@ tedarikcim/
 │   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
-│   │   └── faz-0.md … faz-10.md
+│   │   └── faz-0.md … faz-16.md
 │   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
 │   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
-│   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
+│   ├── KOD_HARITASI.md           Bugünkü dosyaların haritası
+│   ├── TEST_RAPORU.md            Güvenlik, performans, uçtan uca ve canlı test sonuçları
+│   ├── YAYIN.md                  Canlıya alma, denetim listesi, yedek ve geri dönüş
+│   ├── TESLIM.md                 Formun A–F maddelerinin kontrolü
+│   └── SUNUM.md                  Canlı sitede tanıtım akışı
 ├── src/
 │   ├── proxy.ts                  Oturum yenileme ve girişe yönlendirme
 │   ├── app/                      Next.js App Router: kimlik, uygulama ve yönetim sayfaları
@@ -125,7 +140,8 @@ tedarikcim/
 │   └── seed.sql                  Örnek veri (yalnızca yerel)
 ├── tests/yetki/                  Gerçek yerel veritabanına karşı yetki testleri
 ├── e2e/                          Uçtan uca testler (Playwright): akışlar, uç durumlar, ekranlar
-├── scripts/                      Yardımcı betikler (`yetki-testi.mjs`, `e2e.mjs`)
+├── e2e-canli/                    Canlı adreste duman testi (dört rol, temel akış)
+├── scripts/                      Yardımcı betikler: testler, canlı örnek veri, canlı denetim, duman testi
 ├── .github/workflows/
 │   └── denetim.yml               Otomatik lint, tip denetimi, test, build, yetki ve uçtan uca testler
 ├── package.json                  Komutlar ve bağımlılıklar
@@ -136,6 +152,8 @@ tedarikcim/
 ├── vitest.config.mts             Birim testi ayarları
 ├── vitest.yetki.config.mts       Yetki testi ayarları
 ├── playwright.config.ts          Uçtan uca test ayarları
+├── playwright.canli.config.ts    Canlı duman testi ayarları
+├── vercel.json                   Vercel ayarı: sunucu bölgesi Frankfurt (fra1)
 ├── components.json               shadcn/ui ayarları
 ├── .env.example                  Ortam değişkeni adları
 ├── .nvmrc                        Node.js sürümü
@@ -155,8 +173,11 @@ tedarikcim/
 | Kural özeti | [CLAUDE.md](CLAUDE.md) | Oturumların okuyacağı belgeler ve çalışma kuralları | C-d | Hazır |
 | Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
 | Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
-| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 ve 1 kayıtları hazır |
-| Test raporu | [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) | Testler, uç durumlar, sonuçlar | D-c | Güvenlik, performans, uçtan uca testler ve uç durumlar hazır; gerçek kişilerle deneme bekliyor |
+| Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0–16 kayıtları hazır |
+| Test raporu | [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) | Testler, uç durumlar, sonuçlar | D-c | Güvenlik, performans, uçtan uca testler, uç durumlar ve canlıya geçiş provası hazır; gerçek kişilerle deneme ve canlı sonuçlar bekliyor |
+| Yayın planı | [docs/YAYIN.md](docs/YAYIN.md) | Ortam değişkenleri, canlıya alma, denetim listesi, yedek ve geri dönüş | E, F | Hazır; canlı kurulum kullanıcıda |
+| Teslim kontrolü | [docs/TESLIM.md](docs/TESLIM.md) | Formun A–F maddelerinin tek tek kontrolü | A–F | Hazır |
+| Sunum notları | [docs/SUNUM.md](docs/SUNUM.md) | Canlı sitede 10–12 dakikalık tanıtım akışı, olası sorular | — | Hazır |
 
 ## GitHub
 

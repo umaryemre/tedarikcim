@@ -295,9 +295,17 @@ Puan:
 - Depoya girmeden önce `npm run guvenlik:gizli`; CI aynı taramayı bütün geçmişe yapar.
 - Canlıya alma ve geri dönüş adımları `docs/YAYIN.md` içindedir.
 
+## Canlı (Faz 16)
+
+- **Tek adres:** `NEXT_PUBLIC_SITE_URL` https ise `src/proxy.ts` `www`/çıplak ikizinden ve `http`'den gelen isteği bu adrese 308 ile yönlendirir (`src/lib/yetki/kanonik.ts`). Yerelde ve önizleme adreslerinde yönlendirme yoktur.
+- **Bölge:** Vercel işlevleri `fra1` (`vercel.json`), Supabase `eu-central-1`; ikisi aynı bölgede tutulur.
+- **Tanıtım sürümü:** `NEXT_PUBLIC_ORNEK_VERI=1` iken her sayfanın üstünde `OrnekVeriUyarisi` şeridi görünür. Canlı örnek veri `seed.sql`'den `npm run canli:ornek-veri` ile üretilir: deneme yöneticisi yok, parola dosyada değil, firma adları "(Örnek)" ile biter. `seed.sql` değişirse üreteç hata verir; yeni değişikliğe göre güncellenir (`src/lib/yayin/canli-betikleri.test.ts`).
+- **Canlıda yönetici** yalnızca gerçek hesapla, SQL ile atanır; canlı denetim `scripts/canli-denetim.sql`, duman testleri `npm run canli:duman` ve `npm run test:canli` (`e2e-canli/`). Canlı hesap bilgisi yalnızca ortam değişkeniyle verilir, depoya yazılmaz.
+- Sürüm `package.json` → `1.0.0`; `main`'de `v1.0.0` etiketi.
+
 ## Örnek veri ve deneme hesapları
 
-`npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (biri dört parçalı "Elektrikli yükselen masa"), 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
+`npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (biri dört parçalı "Elektrikli yükselen masa"), 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır). Canlıda aynı örnek hesaplar `npm run canli:ornek-veri` çıktısıyla, `demo.yonetici` olmadan ve canlıya özel parolayla açılır (`docs/YAYIN.md` 3.3).
 
 ## Sayfa haritası
 

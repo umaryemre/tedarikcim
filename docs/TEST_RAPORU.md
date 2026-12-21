@@ -1,6 +1,6 @@
 # Test Raporu
 
-İki bölümdür: güvenlik ve performans denetimi (Faz 13) ile uçtan uca testler, uç durumlar ve kullanılabilirlik (Faz 14, Bölüm 2). Bütün denemeler yerel ortamda ve örnek veriyle yapıldı; canlı ortama bağlanılmadı.
+Üç bölümdür: güvenlik ve performans denetimi (Faz 13), uçtan uca testler, uç durumlar ve kullanılabilirlik (Faz 14, Bölüm 2), canlıya geçiş provası ve canlı sonuç tablosu (Faz 16, Bölüm 3). Bölüm 1–3'teki denemeler yerel ortamda ve örnek veriyle yapıldı; canlı sonuçlar Bölüm 3'teki tabloya yazılır.
 
 # Bölüm 1 – Güvenlik ve Performans (Faz 13, 21 Aralık 2026)
 
@@ -265,3 +265,37 @@ Projeyi bilmeyen en az iki kişiyle yapılır; dış kişi gerektirdiği için b
 | 2 | | | | | |
 
 Takılınan her nokta yukarıdaki bulgu tablosuna eklenir.
+
+# Bölüm 3 – Canlıya Geçiş (Faz 16, 22 Aralık 2026)
+
+Canlı hesap, alan adı ve canlı anahtar bu oturumda yoktu; canlıda çalışacak bütün betik ve denetimler **yerelde prova edildi**. Canlı sonuçlar aşağıdaki tabloya kullanıcı tarafından yazılır ([YAYIN.md](YAYIN.md) 4. bölüm).
+
+## Yerel prova
+
+| Denetim | Nasıl | Sonuç |
+|---|---|---|
+| Canlı örnek veri | `npm run canli:ornek-veri`, çıktısı yerel veritabanına psql ile | 80 hesap, deneme yöneticisi yok, 80 firmanın hepsi "(Örnek)" ile bitiyor, parola verilenle eşleşiyor; ikinci çalıştırmada aynı sonuç (çift ek yok). Kısa parola ve değişkensiz çalıştırma hata verip durdu |
+| Yönetici atama (YAYIN 3.1/7) | Ayrı hesap açılıp rol SQL ile verildi | Yönetici menüsü ve `/yonetim` açıldı |
+| `scripts/canli-denetim.sql` | Yerel veritabanında | Yönetici atanmadan önce 10/11 (beklenen "gerçek yönetici yok"), sonra 11/11 `tamam` |
+| HTTP duman testi | `npm run canli:duman -- http://localhost:3100 --yerel`, üretim derlemesi, `NEXT_PUBLIC_SITE_URL` ve örnek veri şeridi açık | 17/17 geçti (https ve www denetimi yerelde atlanır; birim testinde taklit sunucuyla denendi) |
+| Tarayıcı duman testi | `npm run test:canli`, aynı sunucu, canlı örnek parolası ve prova yöneticisi | 10/10 geçti: dört rol × masaüstü ve 360 px telefon (taşma yok), talep → teklif → kabul → kapora ve dekont yükleme → anlık mesaj (6,7 sn), yapay zekâ "kapalı" dalı. Telefon projesinde veri yazan iki test bilerek atlanır |
+| www ve http yönlendirmesi | `src/lib/yetki/kanonik.test.ts`, `src/proxy.test.ts` | www → çıplak alan (ve tersi), http → https, yol ve sorgu korunur; önizleme ve yerel adres yönlenmez; başka alana yönlendirme üretilmez |
+| Örnek veri şeridi | 360 ve 1280 px, `/`, `/akis`, `/kvkk` | Yatay taşma 0; 360 px'te 3 satır (77 px), 1280 px'te tek satır |
+| Belge bağlantıları | `npm run belge:baglanti` | Depo içi bağlantıların hepsi var (CI'a eklendi) |
+
+## Canlı test sonuçları (kullanıcı doldurur)
+
+| # | Denetim | Tarih | Sonuç | Not |
+|---|---|---|---|---|
+| 1 | `canli-denetim.sql` (11 satır) | | | |
+| 2 | `npm run canli:duman -- https://<alan-adı>` | | | |
+| 3 | `npm run test:canli` (masaüstü + telefon benzetimi) | | | |
+| 4 | Gerçek telefon: Android (model, tarayıcı) | | | |
+| 5 | Gerçek telefon: iPhone (model, tarayıcı) | | | |
+| 6 | Kayıt e-postasının bağlantısı canlı adrese gidiyor | | | |
+| 7 | Lighthouse ana sayfa (performans / erişilebilirlik / en iyi uygulama / SEO) | | | |
+| 8 | Lighthouse `/akis` | | | |
+| 9 | Lighthouse ilan ayrıntısı | | | |
+| 10 | Geri dönüş provası (Instant Rollback ve geri alma süresi) | | | |
+| 11 | İlk yedek alındı | | | |
+| 12 | `npm run belge:baglanti -- --dis` | | | |
