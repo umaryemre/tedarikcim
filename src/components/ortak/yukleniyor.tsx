@@ -9,7 +9,7 @@ type YukleniyorProps = {
 
 export function Yukleniyor({ satir = 3, etiket = "Yükleniyor…" }: YukleniyorProps) {
   return (
-    <div role="status" className="flex flex-col gap-4">
+    <div role="status" data-yukleniyor className="flex flex-col gap-4">
       <span className="sr-only">{etiket}</span>
       {Array.from({ length: satir }, (_, sira) => (
         <Skeleton key={sira} aria-hidden className="h-20 w-full" />

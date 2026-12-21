@@ -21,7 +21,7 @@ export function MenuBaglantisi({
       href={yol}
       aria-current={etkin ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         etkin && "text-primary underline underline-offset-4",
       )}
     >

@@ -88,7 +88,7 @@ export function BildirimZili({ kullaniciId, ilkSayi }: { kullaniciId: string; il
       )}
     >
       <Bell aria-hidden className="size-4" />
-      Bildirimler
+      <span className="sr-only sm:not-sr-only">Bildirimler</span>
       {sayi > 0 && (
         <span className="rounded-md bg-primary px-2 text-primary-foreground tabular-nums">
           {sayacYaz(sayi)}

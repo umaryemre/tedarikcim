@@ -6,7 +6,7 @@ import { sayiYaz } from "@/lib/bicim";
 import type { FirmaOnerisi } from "@/lib/ai/eslestirme";
 import { OneriNedeni, OneriRozeti } from "./oneri-rozeti";
 
-type BaslikEtiketi = "h2" | "h4";
+type BaslikEtiketi = "h3" | "h4";
 
 function FirmaOneriKarti({ firma, baslikEtiketi }: { firma: FirmaOnerisi; baslikEtiketi?: BaslikEtiketi }) {
   return (
@@ -39,7 +39,7 @@ export function FirmaOnerileri({
   baslikEtiketi?: BaslikEtiketi;
 }) {
   return (
-    <ul className={baslikEtiketi === "h4" ? "flex flex-col gap-4" : IZGARA}>
+    <ul className={baslikEtiketi ? "flex flex-col gap-4" : IZGARA}>
       {firmalar.map((firma) => (
         <li key={firma.id} className="min-w-0">
           <FirmaOneriKarti firma={firma} baslikEtiketi={baslikEtiketi} />

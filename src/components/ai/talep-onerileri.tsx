@@ -34,7 +34,7 @@ export async function TalepOnerileri({ gonderi }: { gonderi: Gonderi }) {
       {kapsamlar === null ? (
         <p role="alert">Öneriler şu anda yüklenemedi. Sayfayı yenileyip yeniden deneyin.</p>
       ) : !parcali ? (
-        kapsamlar.map((kapsam) => <Kapsam key="tamami" kapsam={kapsam} ad="Bu talebe" />)
+        kapsamlar.map((kapsam) => <Kapsam key="tamami" kapsam={kapsam} ad="Bu talebe" baslikEtiketi="h3" />)
       ) : (
         <div className="flex flex-col divide-y">
           {gonderi.parcalar.map((parca, sira) => {
@@ -61,7 +61,16 @@ export async function TalepOnerileri({ gonderi }: { gonderi: Gonderi }) {
   );
 }
 
-function Kapsam({ kapsam, ad }: { kapsam?: KapsamOnerisi; ad: string }) {
+function Kapsam({
+  kapsam,
+  ad,
+  baslikEtiketi = "h4",
+}: {
+  kapsam?: KapsamOnerisi;
+  ad: string;
+  /** Kapsamın kendi başlığı yoksa firma adları bir üst sıradan başlar. */
+  baslikEtiketi?: "h3" | "h4";
+}) {
   const { hazir = false, firmalar = [] } = kapsam ?? {};
   return (
     <div className="flex flex-col gap-4">
@@ -72,7 +81,7 @@ function Kapsam({ kapsam, ad }: { kapsam?: KapsamOnerisi; ad: string }) {
         </p>
       )}
       {firmalar.length > 0 ? (
-        <FirmaOnerileri firmalar={firmalar} baslikEtiketi="h4" />
+        <FirmaOnerileri firmalar={firmalar} baslikEtiketi={baslikEtiketi} />
       ) : (
         hazir && (
           <p className="wrap-anywhere">

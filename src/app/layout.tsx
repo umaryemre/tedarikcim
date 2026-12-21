@@ -3,7 +3,7 @@ import { Geist } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AskiUyarisi } from "@/components/ortak/aski-uyarisi";
-import { UstMenu } from "@/components/ortak/ust-menu";
+import { HesapMenusu, UstMenu } from "@/components/ortak/ust-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import "./globals.css";
 
@@ -26,19 +26,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="tr" className={`${geist.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="border-b">
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 px-4 py-2 sm:px-6">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center rounded-md text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              Tedarikçim
-            </Link>
-            <Suspense fallback={<Skeleton aria-hidden className="h-11 w-40" />}>
-              <UstMenu />
-            </Suspense>
+          <div className="mx-auto w-full max-w-5xl px-4 py-2 sm:px-6">
+            <div className="flex h-11 items-center justify-between gap-4">
+              <Link
+                href="/"
+                className="inline-flex min-h-11 items-center rounded-md text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Tedarikçim
+              </Link>
+              <Suspense fallback={<Skeleton aria-hidden className="h-8 w-36" />}>
+                <HesapMenusu />
+              </Suspense>
+            </div>
+            <div className="h-11 overflow-x-auto overflow-y-hidden [scrollbar-width:none]">
+              <Suspense fallback={<Skeleton aria-hidden className="my-1.5 h-8 w-64" />}>
+                <UstMenu />
+              </Suspense>
+            </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        {/* Yükleme sürerken alt alan ekranın altında durur; içerik gelince kaymaz. */}
+        <main className="mx-auto w-full max-w-5xl flex-1 has-data-yukleniyor:min-h-dvh px-4 py-8 sm:px-6 sm:py-12">
           <Suspense>
             <AskiUyarisi />
           </Suspense>
