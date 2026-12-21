@@ -27,6 +27,8 @@ const SINIRLAR = {
   sikayet: { kisi: { sinir: 10, saniye: 60 * DAKIKA }, ip: { sinir: 50, saniye: 60 * DAKIKA } },
   // Ayrıca kullanıcı başına günlük kota vardır (src/lib/ai/kullanim.ts).
   ai: { kisi: { sinir: 10, saniye: 10 * DAKIKA }, ip: { sinir: 60, saniye: 10 * DAKIKA } },
+  // Aşılınca arama durmaz, vektörsüz sürer (src/lib/ai/eslestirme.ts).
+  firma_ara: { kisi: { sinir: 60, saniye: 10 * DAKIKA }, ip: { sinir: 300, saniye: 10 * DAKIKA } },
 } satisfies Record<string, { kisi: Sinir; ip: Sinir }>;
 
 export const HIZ_SINIRI_ILETISI = "Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.";

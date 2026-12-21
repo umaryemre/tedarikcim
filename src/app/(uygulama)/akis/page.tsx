@@ -9,12 +9,14 @@ import { BosDurum } from "@/components/ortak/bos-durum";
 import { Sayfalar, Sekme } from "@/components/ortak/liste-gezinme";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
 import { Button } from "@/components/ui/button";
+import { uygunTalepler } from "@/lib/ai/eslestirme";
+import { ureticiBulAdresi } from "@/lib/ai/firma-arama";
 import { sayiYaz } from "@/lib/bicim";
 import { imlecOku } from "@/lib/dogrulama/kurallar";
 import { BOS_FILTRE, filtreAdresi, filtreOku } from "@/lib/gonderi/filtre";
 import { acilabilirTurler } from "@/lib/gonderi/kurallar";
 import { akisOku, kategorileriOku } from "@/lib/gonderi/sorgular";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
 
 export const metadata: Metadata = {
   title: "Akış",
@@ -24,6 +26,7 @@ export const metadata: Metadata = {
 const YOL = "/akis";
 const BENIM = "benim";
 const BENIM_YOLU = `${YOL}?liste=${BENIM}`;
+const UYGUN = "uygun";
 
 export default function AkisSayfasi({ searchParams }: PageProps<"/akis">) {
   return (
@@ -44,6 +47,8 @@ async function Icerik({ searchParams }: Pick<PageProps<"/akis">, "searchParams">
   const ilanAcabilir = oturum !== null && acilabilirTurler(oturum.roller).length > 0;
   const imlec = imlecOku(parametreler.imlec);
   const benim = ilanAcabilir && parametreler.liste === BENIM;
+  const teklifVerir = oturum !== null && rolVarMi(oturum, "uretici", "toptanci");
+  const uygun = teklifVerir && parametreler.liste === UYGUN;
   const ilanAc = (
     <Button asChild variant="outline">
       <Link href="/gonderi/yeni">İlan aç</Link>
@@ -52,17 +57,20 @@ async function Icerik({ searchParams }: Pick<PageProps<"/akis">, "searchParams">
 
   return (
     <>
-      {ilanAcabilir && (
+      {(ilanAcabilir || teklifVerir) && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Liste" className="flex flex-wrap gap-2">
-            <Sekme ad="Tüm ilanlar" yol={YOL} etkin={!benim} />
-            <Sekme ad="İlanlarım" yol={BENIM_YOLU} etkin={benim} />
+            <Sekme ad="Tüm ilanlar" yol={YOL} etkin={!benim && !uygun} />
+            {teklifVerir && <Sekme ad="Size uygun" yol={`${YOL}?liste=${UYGUN}`} etkin={uygun} />}
+            {ilanAcabilir && <Sekme ad="İlanlarım" yol={BENIM_YOLU} etkin={benim} />}
           </nav>
-          {ilanAc}
+          {ilanAcabilir && ilanAc}
         </div>
       )}
       {benim ? (
         <Ilanlarim imlec={imlec} sahipId={oturum.kullaniciId} />
+      ) : uygun ? (
+        <SizeUygun />
       ) : (
         <TumIlanlar imlec={imlec} parametreler={parametreler} />
       )}
@@ -97,6 +105,36 @@ async function Ilanlarim({ imlec, sahipId }: ImlecliListe & { sahipId: string })
         ad="ilanlar"
         basYolu={imlec && BENIM_YOLU}
         sonrakiYol={sonraki && `${BENIM_YOLU}&${new URLSearchParams({ imlec: sonraki })}`}
+      />
+    </>
+  );
+}
+
+/** Üreticinin ve toptancının tanıtımına, yeteneklerine ve ürünlerine uyan açık talepler. */
+async function SizeUygun() {
+  const oneriler = await uygunTalepler();
+  if (oneriler.length === 0) {
+    return (
+      <BosDurum
+        baslik="Size uygun açık talep bulunamadı"
+        aciklama="Öneriler firma tanıtımınıza ve kataloğunuza göre seçilir. Tanıtımınıza ne ürettiğinizi açıkça yazdığınızdan emin olun."
+        eylem={
+          <Button asChild variant="outline">
+            <Link href="/profil">Tanıtımı düzenle</Link>
+          </Button>
+        }
+      />
+    );
+  }
+  return (
+    <>
+      <p className="text-muted-foreground">
+        Tanıtımınıza, yeteneklerinize ve kataloğunuza uyan talepler, en uygunu önce. Teklif
+        verdikleriniz burada görünmez.
+      </p>
+      <GonderiListesi
+        gonderiler={oneriler.map(({ gonderi }) => gonderi)}
+        nedenler={new Map(oneriler.map(({ gonderi, neden }) => [gonderi.id, neden]))}
       />
     </>
   );
@@ -141,9 +179,16 @@ async function TumIlanlar({
           baslik="Aramanıza uyan ilan yok"
           aciklama="Daha kısa ya da başka bir sözcük deneyin, filtrelerden birini kaldırın."
           eylem={
-            <Button asChild variant="outline">
-              <Link href={filtreAdresi(BOS_FILTRE)}>Bütün ilanları göster</Link>
-            </Button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button asChild variant="outline">
+                <Link href={filtreAdresi(BOS_FILTRE)}>Bütün ilanları göster</Link>
+              </Button>
+              {filtre.ara.length >= 3 && (
+                <Button asChild variant="outline">
+                  <Link href={ureticiBulAdresi(filtre.ara)}>Bunu üreten firmaları ara</Link>
+                </Button>
+              )}
+            </div>
           }
         />
       ) : (

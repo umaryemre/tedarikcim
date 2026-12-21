@@ -99,7 +99,7 @@ export function FirmaForm({
         etiket="Tanıtım"
         istegeBagli
         maxLength={2000}
-        yardim="Ne ürettiğinizi ya da sattığınızı birkaç cümleyle anlatın."
+        yardim="Ne ürettiğinizi ya da sattığınızı birkaç cümleyle anlatın. Size önerilen talepler ve alıcılara çıkan firma önerileri bu metne göre seçilir."
         defaultValue={firma?.aciklama ?? ""}
       />
       {uretici && (
