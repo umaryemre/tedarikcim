@@ -23,6 +23,16 @@ describe("proxy", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_deneme");
   });
 
+  it("site adresi tanımlıysa www isteğini oturum denetiminden önce tek adrese kalıcı yönlendirir", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://tedarikcim.example");
+    const yanit = await proxy(
+      new NextRequest("https://www.tedarikcim.example/anlasmalar?sayfa=2", { headers: { host: "www.tedarikcim.example" } }),
+    );
+    expect(yanit.status).toBe(308);
+    expect(yanit.headers.get("location")).toBe("https://tedarikcim.example/anlasmalar?sayfa=2");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+  });
+
   it("oturumsuz ziyaretçiyi korunan sayfadan girişe yönlendirir", async () => {
     const yanit = await proxy(istek("/anlasmalar"));
     expect(yanit.status).toBe(307);
