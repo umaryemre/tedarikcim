@@ -99,6 +99,10 @@ export async function hesaplariSil(): Promise<void> {
   while (anlasmalar.length > 0) {
     await admin.from("anlasmalar").delete().eq("id", anlasmalar.pop()!);
   }
+  // Teklif kabulüyle açılan anlaşmalar.
+  if (olusturulanlar.length > 0) {
+    await admin.from("anlasmalar").delete().in("alici_id", olusturulanlar);
+  }
   while (olusturulanlar.length > 0) {
     const id = olusturulanlar.pop()!;
     await admin.auth.admin.deleteUser(id);
