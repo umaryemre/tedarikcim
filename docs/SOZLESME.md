@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Faz 2'den beri veri modeli depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil ve doğrulama ekranları (Faz 3) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -19,7 +19,8 @@ src/
 │   └── <modul>/          modüle özgü bileşenler (gonderi, teklif, anlasma…)
 └── lib/
     ├── supabase/         sunucu ve tarayıcı istemcileri, üretilen türler
-    ├── yetki/            oturum ve rol kontrolü
+    ├── yetki/            oturum ve rol kontrolü, menü, hız sınırı
+    ├── form/             işlem sonucu ve alan hatası biçimi
     └── <modul>/          sema.ts, sorgular.ts, islemler.ts, kurallar.ts
 supabase/
 ├── config.jsonc          yerel servis ayarları
@@ -77,6 +78,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `puanlar` | Karşılıklı değerlendirme | 2 |
 | `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 2 |
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
+| `hiz_sinirlari` | Giriş, kayıt, parola ve başvuru deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 11 |
 
 Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
@@ -121,6 +123,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar, yönetici | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
 | `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler; değişmez |
+| `hiz_sinirlari` | Yalnızca sunucu | **Yalnızca sunucu** (`service_role`) |
 
 Kurallar:
 
@@ -130,7 +133,19 @@ Kurallar:
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
 - Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
 - Kısıt adları `<tablo>_<kural>` biçimindedir; `kisitIletisi()` hata iletisinden Türkçe iletiyi üretir.
-- Kayıtta `raw_user_meta_data.rol` yalnızca `alici`, `uretici`, `toptanci` olabilir; `yonetici` yalnızca sunucudan verilir.
+- Kayıtta `raw_user_meta_data.roller` (dizi) ya da `rol` yalnızca `alici`, `uretici`, `toptanci` taşıyabilir; `yonetici` yalnızca sunucudan verilir.
+
+## Kimlik ve yetki (Faz 3)
+
+- Oturum `oturumOku()` ile okunur (istek başına bir kez; kullanıcı ve roller veritabanından). Sayfada `oturumIste(yol)`, rol için `rolVarMi(oturum, ...)`. `src/proxy.ts` yalnızca çerezi yeniler ve oturumsuzu `/giris`e gönderir; yetki denetimi değildir. Yeni korunan adres `KORUNAN_YOLLAR` listesine eklenir.
+- Oturum okuyan bileşen `<Suspense>` içinde durur; aksi halde derleme hata verir.
+- Menü `menuOgeleri(roller)` işlevinden gelir; yeni sayfa menüye kendi fazında eklenir.
+- `sunucuIstemcisi()` kullanıcının yetkisiyle çalışır ve varsayılandır. `yonetimIstemcisi()` RLS'yi aşar; yalnızca kullanıcıya yetki verilmeyen işte, yetki kodda denetlenerek kullanılır.
+- Hız sınırı `hizSiniriIcinde(eylem, kisi)` ile kişi ve IP başına sayılır; yeni eylem `SINIRLAR` tablosuna eklenir.
+- Form: `IslemFormu` + `MetinAlani`, `UzunMetinAlani`, `SecimAlani`, `SecenekGrubu`. İşlem imzası `(onceki, FormData) => Promise<Sonuc>`; aynı Zod şeması tarayıcıda ve sunucuda çalışır.
+- E-posta onayı açıktır; onay ve sıfırlama bağlantıları `/onay` sayfasında düğmeyle tüketilir. Kayıt ve sıfırlama yanıtı e-postanın kayıtlı olup olmadığını söylemez.
+- Vergi numarası (VKN ya da TCKN) sağlama basamağı hem `vergiNoGecerli()` hem veritabanında denetlenir. Vergi levhası `/dogrulama/levha/[id]` adresinden, 60 saniyelik imzalı bağlantıyla açılır.
+- Firma adı, başvuru incelenirken ve rozet alındıktan sonra kullanıcı tarafından değiştirilemez.
 
 ## Örnek veri ve deneme hesapları
 
@@ -141,7 +156,8 @@ Kurallar:
 | Adres | Sayfa | Erişim | Faz |
 |---|---|---|---|
 | `/` | Tanıtım | Herkes | 1 |
-| `/giris`, `/kayit`, `/parola-sifirla` | Kimlik | Oturumsuz | 3 |
+| `/giris`, `/kayit` | Kimlik | Oturumsuz | 3 |
+| `/parola-sifirla`, `/parola-sifirla/yeni`, `/onay` | Parola yenileme, e-posta bağlantısı | Herkes | 3 |
 | `/profil` | Profil ve firma bilgileri | Oturumlu | 3 |
 | `/dogrulama` | Doğrulama başvurusu | Üretici, toptancı | 3 |
 | `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 4–5 |
@@ -152,7 +168,8 @@ Kurallar:
 | `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |
 | `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
 | `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |
-| `/yonetim` | Başvuru, ilan, kullanıcı, itiraz, işlem kaydı | Yönetici | 3, 9 ve 10 |
+| `/yonetim/dogrulamalar` | Doğrulama başvuruları | Yönetici | 3 |
+| `/yonetim` | İlan, kullanıcı, itiraz, işlem kaydı | Yönetici | 9 ve 10 |
 
 ## Ortak davranış
 

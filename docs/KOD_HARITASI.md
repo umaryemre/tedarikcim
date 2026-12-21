@@ -2,20 +2,33 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 2. Veri modeli, RLS, dosya depoları, örnek veri ve yetki testleri hazır; ekranlar henüz yoktur.
+**Son güncelleme:** Faz 3. Kimlik, profil, firma doğrulama ve yönetici başvuru ekranları hazır; ilan ekranları henüz yoktur.
 
 ## Uygulama
 
 | Dosya | Görev |
 |---|---|
-| `src/app/layout.tsx` | Kök düzen: Geist yazı tipi, üst ve alt alan, sayfa genişliği, varsayılan başlık |
+| `src/app/layout.tsx` | Kök düzen: Geist yazı tipi, üst menü ve alt alan, sayfa genişliği, varsayılan başlık |
 | `src/app/page.tsx` | Tanıtım sayfası |
 | `src/app/error.tsx` | Beklenmeyen hata ekranı, "Yeniden dene" |
 | `src/app/not-found.tsx` | 404 ekranı |
 | `src/app/globals.css` | Tailwind girişi; renk, köşe ve yazı tipi değişkenleri (yalnızca açık tema) |
 | `src/app/favicon.ico` | Site simgesi |
-| `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton` |
-| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor` ve birim testleri |
+| `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
+| `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir |
+| `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
+| `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
+| `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar |
+| `src/app/yonetim/dogrulamalar/` | Yöneticinin başvuru listesi ve kararı |
+| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`; `UstMenu`, `MenuBaglantisi`; `DogrulanmisRozeti`, `BasvuruDurumuRozeti` |
+| `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak; etiket, alan, yardım metni |
+| `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
+| `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
+| `src/lib/yetki/` | `oturum.ts` (oturum ve rol), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
+| `src/lib/form/sonuc.ts` | `Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük |
+| `src/lib/kimlik/`, `src/lib/profil/` | Şemalar ve sunucu işlemleri; `profil/iller.ts` 81 il |
+| `src/lib/dogrulama/` | `kurallar.ts` (vergi no, dosya türü, imleç), şema, sorgular, işlemler |
+| `src/lib/bicim.ts` | Türkçe tarih biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
 | `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
 
@@ -30,6 +43,8 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_iletisim.sql` | `sohbetler`, `mesajlar`, `bildirimler`, `puanlar`, `itirazlar` |
 | `supabase/migrations/…_depolar.sql` | `vergi-levhalari`, `dekontlar`, `urun-gorselleri` ve depo kuralları |
 | `supabase/migrations/…_rls_denetimi.sql` | `rls_eksik_tablolar()` denetim işlevi |
+| `supabase/migrations/…_kimlik_akisi.sql` | Çoklu rol kaydı, `hiz_sinirlari`, `vergi_no_gecerli()`, başvuru kuralı, firma adı koruması |
+| `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |
 | `vitest.yetki.config.mts`, `scripts/yetki-testi.mjs` | Yetki testi ayarı; betik adresleri `supabase status` çıktısından okur |
