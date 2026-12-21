@@ -1,6 +1,6 @@
 import { ANLASMA_DURUMU_ETIKETI } from "@/lib/etiketler";
 
-/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql ve …_puan_itiraz.sql. */
+/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql, …_puan_itiraz.sql ve …_yonetici.sql. */
 const METINLER: Record<string, string> = {
   yeni_teklif: "Yeni teklif geldi",
   teklif_kabul: "Teklifiniz kabul edildi",
@@ -15,6 +15,13 @@ const METINLER: Record<string, string> = {
   itiraz_tamamlandi: "İtiraz karara bağlandı: sipariş tamamlandı sayıldı",
   tamamlandi: "Sipariş tamamlandı",
   iptal: "Anlaşma iptal edildi",
+  basvuru_onaylandi: "Doğrulama başvurunuz onaylandı",
+  basvuru_reddedildi: "Doğrulama başvurunuz reddedildi",
+  ilan_kaldirildi: "İlanınız yönetici tarafından yayından kaldırıldı",
+  sikayet_hakli: "Şikâyet ettiğiniz ilan yayından kaldırıldı",
+  sikayet_yersiz: "Şikâyetiniz incelendi, yersiz bulundu",
+  hesap_askida: "Hesabınız askıya alındı",
+  hesap_acildi: "Hesabınız yeniden açıldı",
 };
 
 /** Olayın adı. Diğer anlaşma adımları durumun kendi etiketiyle yazılır. */
@@ -26,12 +33,15 @@ export function bildirimMetni(tur: string): string {
   return "Bildirim";
 }
 
+const YONETICI_KARARLARI = ["basvuru_reddedildi", "ilan_kaldirildi", "sikayet_yersiz", "hesap_askida", "hesap_acildi"];
+
 /** Ayrıntı satırının başındaki sözcük; mesajda ve teklifte kimden geldiği yazılır. */
 export function bildirimAyrintisi(tur: string, govde: string | null): string | null {
   if (!govde) return null;
   if (tur === "yeni_mesaj" || tur === "yeni_teklif") return `Gönderen: ${govde}`;
   if (tur === "teklif_ret") return `Ret nedeni: ${govde}`;
   if (tur === "itiraz_yaniti") return `Yanıt: ${govde}`;
+  if (YONETICI_KARARLARI.includes(tur)) return `Gerekçe: ${govde}`;
   if (tur.startsWith("itiraz_")) return `Karar gerekçesi: ${govde}`;
   return `Açıklama: ${govde}`;
 }

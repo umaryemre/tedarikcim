@@ -35,7 +35,7 @@ export const gonderiOku = cache(async (id: string) => {
     .from("gonderiler")
     .select(
       `id, sahip_id, tur, baslik, aciklama, kategori_id, adet, sehir, gorunurluk, durum,
-       son_tarih, olusturulma, kategori:kategoriler(ad), firma(id, ad, sehir, dogrulandi),
+       kaldirma_gerekcesi, kaldirilma, son_tarih, olusturulma, kategori:kategoriler(ad), firma(id, ad, sehir, dogrulandi),
        parcalar:gonderi_parcalari(id, ad, aciklama, adet),
        gorseller:gonderi_gorselleri(id, yol)`,
     )

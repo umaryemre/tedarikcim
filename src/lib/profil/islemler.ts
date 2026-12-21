@@ -5,14 +5,14 @@ import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { SECILEBILIR_ROLLER } from "@/lib/kimlik/sema";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
+import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { firmaSemasi, kisiselSemasi, rolSemasi, ureticiFirmaSemasi } from "./sema";
 
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
 
 export async function kisiselKaydet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = kisiselSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -32,7 +32,7 @@ export async function kisiselKaydet(_onceki: Sonuc | null, form: FormData): Prom
 
 export async function rolleriKaydet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = rolSemasi.safeParse(formVerisi(form, ["roller"]));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -68,7 +68,7 @@ export async function rolleriKaydet(_onceki: Sonuc | null, form: FormData): Prom
 
 export async function firmaKaydet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     // Kapora oranı ve yetenekler yalnızca üreticiden kabul edilir; rol veritabanından gelir.
     const girdi = rolVarMi(oturum, "uretici")

@@ -14,7 +14,7 @@ import {
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
+import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { ACIKLAMA_KISA, GEREKCE_KISA, itirazSemasi, kararSemasi, yanitSemasi } from "./sema";
 
 const DEPO = "itiraz-ekleri";
@@ -59,7 +59,7 @@ function sayfalariYenile(anlasmaId: string) {
 export async function itirazAc(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = itirazSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -107,7 +107,7 @@ export async function itirazAc(_onceki: Sonuc | null, form: FormData): Promise<S
 export async function itirazYanitla(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = yanitSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -156,7 +156,7 @@ export async function itirazYanitla(_onceki: Sonuc | null, form: FormData): Prom
 export async function itirazKararVer(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = kararSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);

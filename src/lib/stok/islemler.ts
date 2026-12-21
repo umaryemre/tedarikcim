@@ -15,7 +15,7 @@ import {
 import { gorselleriSil, gorselleriYukle } from "@/lib/gonderi/gorseller";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
+import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { COKLU_ALANLAR, urunDurumuSemasi, urunDuzenlemeSemasi, yeniUrunSemasi } from "./sema";
 
 const DEPO = "urun-gorselleri";
@@ -78,7 +78,7 @@ async function kaydet(
 export async function urunEkle(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let urunId: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = yeniUrunSemasi.safeParse(formVerisi(form, COKLU_ALANLAR));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -98,7 +98,7 @@ export async function urunEkle(_onceki: Sonuc | null, form: FormData): Promise<S
 export async function urunDuzenle(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let urunId: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = urunDuzenlemeSemasi.safeParse(formVerisi(form, COKLU_ALANLAR));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -134,7 +134,7 @@ export async function urunDuzenle(_onceki: Sonuc | null, form: FormData): Promis
 /** Ürünü katalogdan kaldırır ya da geri koyar; geri alınabildiği için onay istenmez. */
 export async function urunDurumuDegistir(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = urunDurumuSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);

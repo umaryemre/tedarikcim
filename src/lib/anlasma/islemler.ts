@@ -14,7 +14,7 @@ import {
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { islemOturumu } from "@/lib/yetki/oturum";
 import { eylemDurumu } from "./kurallar";
 import { gecisSemasi, GEREKCE_KISA, kaporaSemasi } from "./sema";
 
@@ -63,7 +63,7 @@ function sayfalariYenile(anlasmaId: string) {
 export async function anlasmayiIlerlet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = gecisSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -92,7 +92,7 @@ export async function anlasmayiIlerlet(_onceki: Sonuc | null, form: FormData): P
 export async function kaporaBildir(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = kaporaSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);

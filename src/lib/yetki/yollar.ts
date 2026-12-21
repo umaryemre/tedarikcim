@@ -21,10 +21,20 @@ export function guvenliYol(yol: unknown, varsayilan: string): string {
 
 /** Girişten sonra açılacak sayfa. */
 export function baslangicYolu(roller: readonly Rol[]): string {
-  return roller.includes("yonetici") ? "/yonetim/dogrulamalar" : "/akis";
+  return roller.includes("yonetici") ? "/yonetim" : "/akis";
 }
 
 export type MenuOgesi = { ad: string; yol: string };
+
+/** Yönetim bölümünün kendi menüsü; üst menüde tek bağlantı vardır. */
+export const YONETIM_MENUSU: readonly MenuOgesi[] = [
+  { ad: "Özet", yol: "/yonetim" },
+  { ad: "Başvurular", yol: "/yonetim/dogrulamalar" },
+  { ad: "İtirazlar", yol: "/yonetim/itirazlar" },
+  { ad: "Şikâyetler", yol: "/yonetim/ilanlar" },
+  { ad: "Kullanıcılar", yol: "/yonetim/kullanicilar" },
+  { ad: "İşlem kaydı", yol: "/yonetim/islem-kaydi" },
+];
 
 /** Role göre menü. Yalnızca var olan sayfalar yazılır; yeni sayfa fazında eklenir. */
 export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
@@ -38,10 +48,7 @@ export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
     ogeler.push({ ad: "Anlaşmalarım", yol: "/anlasmalar" }, { ad: "Mesajlar", yol: "/mesajlar" });
   }
   if (roller.includes("yonetici")) {
-    ogeler.push(
-      { ad: "Başvurular", yol: "/yonetim/dogrulamalar" },
-      { ad: "İtirazlar", yol: "/yonetim/itirazlar" },
-    );
+    ogeler.push({ ad: "Yönetim", yol: "/yonetim" });
   }
   if (teklifVerir) ogeler.push({ ad: "Doğrulama", yol: "/dogrulama" });
   ogeler.push({ ad: "Profil", yol: "/profil" });
