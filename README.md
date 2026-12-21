@@ -157,7 +157,7 @@ Sonraki adımlarda eklenecek klasörler:
 | Ortak sözleşme | [docs/SOZLESME.md](docs/SOZLESME.md) | Klasör düzeni, adlandırma kuralları, sayfa haritası, roller | A, C-d | Hazır |
 | Kod haritası | [docs/KOD_HARITASI.md](docs/KOD_HARITASI.md) | Dosya ve klasörlerin kısa haritası | A | Hazır (her faz sonunda güncellenir) |
 | Oturum kayıtları | [docs/oturumlar/](docs/oturumlar/) | Her oturumda ne yapıldığı, hangi model, sonuç | D-a | Faz 0 ve 1 kayıtları hazır |
-| Test raporu | `docs/TEST_RAPORU.md` | Testler, uç durumlar, sonuçlar | D-c | Faz 13–14'te yazılacak |
+| Test raporu | [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) | Testler, uç durumlar, sonuçlar | D-c | Güvenlik ve performans hazır; uçtan uca testler Faz 14'te |
 
 ## GitHub
 

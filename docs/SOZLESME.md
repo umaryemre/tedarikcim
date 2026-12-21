@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10), yapay zekâ önerileri (Faz 11), benzerlik araması ve eşleştirme (Faz 12) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10), yapay zekâ önerileri (Faz 11), benzerlik araması ve eşleştirme (Faz 12), güvenlik ve performans denetimi (Faz 13) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -158,7 +158,7 @@ Kurallar:
 - Oturum okuyan bileşen `<Suspense>` içinde durur; aksi halde derleme hata verir.
 - Menü `menuOgeleri(roller)` işlevinden gelir; yeni sayfa menüye kendi fazında eklenir.
 - `sunucuIstemcisi()` kullanıcının yetkisiyle çalışır ve varsayılandır. `yonetimIstemcisi()` RLS'yi aşar; yalnızca kullanıcıya yetki verilmeyen işte, yetki kodda denetlenerek kullanılır.
-- Hız sınırı `hizSiniriIcinde(eylem, kisi)` ile kişi ve IP başına sayılır; yeni eylem `SINIRLAR` tablosuna eklenir.
+- Hız sınırı `const bekle = await hizSiniri(eylem, kisi); if (bekle) return bekle;` kalıbıyla denetlenir; dönen sonuç ne kadar bekleneceğini söyler. Kişi ve (Vercel'de) IP başına sayılır; yeni eylem `SINIRLAR` tablosuna eklenir.
 - Form: `IslemFormu` + `MetinAlani`, `UzunMetinAlani`, `SecimAlani`, `SecenekGrubu`. İşlem imzası `(onceki, FormData) => Promise<Sonuc>`; aynı Zod şeması tarayıcıda ve sunucuda çalışır.
 - E-posta onayı açıktır; onay ve sıfırlama bağlantıları `/onay` sayfasında düğmeyle tüketilir. Kayıt ve sıfırlama yanıtı e-postanın kayıtlı olup olmadığını söylemez.
 - Vergi numarası (VKN ya da TCKN) sağlama basamağı hem `vergiNoGecerli()` hem veritabanında denetlenir. Vergi levhası `/dogrulama/levha/[id]` adresinden, 60 saniyelik imzalı bağlantıyla açılır.
@@ -172,7 +172,7 @@ Kurallar:
 - Kapalı ilanı yalnızca sahibi, ilana teklif vermiş firma ve yönetici görür; kaldırılanı teklif veren de göremez. Göremeyen herkes "İlan bulunamadı" ekranını görür; ilanın varlığı belli edilmez.
 - İlanın firması `firma(ad, dogrulandi)` hesaplanan ilişkisiyle tek sorguda gelir; firması olmayan sahipte `null` olur.
 - Görseller tarayıcıda uzun kenarı 1600 px olacak biçimde küçültülür, içeriği sunucuda denetlenir. Yalnızca `gorselAdresi(yol)` ile, 1 saatlik imzalı bağlantıyla açılır; `yol` RLS altında okunan satırdan gelmelidir.
-- İlan açma saatte 20 ile sınırlıdır: hem sunucu işleminde hem veritabanında (`PT429`).
+- İlan açma saatte 20 ile sınırlıdır: hem sunucu işleminde hem veritabanında (`PT429`, bkz. Denetim).
 - Formda yinelenen satırın hatası `alan.sıra` anahtarındadır (`parca_ad.1`); alan bileşenine `hataAdi` ile verilir.
 
 ## Arama ve stok (Faz 5)
@@ -182,7 +182,7 @@ Kurallar:
 - `gonderi_ara_kimlikler()` metin dizinini kullanabilmek için `security definer`dır ve ilanın okuma kuralını kendi içinde yineler. **`gonderiler` okuma kuralı değişirse bu işlev de değişir.** Sonuç ve sayı ayrıca RLS'ten geçer.
 - Fiyat kademesi yalnızca başladığı adedi taşır; bir sonraki kademeye kadar geçerlidir. İlk kademenin adedi **en az sipariş adedidir**, ayrı sütunu yoktur. Adet arttıkça fiyat artamaz: hem Zod'da hem veritabanında (`fiyat_kademeleri_fiyat_artamaz`).
 - Geçerli fiyat yalnızca `gecerliBirimFiyat(kademeler, adet)` ile hesaplanır.
-- Ürün `stok_urunu_kaydet()` ile kademeleriyle tek işlemde yazılır; en fazla 10 kademe. Ürün silinmez, `aktif = false` ile katalogdan kaldırılır.
+- Ürün `stok_urunu_kaydet()` ile kademeleriyle tek işlemde yazılır; en fazla 10 kademe. Ürün silinmez, `aktif = false` ile katalogdan kaldırılır. Yöneticinin kaldırdığı ürün (`kaldirilma`) düzenlenemez ve geri konamaz.
 - Ürünün tek görseli herkese açık `urun-gorselleri` deposundadır; yol, sahibinin klasöründe olmalıdır.
 - Birimler `BIRIMLER` listesindedir. Para ekranda `paraYaz(kurus)` ile yazılır.
 
@@ -193,13 +193,13 @@ Kurallar:
 - Süresi geçen teklif veritabanında `beklemede` kalır; ekranda durum `gecerliDurum()` ile okunur. `suresi_doldu` yalnızca başka teklif kabul edilirken yazılır. Firma tarihi uzatarak teklifi yeniler.
 - `teklif_kabul(p_teklif_id, p_surum)` ilan satırını kilitler, anlaşmayı ve ilk olayı açar, aynı kapsamın bekleyenlerini kapatır. `p_surum`, alıcının gördüğü `guncellenme` değeridir; teklif değiştiyse kabul olmaz. Hata kodları `TK001`–`TK005`.
 - Tamamı ya da bütün parçalar için anlaşma yapılınca ilan kapanır ve yeniden açılamaz. Parça anlaşması varken "tamamı" kapsamı kabul edilemez ve yeni teklif almaz. `iptal` edilen anlaşma kapsamı yeniden açar.
-- Bekleyen ya da kabul edilmiş teklif varken o kapsamın adedi değişmez; teklif almış parça silinmez.
-- Kapora oranı kabul anında firmadan alınır; firması olmayan hesapta %30.
+- Bekleyen teklif ya da süren anlaşma varken o kapsamın adedi değişmez; iptal kilidi açar. Geçerli bekleyen teklif varken açıklama ve parçalar da değişmez, başlık değişebilir. Teklif almış parça ve üzerinden yazışılmış ilan silinmez.
+- Kapora oranı teklif verilirken ve düzenlenirken firmadan `teklifler.kapora_orani` sütununa kopyalanır; kabul onu kullanır. Firması olmayan hesapta %30.
 
 ## Sipariş (Faz 7)
 
 - Geçiş kuralının kaynağı veritabanındaki `anlasma_gecisleri()` tablosudur. Ekran `kurallar.ts` içindeki `GECISLER` kopyasını okur; yetki testi ikisini karşılaştırır. **Biri değişirse öteki de değişir.**
-- `anlasma_ilerlet(p_anlasma_id, p_yeni, p_surum, p_aciklama)` ve `kapora_gonder(p_anlasma_id, p_surum, p_gonderim_tarihi, p_dekont_yolu)` anlaşmayı kilitler, durumu değiştirir ve olayı tek işlemde yazar. `p_surum`, ekrandaki `guncellenme` değeridir. Hata kodları: `42501`, `AN001` değişmiş, `AN002` geçiş yok, `AN003` gerekçe eksik.
+- `anlasma_ilerlet(p_anlasma_id, p_yeni, p_surum, p_aciklama)` ve `kapora_gonder(p_anlasma_id, p_surum, p_gonderim_tarihi, p_dekont_yolu)` anlaşmayı kilitler, durumu değiştirir ve olayı tek işlemde yazar. `p_surum`, ekrandaki `guncellenme` değeridir. Hata kodları: `42501`, `AN001` değişmiş, `AN002` geçiş yok, `AN003` gerekçe eksik. Dekont, çağrıdan önce depoya yüklenmiş olmalıdır.
 - Kapora tutarı `kapora_tutari_kurus` sütunundan okunur, başka yerde hesaplanmaz: toplam (fiyat × adet + kalıp + numune) × oran.
 - Sıranın kimde olduğu `sira_kimde` sütunundadır; biten ve duran siparişte boştur.
 - İlan başlığı, açıklaması, parça ve taraf adları anlaşma açılırken kopyalanır (`anlasmalar_kopya`); ekran ilandan değil anlaşmadan okur.
@@ -237,7 +237,7 @@ Puan:
 
 ## Yönetici paneli (Faz 10)
 
-- Yönetici kararı yalnızca kayda geçen yoldan verilir: `ilan_kaldir(p_gonderi_id, p_gerekce)`, `sikayetleri_yersiz_bul(p_gonderi_id, p_son, p_gerekce)`, `hesap_askisi(p_kullanici_id, p_askida, p_gerekce)`, `itiraz_karar_ver(…)` ve başvuru satırının güncellenmesi. Hepsi `islem_kaydi.gerekce` yazar. Hata kodları: `42501` yetki, `YN001` kayıt bu arada değişmiş, `AN003` gerekçe 10 karakterden kısa.
+- Yönetici kararı yalnızca kayda geçen yoldan verilir: `ilan_kaldir(p_gonderi_id, p_gerekce)`, `sikayetleri_yersiz_bul(p_gonderi_id, p_son, p_gerekce)`, `urun_kaldir(p_urun_id, p_gerekce)`, `hesap_askisi(p_kullanici_id, p_askida, p_gerekce)`, `itiraz_karar_ver(…)` ve başvuru satırının güncellenmesi. Hepsi `islem_kaydi.gerekce` yazar. Hata kodları: `42501` yetki, `YN001` kayıt bu arada değişmiş, `AN003` gerekçe 10 karakterden kısa.
 - **Yeni bir `islem_kaydi.eylem` değeri `EYLEM_ETIKETI` tablosuna da eklenir** (yetki testi denetler).
 - Yöneticinin ilan, ürün, kategori ve rol tablolarını doğrudan değiştirme ve silme yetkisi yoktur; `yonetici` rolünü yalnızca sunucu verir ve alır. Şikâyet edilmiş ya da kaldırılmış ilanı sahibi silemez.
 - Kaldırılan ilan geri açılamaz. Bekleyen şikâyetler `hakli` olur, bekleyen teklifler reddedilir; yapılmış anlaşmalar sürer.
@@ -267,6 +267,15 @@ Puan:
 - Puan = benzerlik + 0,15 × geçen sözcük oranı. Eşiğin altındaki ve en iyi puanın 0,65 katına ulaşamayan eşleşme gösterilmez; sonuç yoksa ekranda açıkça yazar.
 - Servis kapalıysa (`AI_VEKTOR=kapali`), 4 saniyede yanıt vermezse ya da `firma_ara` hız sınırı aşılırsa arama yalnızca sözcüklerle sürer ve ekranda söylenir.
 - Önerinin nedeni `oneri-nedeni.ts` ile, eşleşen metin aynen aktarılarak yazılır; dil modeli kullanılmaz. Her öneri kartı `OneriRozeti` ve `OneriNedeni` taşır.
+
+## Denetim (Faz 13)
+
+- API'ye doğrudan yazmayı `yazma_siniri('ad', 'sınır', 'saniye')` tetikleyicisi sınırlar. Sayaç `hiz_sinirlari` tablosundadır; satır silmek sınırı sıfırlamaz. **Kullanıcının sınırsız çoğaltabileceği yeni tabloya bu tetikleyici eklenir.**
+- Sınır aşılınca hata kodu `PT429`, kalan saniye `details` alanındadır. `hatayiYaz()` bunu "… dakika sonra yeniden deneyin" iletisine çevirir.
+- BEFORE tetikleyicisi RLS'ten ve uzunluk kısıtından önce çalışır: pahalı iş (düzenli ifade) yapan tetikleyici önce uzunluğu denetler.
+- Güvenlik başlıkları `src/lib/yetki/guvenlik-basliklari.ts` içindedir. **Tarayıcının bağlanacağı yeni bir adres CSP'ye eklenir;** yoksa istek engellenir.
+- Üst alan iki sabit satırdır (`HesapMenusu`, `UstMenu`); menü alt satıra kırılırsa sayfa kayar.
+- Yeni tablo `tests/yetki/rol-matrisi.test.ts` içindeki üç listeden birine yazılır.
 
 ## Örnek veri ve deneme hesapları
 
