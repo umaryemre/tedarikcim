@@ -9,7 +9,16 @@ export const EN_COK_KARSILASTIRMA = 100;
 /** Kullanıcının verdiği teklifler, yeniden eskiye. Verilen istemcinin yetkisiyle okur. */
 export async function verilenTeklifler(
   istemci: SupabaseClient<Database>,
-  { verenId, imlec }: { verenId: string; imlec: Imlec | null },
+  {
+    verenId,
+    imlec,
+    teklifId,
+  }: {
+    verenId: string;
+    imlec: Imlec | null;
+    /** Verilirse yalnızca bu teklif gelir (bildirimden açılınca). */
+    teklifId?: string;
+  },
 ) {
   let sorgu = istemci
     .from("teklifler")
@@ -23,6 +32,7 @@ export async function verilenTeklifler(
     .order("olusturulma", { ascending: false })
     .order("id", { ascending: false })
     .limit(TEKLIF_SAYFA_BOYU + 1);
+  if (teklifId) sorgu = sorgu.eq("id", teklifId);
   if (imlec) {
     sorgu = sorgu
       .lte("olusturulma", imlec.zaman)
