@@ -36,6 +36,7 @@ export const firmaSemasi = z.object({
   ad: z
     .string({ error: "Firma adını yazın." })
     .trim()
+    .min(1, "Firma adını yazın.")
     .min(2, "Firma adı en az 2 karakter olmalı.")
     .max(160, "Firma adı en fazla 160 karakter olabilir."),
   sehir: z.enum(ILLER, { error: "Listeden bir şehir seçin." }),

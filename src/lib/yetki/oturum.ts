@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import type { Database } from "@/lib/supabase/veritabani";
 
@@ -19,6 +20,8 @@ export type Oturum = {
  * kez çalışır. Oturum yoksa null döner, sunucuya ulaşılamazsa hata fırlatır.
  */
 export const oturumOku = cache(async (): Promise<Oturum | null> => {
+  // Supabase istemcisi saati okur; ön yüklemede değil, yalnızca gerçek istekte çalışsın.
+  await connection();
   const supabase = await sunucuIstemcisi();
   const { data, error } = await supabase.auth.getUser();
   if (error) {
