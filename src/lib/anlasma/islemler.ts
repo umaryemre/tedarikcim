@@ -13,14 +13,13 @@ import {
   type Sonuc,
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu } from "@/lib/yetki/oturum";
 import { eylemDurumu } from "./kurallar";
 import { gecisSemasi, GEREKCE_KISA, kaporaSemasi } from "./sema";
 
 const DEPO = "dekontlar";
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 const YETKISIZ: Sonuc<never> = {
   tamam: false,
   hata: "Bu adımı siz yapamazsınız. Sıra karşı tarafta olabilir; sayfayı yenileyin.",
@@ -68,7 +67,8 @@ export async function anlasmayiIlerlet(_onceki: Sonuc | null, form: FormData): P
     const girdi = gecisSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { anlasma_id, surum, eylem, aciklama } = girdi.data;
-    if (!(await hizSiniriIcinde("anlasma", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("anlasma", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase.rpc("anlasma_ilerlet", {
@@ -97,7 +97,8 @@ export async function kaporaBildir(_onceki: Sonuc | null, form: FormData): Promi
     const girdi = kaporaSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { anlasma_id, surum, gonderim_tarihi, dekont } = girdi.data;
-    if (!(await hizSiniriIcinde("anlasma", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("anlasma", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     // Dosya yüklenmeden önceki denetim; asıl karar kilit altında kapora_gonder'dedir.
     const supabase = await sunucuIstemcisi();

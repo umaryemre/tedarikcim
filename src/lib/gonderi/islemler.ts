@@ -14,7 +14,7 @@ import {
   type Sonuc,
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu } from "@/lib/yetki/oturum";
 import { gorselleriSil, gorselleriYukle } from "./gorseller";
 import { acilabilirTurler } from "./kurallar";
@@ -27,7 +27,6 @@ import {
 } from "./sema";
 
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 const YETKISIZ: Sonuc<never> = {
   tamam: false,
   hata: "Bu ilanı düzenleyemezsiniz. İlan size ait değil ya da kaldırılmış.",
@@ -45,7 +44,6 @@ const GORSEL_ICERIGI = alan(
 
 /** Kayıt işlevlerinin veritabanı hatasını kullanıcı iletisine çevirir. */
 function kayitHatasi(eylem: string, hata: { code: string; message: string }): Sonuc<never> {
-  if (hata.code === "PT429") return COK_DENEME;
   if (hata.code === "42501") return YETKISIZ;
   const ileti = kisitIletisi(hata.message);
   if (ileti) return { tamam: false, hata: ileti };
@@ -64,7 +62,8 @@ export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Son
     if (!acilabilirTurler(oturum.roller).includes(veri.tur)) {
       return alan("tur", "Hesap türünüz bu ilanı açamaz. Talebi alıcı, stok ilanını toptancı açar.");
     }
-    if (!(await hizSiniriIcinde("ilan", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("ilan", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const yollar = await gorselleriYukle(oturum.kullaniciId, veri.gorseller);
     if (!yollar) return GORSEL_ICERIGI;
@@ -120,7 +119,8 @@ export async function ilanDuzenle(_onceki: Sonuc | null, form: FormData): Promis
     if (veri.son_tarih && veri.son_tarih !== eski.son_tarih && veri.son_tarih < gunYaz(new Date())) {
       return alan("son_tarih", GECMIS_TARIH);
     }
-    if (!(await hizSiniriIcinde("ilan_duzenle", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("ilan_duzenle", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const yollar = await gorselleriYukle(oturum.kullaniciId, veri.gorseller);
     if (!yollar) return GORSEL_ICERIGI;
@@ -160,6 +160,8 @@ export async function ilanDurumuDegistir(_onceki: Sonuc | null, form: FormData):
     const girdi = gonderiDurumuSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { gonderi_id, durum } = girdi.data;
+    const bekle = await hizSiniri("ilan_duzenle", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase

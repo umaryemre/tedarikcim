@@ -1,7 +1,7 @@
 import "server-only";
 import { after } from "next/server";
 import { hatayiYaz, OTURUM_YOK } from "@/lib/form/sonuc";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { modelAdi, saglayici } from "./ayarlar";
 import type { Gorev } from "./gorevler";
@@ -60,6 +60,31 @@ export async function uret<Istek, Cikti, Veri>(
 }
 
 /**
+ * İsteğin JSON gövdesi; bozuksa undefined, sınırı aşarsa null. `content-length` parçalı
+ * istekte bulunmaz; bu yüzden boyut okurken sayılır ve sınırda okuma bırakılır.
+ */
+async function govdeyiOku(request: Request): Promise<unknown> {
+  if (!request.body) return undefined;
+  const cozucu = new TextDecoder();
+  let boyut = 0;
+  let metin = "";
+  const okuyucu = request.body.getReader();
+  for (let { done, value } = await okuyucu.read(); !done; { done, value } = await okuyucu.read()) {
+    boyut += value!.byteLength;
+    if (boyut > EN_BUYUK_ISTEK) {
+      await okuyucu.cancel();
+      return null;
+    }
+    metin += cozucu.decode(value, { stream: true });
+  }
+  try {
+    return JSON.parse(metin) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Yapay zekâ uçlarının ortak gövdesi: oturum, rol, girdi, hız sınırı, kota; ardından
  * yanıt satır satır akar. Veritabanına öneri yazılmaz, yalnızca kullanım kaydı tutulur.
  */
@@ -78,15 +103,15 @@ export async function oneriYaniti<Istek, Cikti, Veri>(
     if (!request.headers.get("content-type")?.startsWith("application/json")) {
       return hataYaniti(415, AI_HATASI);
     }
-    if (Number(request.headers.get("content-length") ?? 0) > EN_BUYUK_ISTEK) {
-      return hataYaniti(413, "Açıklama çok uzun. Kısaltıp yeniden deneyin.");
-    }
-    const girdi = gorev.istekSemasi.safeParse(await request.json().catch(() => null));
+    const ham = await govdeyiOku(request);
+    if (ham === null) return hataYaniti(413, "Açıklama çok uzun. Kısaltıp yeniden deneyin.");
+    const girdi = gorev.istekSemasi.safeParse(ham);
     if (!girdi.success) return hataYaniti(400, girdi.error.issues[0].message);
 
     const cagir = saglayici();
     if (!cagir) return hataYaniti(503, AI_KAPALI);
-    if (!(await hizSiniriIcinde("ai", oturum.kullaniciId))) return hataYaniti(429, HIZ_SINIRI_ILETISI);
+    const bekle = await hizSiniri("ai", oturum.kullaniciId);
+    if (bekle) return hataYaniti(429, bekle.hata);
     const model = modelAdi(gorev.islem);
     const kayitId = await hakAl(oturum.kullaniciId, gorev.islem, model);
     if (!kayitId) return hataYaniti(429, KOTA_DOLDU, { kotaDoldu: true });

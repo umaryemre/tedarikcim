@@ -12,7 +12,7 @@ import {
   type Sonuc,
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu } from "@/lib/yetki/oturum";
 import { teklifEngeli } from "./kurallar";
 import {
@@ -24,7 +24,6 @@ import {
 } from "./sema";
 
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 const VERILEMEZ: Sonuc<never> = {
   tamam: false,
   hata: "Bu ilana teklif veremezsiniz. Üretim talebine üretici, toptan alıma toptancı teklif verir.",
@@ -87,7 +86,8 @@ export async function teklifVer(_onceki: Sonuc | null, form: FormData): Promise<
     if (kapsam !== null && !gonderi.parcalar.some(({ id }) => id === kapsam)) {
       return alan("kapsam", "Bu parça ilandan çıkarılmış. Sayfayı yenileyip yeniden seçin.");
     }
-    if (!(await hizSiniriIcinde("teklif", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("teklif", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     // Kullanıcının kendi oturumuyla yazılır; veritabanı kuralı yeniden denetler.
     const { error } = await supabase
@@ -114,7 +114,8 @@ export async function teklifDuzenle(_onceki: Sonuc | null, form: FormData): Prom
     if (!oturum) return OTURUMSUZ;
     const girdi = teklifDuzenlemeSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
-    if (!(await hizSiniriIcinde("teklif", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("teklif", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase
@@ -140,6 +141,8 @@ export async function teklifGeriCek(_onceki: Sonuc | null, form: FormData): Prom
     if (!oturum) return OTURUMSUZ;
     const girdi = teklifSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("teklif", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase
@@ -194,9 +197,12 @@ async function kararVer(
 export async function teklifKabulEt(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let anlasmaId: string | null = null;
   try {
-    if (!(await islemOturumu())) return OTURUMSUZ;
+    const oturum = await islemOturumu();
+    if (!oturum) return OTURUMSUZ;
     const girdi = kabulSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("teklif", oturum.kullaniciId);
+    if (bekle) return bekle;
     const { teklif_id, surum } = girdi.data;
     const sonuc = await kararVer("teklif-kabul", teklif_id, async (istemci) => {
       const yanit = await istemci.rpc("teklif_kabul", { p_teklif_id: teklif_id, p_surum: surum });
@@ -214,9 +220,12 @@ export async function teklifKabulEt(_onceki: Sonuc | null, form: FormData): Prom
 export async function teklifReddet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let gonderiId: string;
   try {
-    if (!(await islemOturumu())) return OTURUMSUZ;
+    const oturum = await islemOturumu();
+    if (!oturum) return OTURUMSUZ;
     const girdi = retSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("teklif", oturum.kullaniciId);
+    if (bekle) return bekle;
     const { teklif_id, ret_nedeni } = girdi.data;
     const sonuc = await kararVer("teklif-ret", teklif_id, (istemci) =>
       istemci.rpc("teklif_reddet", { p_teklif_id: teklif_id, p_neden: ret_nedeni }),

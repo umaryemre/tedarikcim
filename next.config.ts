@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { guvenlikBasliklari } from "./src/lib/yetki/guvenlik-basliklari";
 
 // İlan görselleri özel depodan imzalı bağlantıyla, katalog görselleri herkese
 // açık depodan gelir; başka adres kabul edilmez.
@@ -13,6 +14,16 @@ const GORSEL_YOLLARI = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: guvenlikBasliklari({
+        supabase: process.env.NEXT_PUBLIC_SUPABASE_URL,
+        gelistirme: process.env.NODE_ENV === "development",
+      }),
+    },
+  ],
   images: {
     remotePatterns: depo
       ? GORSEL_YOLLARI.map((pathname) => ({

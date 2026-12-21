@@ -22,7 +22,7 @@ vi.mock("@/lib/yetki/oturum", () => ({
   },
   rolVarMi: ({ roller }: { roller: string[] }, ...istenen: string[]) => istenen.some((rol) => roller.includes(rol)),
 }));
-vi.mock("@/lib/yetki/hiz-siniri", () => ({ HIZ_SINIRI_ILETISI: "Çok fazla deneme", hizSiniriIcinde: taklit.hizSiniri }));
+vi.mock("@/lib/yetki/hiz-siniri", () => ({ hizSiniri: taklit.hizSiniri }));
 vi.mock("./ayarlar", () => ({ saglayici: () => taklit.saglayici, modelAdi: () => "test-modeli" }));
 vi.mock("./kullanim", () => ({ hakAl: taklit.hakAl, kullanimiYaz: taklit.kullanimiYaz }));
 
@@ -45,7 +45,7 @@ beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   taklit.oturum = { kullaniciId: "k1", roller: ["alici"], aski: null };
   taklit.saglayici = sahteSaglayici(0);
-  taklit.hizSiniri.mockResolvedValue(true);
+  taklit.hizSiniri.mockResolvedValue(null);
   taklit.hakAl.mockResolvedValue("kayit-1");
   taklit.kullanimiYaz.mockResolvedValue(19);
 });
@@ -56,7 +56,7 @@ describe("istek reddi", () => {
     ["alıcı olmayan", 403, () => { taklit.oturum!.roller = ["uretici", "toptanci", "yonetici"]; }],
     ["askıdaki hesap", 500, () => { taklit.oturum!.aski = {}; }],
     ["anahtar yok", 503, () => { taklit.saglayici = null; }],
-    ["hız sınırı", 429, () => taklit.hizSiniri.mockResolvedValue(false)],
+    ["hız sınırı", 429, () => taklit.hizSiniri.mockResolvedValue({ tamam: false, hata: "Çok fazla deneme" })],
     ["kota dolu", 429, () => taklit.hakAl.mockResolvedValue(null)],
     ["kota okunamadı", 500, () => taklit.hakAl.mockRejectedValue(new Error("bağlantı yok"))],
   ])("%s", async (_ad, durum, hazirla) => {
@@ -84,6 +84,19 @@ describe("istek reddi", () => {
     expect((await iste(undefined, { headers: { "Content-Type": "text/plain" } })).status).toBe(415);
     expect((await iste(undefined, { body: "{bozuk" })).status).toBe(400);
     expect(taklit.hakAl).not.toHaveBeenCalled();
+  });
+
+  it("parçalı gönderilen büyük gövde, boyut başlığı olmasa da sınırda bırakılır", async () => {
+    let gonderilen = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(denetleyici) {
+        gonderilen += 10_000;
+        denetleyici.enqueue(new TextEncoder().encode("a".repeat(10_000)));
+        if (gonderilen >= 5_000_000) denetleyici.close();
+      },
+    });
+    expect((await iste(undefined, { body, duplex: "half" } as RequestInit)).status).toBe(413);
+    expect(gonderilen).toBeLessThan(200_000);
   });
 });
 

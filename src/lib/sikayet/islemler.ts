@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { KISIT_ILETILERI, kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu } from "@/lib/yetki/oturum";
 import { sikayetSemasi } from "./sema";
 
@@ -16,9 +16,8 @@ export async function ilanSikayetEt(_onceki: Sonuc | null, form: FormData): Prom
     const girdi = sikayetSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { gonderi_id, neden, aciklama } = girdi.data;
-    if (!(await hizSiniriIcinde("sikayet", oturum.kullaniciId))) {
-      return { tamam: false, hata: HIZ_SINIRI_ILETISI };
-    }
+    const bekle = await hizSiniri("sikayet", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase.from("ilan_sikayetleri").insert({
@@ -27,7 +26,6 @@ export async function ilanSikayetEt(_onceki: Sonuc | null, form: FormData): Prom
       neden,
       aciklama: aciklama || null,
     });
-    if (error?.code === "PT429") return { tamam: false, hata: HIZ_SINIRI_ILETISI };
     if (error?.code === "42501") {
       return {
         tamam: false,

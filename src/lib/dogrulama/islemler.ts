@@ -8,7 +8,7 @@ import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib
 import { firmaOku } from "@/lib/profil/sorgular";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { dosyaTuruBul } from "./kurallar";
 import { basvuruSemasi, onaySemasi, retSemasi } from "./sema";
@@ -29,9 +29,8 @@ export async function basvuruYap(_onceki: Sonuc | null, form: FormData): Promise
     const firma = await firmaOku(oturum.kullaniciId);
     if (!firma) return { tamam: false, hata: "Önce profil sayfasında firma bilgilerinizi ekleyin." };
     if (firma.dogrulandi) return { tamam: false, hata: "Firmanız zaten doğrulanmış." };
-    if (!(await hizSiniriIcinde("basvuru", oturum.kullaniciId))) {
-      return { tamam: false, hata: HIZ_SINIRI_ILETISI };
-    }
+    const bekle = await hizSiniri("basvuru", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const { vergi_no, vergi_dairesi, levha } = girdi.data;
     const baytlar = new Uint8Array(await levha.arrayBuffer());

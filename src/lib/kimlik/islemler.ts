@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { alanHatasi, formVerisi, hatayiYaz, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { cokDeneme } from "@/lib/yetki/bekleme";
+import { baglantiAdresi, hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { oturumOku } from "@/lib/yetki/oturum";
 import { baslangicYolu, guvenliYol } from "@/lib/yetki/yollar";
 import {
@@ -15,7 +16,6 @@ import {
   yeniParolaSemasi,
 } from "./sema";
 
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 
 export async function kayitOl(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   const girdi = kayitSemasi.safeParse(formVerisi(form, ["roller"]));
@@ -23,7 +23,8 @@ export async function kayitOl(_onceki: Sonuc | null, form: FormData): Promise<So
   const { ad_soyad, eposta, parola, roller } = girdi.data;
 
   try {
-    if (!(await hizSiniriIcinde("kayit", eposta))) return COK_DENEME;
+    const bekle = await hizSiniri("kayit", eposta);
+    if (bekle) return bekle;
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase.auth.signUp({
       email: eposta,
@@ -58,7 +59,10 @@ export async function girisYap(_onceki: Sonuc | null, form: FormData): Promise<S
 
   let hedef: string;
   try {
-    if (!(await hizSiniriIcinde("giris", eposta))) return COK_DENEME;
+    const bekle =
+      (await hizSiniri("giris", `${eposta} ${await baglantiAdresi()}`)) ??
+      (await hizSiniri("giris_eposta", eposta));
+    if (bekle) return bekle;
     const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase.auth.signInWithPassword({ email: eposta, password: parola });
     if (error?.code === "invalid_credentials") {
@@ -71,7 +75,7 @@ export async function girisYap(_onceki: Sonuc | null, form: FormData): Promise<S
         hata: "E-posta adresiniz henüz onaylanmamış. Size gönderdiğimiz bağlantıya tıklayın; bulamıyorsanız kayıt formunu aynı adresle yeniden gönderin.",
       };
     }
-    if (error) return error.status === 429 ? COK_DENEME : hatayiYaz("giris", error);
+    if (error) return error.status === 429 ? cokDeneme() : hatayiYaz("giris", error);
 
     const { data: roller } = await supabase
       .from("kullanici_rolleri")
@@ -101,7 +105,8 @@ export async function parolaBaglantisiIste(
   if (!girdi.success) return alanHatasi(girdi.error);
 
   try {
-    if (!(await hizSiniriIcinde("parola", girdi.data.eposta))) return COK_DENEME;
+    const bekle = await hizSiniri("parola", girdi.data.eposta);
+    if (bekle) return bekle;
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase.auth.resetPasswordForEmail(girdi.data.eposta);
     // Hata yalnızca kayıtlı adreste oluşabileceği için yanıt değişmez.
@@ -125,7 +130,8 @@ export async function baglantiyiOnayla(_onceki: Sonuc | null, form: FormData): P
   if (!girdi.success) return gecersiz;
 
   try {
-    if (!(await hizSiniriIcinde("onay", girdi.data.token_hash))) return COK_DENEME;
+    const bekle = await hizSiniri("onay", girdi.data.token_hash);
+    if (bekle) return bekle;
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase.auth.verifyOtp(girdi.data);
     if (error) {

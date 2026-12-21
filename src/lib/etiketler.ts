@@ -129,6 +129,15 @@ export const KISIT_ILETILERI: Record<string, string> = {
   gonderiler_teklifli_adet: "Bekleyen ya da kabul edilmiş teklif varken talebin adedi değiştirilemez.",
   gonderi_parcalari_teklifli_adet:
     "Bekleyen ya da kabul edilmiş teklif varken parçanın adedi değiştirilemez.",
+  gonderiler_teklifli_icerik:
+    "Bekleyen teklif varken açıklama değiştirilemez; firmalar bu metne göre teklif verdi. Önce teklifleri sonuçlandırın ya da firmalara mesaj yazın.",
+  gonderi_parcalari_teklifli_icerik:
+    "Bekleyen teklif varken parçalar değiştirilemez; firmalar bu listeye göre teklif verdi. Önce teklifleri sonuçlandırın ya da firmalara mesaj yazın.",
+  gonderi_parcalari_sayi: "Bir talebe en fazla 20 parça eklenebilir.",
+  firmalar_yetenek_uzunluk: "Yeteneklerden biri çok uzun ya da boş.",
+  stok_urunleri_kaldirildi: "Yönetici tarafından kaldırılan ürün kataloğa geri konamaz.",
+  kapora_kayitlari_dekont_yok: "Dekont dosyası yüklenememiş. Dosyayı yeniden seçip gönderin.",
+  teklifler_kapora_orani_gecerli: "Kapora oranı yüzde 10, 30 ya da 50 olmalıdır.",
   gonderiler_anlasma_tamam: "Bu talep için anlaşma yapıldı; ilan yeniden açılamaz.",
   teklifler_bekleyen_tekil: "Bu ilana zaten bekleyen bir teklifiniz var.",
   firmalar_kapora_orani_gecerli: "Kapora oranı yüzde 10, 30 ya da 50 olmalıdır.",
