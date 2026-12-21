@@ -17,10 +17,15 @@ type Yeni = { id: string; dosya: File; adres: string };
  */
 export function GorselAlani({
   mevcut = [],
+  enCok = EN_COK_GORSEL,
+  gorunenYer = "akıştaki kartta",
   hazirlaniyor,
   setHazirlaniyor,
 }: {
   mevcut?: readonly Mevcut[];
+  enCok?: number;
+  /** İlk görselin göründüğü yer; yardım metninde geçer. */
+  gorunenYer?: string;
   hazirlaniyor: boolean;
   setHazirlaniyor: (hazirlaniyor: boolean) => void;
 }) {
@@ -31,7 +36,7 @@ export function GorselAlani({
   const [uyari, setUyari] = useState<string | null>(null);
   const formAlani = useRef<HTMLInputElement>(null);
   const adresler = useRef(new Set<string>());
-  const bosYer = EN_COK_GORSEL - kalan.length - yeniler.length;
+  const bosYer = enCok - kalan.length - yeniler.length;
 
   // Formun göndereceği dosya alanı listeyle eş tutulur.
   useEffect(() => {
@@ -70,7 +75,7 @@ export function GorselAlani({
       [
         acilmayan > 0 && `${acilmayan} dosya görsel olarak açılamadı. JPG ya da PNG seçin.`,
         secilen.length > bosYer &&
-          `En fazla ${EN_COK_GORSEL} görsel eklenebilir; fazlası alınmadı.`,
+          `En fazla ${enCok} görsel eklenebilir; fazlası alınmadı.`,
       ]
         .filter(Boolean)
         .join(" ") || null,
@@ -134,7 +139,7 @@ export function GorselAlani({
           {hazirlaniyor ? "Görseller küçültülüyor…" : "Görsel ekle"}
           <input
             type="file"
-            multiple
+            multiple={enCok > 1}
             accept={GORSEL_TURLERI.join(",")}
             disabled={hazirlaniyor}
             onChange={secildi}
@@ -145,8 +150,8 @@ export function GorselAlani({
         </label>
       )}
       <p id={`${id}-yardim`} className="text-sm text-muted-foreground">
-        JPG ya da PNG, en fazla {EN_COK_GORSEL} görsel. İlk görsel akıştaki kartta görünür.
-        Görseller yüklenmeden önce küçültülür.
+        JPG ya da PNG, en fazla {enCok} görsel. {enCok > 1 ? "İlk görsel" : "Görsel"} {gorunenYer}{" "}
+        görünür. Yüklenmeden önce küçültülür.
       </p>
       {ileti && (
         <p id={`${id}-ileti`} role="alert" className="text-sm text-destructive">

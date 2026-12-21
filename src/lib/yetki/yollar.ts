@@ -1,7 +1,7 @@
 import type { Rol } from "./oturum";
 
 /** Oturum isteyen adreslerin ön ekleri. */
-export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/gonderi/yeni", "/yonetim"];
+export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/gonderi/yeni", "/stok/yeni", "/yonetim"];
 
 /** Oturumu açık kullanıcının göremeyeceği adresler. */
 export const OTURUMSUZ_YOLLAR = ["/giris", "/kayit"];
@@ -28,7 +28,10 @@ export type MenuOgesi = { ad: string; yol: string };
 
 /** Role göre menü. Yalnızca var olan sayfalar yazılır; yeni sayfa fazında eklenir. */
 export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
-  const ogeler: MenuOgesi[] = [{ ad: "Akış", yol: "/akis" }];
+  const ogeler: MenuOgesi[] = [
+    { ad: "Akış", yol: "/akis" },
+    { ad: "Stok", yol: "/stok" },
+  ];
   if (roller.includes("yonetici")) {
     ogeler.push({ ad: "Başvurular", yol: "/yonetim/dogrulamalar" });
   }

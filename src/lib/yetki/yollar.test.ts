@@ -26,14 +26,14 @@ describe("role göre menü", () => {
   const yollar = (...roller: Parameters<typeof menuOgeleri>[0]) => menuOgeleri(roller).map(({ yol }) => yol);
 
   it("her rol kendi menüsünü görür", () => {
-    expect(yollar("alici")).toEqual(["/akis", "/profil"]);
-    expect(yollar("uretici")).toEqual(["/akis", "/dogrulama", "/profil"]);
-    expect(yollar("toptanci")).toEqual(["/akis", "/dogrulama", "/profil"]);
-    expect(yollar("yonetici")).toEqual(["/akis", "/yonetim/dogrulamalar", "/profil"]);
+    expect(yollar("alici")).toEqual(["/akis", "/stok", "/profil"]);
+    expect(yollar("uretici")).toEqual(["/akis", "/stok", "/dogrulama", "/profil"]);
+    expect(yollar("toptanci")).toEqual(["/akis", "/stok", "/dogrulama", "/profil"]);
+    expect(yollar("yonetici")).toEqual(["/akis", "/stok", "/yonetim/dogrulamalar", "/profil"]);
   });
 
   it("birden fazla rolde öğeler yinelenmez", () => {
-    expect(yollar("alici", "uretici", "toptanci")).toEqual(["/akis", "/dogrulama", "/profil"]);
+    expect(yollar("alici", "uretici", "toptanci")).toEqual(["/akis", "/stok", "/dogrulama", "/profil"]);
   });
 
   it("girişten sonra yönetici başvurulara, diğerleri akışa gider", () => {

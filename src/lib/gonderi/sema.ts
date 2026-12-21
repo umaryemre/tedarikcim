@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { gunYaz } from "@/lib/bicim";
+import { gunYaz, sayiYaz } from "@/lib/bicim";
 import { EN_BUYUK_DOSYA } from "@/lib/dogrulama/kurallar";
 import { ILLER } from "@/lib/profil/iller";
 import {
@@ -21,12 +21,12 @@ export const COKLU_ALANLAR = [
 
 export const GECMIS_TARIH = "Hedef teslim tarihi bugünden önce olamaz.";
 
-const tekSatir = (deger: string) => deger.replace(/\s+/g, " ").trim();
+export const tekSatir = (deger: string) => deger.replace(/\s+/g, " ").trim();
 // Formlar satır sonunu iki karakterle gönderir; uzunluk veritabanıyla aynı sayılsın.
-const cokSatir = (deger: string) => deger.replace(/\r\n/g, "\n").trim();
+export const cokSatir = (deger: string) => deger.replace(/\r\n/g, "\n").trim();
 
-/** "3000" ve "3.000" kabul edilir. */
-const adet = (bos: string) =>
+/** Adet alanı; "3000" ve "3.000" kabul edilir. */
+export const adetAlani = (bos: string, { ad = "Adet", enAz = 1, enCok = 100_000_000 } = {}) =>
   z
     .string({ error: bos })
     .transform((deger) => deger.replace(/\s/g, ""))
@@ -37,7 +37,37 @@ const adet = (bos: string) =>
         .regex(/^(\d+|\d{1,3}(\.\d{3})+)$/, "Adedi yalnızca rakamla yazın. Örnek: 3000"),
     )
     .transform((deger) => Number(deger.replaceAll(".", "")))
-    .pipe(z.number().min(1, "Adet en az 1 olmalı.").max(100_000_000, "Adet en fazla 100.000.000 olabilir."));
+    .pipe(
+      z
+        .number()
+        .min(enAz, `${ad} en az ${sayiYaz(enAz)} olmalı.`)
+        .max(enCok, `${ad} en fazla ${sayiYaz(enCok)} olabilir.`),
+    );
+
+/**
+ * Görsel alanı. İçerik denetimi (ilk baytlar) sunucu işlemindedir. Boş dosya
+ * alanı bir adet boş dosya gönderir; o elenir.
+ */
+export const gorsellerAlani = (enCok: number) =>
+  z
+    .array(z.file({ error: "Görselleri yeniden seçin." }))
+    .default([])
+    .transform((dosyalar) => dosyalar.filter((dosya) => dosya.size > 0))
+    .pipe(
+      z
+        .array(
+          z
+            .file()
+            .refine((dosya) => dosya.size <= EN_BUYUK_DOSYA, "Her görsel en fazla 5 MB olabilir.")
+            .refine((dosya) => GORSEL_TURLERI.includes(dosya.type), "Görseller JPG ya da PNG olmalı."),
+        )
+        .max(enCok, `En fazla ${enCok} görsel ekleyebilirsiniz.`)
+        .refine(
+          (dosyalar) =>
+            dosyalar.reduce((toplam, dosya) => toplam + dosya.size, 0) <= EN_BUYUK_GORSEL_TOPLAMI,
+          "Görsellerin toplamı en fazla 5 MB olabilir. Birini çıkarıp yeniden deneyin.",
+        ),
+    );
 
 const tarih = z
   .string()
@@ -71,30 +101,10 @@ const ortakAlanlar = {
         .max(5000, "Açıklama en fazla 5000 karakter olabilir."),
     ),
   kategori_id: z.uuid({ error: "Listeden bir kategori seçin." }),
-  adet: adet("Adet yazın."),
+  adet: adetAlani("Adet yazın."),
   sehir: z.enum(ILLER, { error: "Listeden bir şehir seçin." }),
   gorunurluk: z.enum(["herkes", "dogrulanmis"], { error: "İlanı kimlerin göreceğini seçin." }),
-  // İçerik denetimi (ilk baytlar) sunucu işlemindedir. Boş dosya alanı bir adet
-  // boş dosya gönderir; o elenir.
-  gorseller: z
-    .array(z.file({ error: "Görselleri yeniden seçin." }))
-    .default([])
-    .transform((dosyalar) => dosyalar.filter((dosya) => dosya.size > 0))
-    .pipe(
-      z
-        .array(
-          z
-            .file()
-            .refine((dosya) => dosya.size <= EN_BUYUK_DOSYA, "Her görsel en fazla 5 MB olabilir.")
-            .refine((dosya) => GORSEL_TURLERI.includes(dosya.type), "Görseller JPG ya da PNG olmalı."),
-        )
-        .max(EN_COK_GORSEL, `En fazla ${EN_COK_GORSEL} görsel ekleyebilirsiniz.`)
-        .refine(
-          (dosyalar) =>
-            dosyalar.reduce((toplam, dosya) => toplam + dosya.size, 0) <= EN_BUYUK_GORSEL_TOPLAMI,
-          "Görsellerin toplamı en fazla 5 MB olabilir. Birini çıkarıp yeniden deneyin.",
-        ),
-    ),
+  gorseller: gorsellerAlani(EN_COK_GORSEL),
   parca_id: z.array(z.union([z.literal(""), z.uuid()])).max(EN_COK_PARCA).default([]),
   parca_ad: z
     .array(
@@ -111,7 +121,7 @@ const ortakAlanlar = {
     )
     .max(EN_COK_PARCA, `En fazla ${EN_COK_PARCA} parça ekleyebilirsiniz.`)
     .default([]),
-  parca_adet: z.array(adet("Parça adedini yazın.")).max(EN_COK_PARCA).default([]),
+  parca_adet: z.array(adetAlani("Parça adedini yazın.")).max(EN_COK_PARCA).default([]),
   parca_aciklama: z
     .array(
       z

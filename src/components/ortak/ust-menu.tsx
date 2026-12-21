@@ -18,8 +18,9 @@ export async function UstMenu() {
 
   if (!oturum) {
     return (
-      <nav aria-label="Ana menü" className="flex">
+      <nav aria-label="Ana menü" className="flex flex-wrap">
         <MenuBaglantisi yol="/akis" ad="Akış" />
+        <MenuBaglantisi yol="/stok" ad="Stok" />
         <MenuBaglantisi yol="/giris" ad="Giriş yap" />
         <MenuBaglantisi yol="/kayit" ad="Kayıt ol" />
       </nav>

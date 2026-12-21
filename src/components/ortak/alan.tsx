@@ -106,6 +106,10 @@ export function UzunMetinAlani({
   );
 }
 
+/** Açılır listenin görünümü; form dışındaki filtre de kullanır. */
+export const SECIM_SINIFI =
+  "h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive";
+
 export function SecimAlani({
   ad,
   hataAdi,
@@ -124,7 +128,7 @@ export function SecimAlani({
         <select
           {...girdi}
           {...nitelikler}
-          className="h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
+          className={SECIM_SINIFI}
         >
           <option value="">Seçin</option>
           {secenekler

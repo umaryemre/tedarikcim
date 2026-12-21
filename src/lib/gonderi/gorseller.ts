@@ -6,6 +6,8 @@ import { hatayiYaz } from "@/lib/form/sonuc";
 import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
 
 const DEPO = "gonderi-gorselleri";
+/** `urun-gorselleri` herkese açıktır; katalog görselleri oraya yüklenir. */
+type GorselDeposu = typeof DEPO | "urun-gorselleri";
 
 /**
  * İmzalı bağlantı 1 saat geçerlidir ve en fazla 50 dakika önbellekte kalır.
@@ -42,6 +44,7 @@ export async function gorselAdresi(yol: string | undefined): Promise<string | nu
 export async function gorselleriYukle(
   kullaniciId: string,
   dosyalar: readonly File[],
+  depoAdi: GorselDeposu = DEPO,
 ): Promise<string[] | null> {
   const hazir = await Promise.all(
     dosyalar.map(async (dosya) => {
@@ -56,22 +59,25 @@ export async function gorselleriYukle(
   );
   if (yuklenecek.length !== dosyalar.length) return null;
 
-  const depo = yonetimIstemcisi().storage.from(DEPO);
+  const depo = yonetimIstemcisi().storage.from(depoAdi);
   const sonuclar = await Promise.all(
     yuklenecek.map(({ yol, baytlar, mime }) => depo.upload(yol, baytlar, { contentType: mime })),
   );
   const yollar = yuklenecek.map(({ yol }) => yol);
   const hatali = sonuclar.find(({ error }) => error);
   if (hatali) {
-    await gorselleriSil(yollar);
+    await gorselleriSil(yollar, depoAdi);
     throw new Error("Görsel yüklenemedi.", { cause: hatali.error });
   }
   return yollar;
 }
 
-/** İlandan çıkarılan ya da kaydı tamamlanmayan görsellerin dosyalarını siler. */
-export async function gorselleriSil(yollar: readonly string[]): Promise<void> {
+/** Kayıttan çıkarılan ya da kaydı tamamlanmayan görsellerin dosyalarını siler. */
+export async function gorselleriSil(
+  yollar: readonly string[],
+  depoAdi: GorselDeposu = DEPO,
+): Promise<void> {
   if (yollar.length === 0) return;
-  const { error } = await yonetimIstemcisi().storage.from(DEPO).remove([...yollar]);
+  const { error } = await yonetimIstemcisi().storage.from(depoAdi).remove([...yollar]);
   if (error) hatayiYaz("gorsel-temizle", error);
 }
