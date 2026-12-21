@@ -26,18 +26,18 @@ describe("role göre menü", () => {
   const yollar = (...roller: Parameters<typeof menuOgeleri>[0]) => menuOgeleri(roller).map(({ yol }) => yol);
 
   it("her rol kendi menüsünü görür", () => {
-    expect(yollar("alici")).toEqual(["/profil"]);
-    expect(yollar("uretici")).toEqual(["/dogrulama", "/profil"]);
-    expect(yollar("toptanci")).toEqual(["/dogrulama", "/profil"]);
-    expect(yollar("yonetici")).toEqual(["/yonetim/dogrulamalar", "/profil"]);
+    expect(yollar("alici")).toEqual(["/akis", "/profil"]);
+    expect(yollar("uretici")).toEqual(["/akis", "/dogrulama", "/profil"]);
+    expect(yollar("toptanci")).toEqual(["/akis", "/dogrulama", "/profil"]);
+    expect(yollar("yonetici")).toEqual(["/akis", "/yonetim/dogrulamalar", "/profil"]);
   });
 
   it("birden fazla rolde öğeler yinelenmez", () => {
-    expect(yollar("alici", "uretici", "toptanci")).toEqual(["/dogrulama", "/profil"]);
+    expect(yollar("alici", "uretici", "toptanci")).toEqual(["/akis", "/dogrulama", "/profil"]);
   });
 
-  it("yönetici girişten sonra başvurulara gider", () => {
+  it("girişten sonra yönetici başvurulara, diğerleri akışa gider", () => {
     expect(baslangicYolu(["yonetici"])).toBe("/yonetim/dogrulamalar");
-    expect(baslangicYolu(["alici"])).toBe("/profil");
+    expect(baslangicYolu(["alici"])).toBe("/akis");
   });
 });

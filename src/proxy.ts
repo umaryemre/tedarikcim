@@ -36,7 +36,7 @@ export async function proxy(istek: NextRequest) {
     // Silinmiş hesabın geçerli görünen belirteciyle döngü oluşmasın diye
     // burada kullanıcı Auth sunucusundan doğrulanır.
     const { data } = await supabase.auth.getUser();
-    return data.user ? yonlendir(new URL("/profil", istek.url)) : yanit;
+    return data.user ? yonlendir(new URL("/akis", istek.url)) : yanit;
   }
 
   const { data, error } = await supabase.auth.getClaims();

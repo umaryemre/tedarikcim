@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Factory, Info, ShoppingCart, Warehouse } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -49,9 +51,13 @@ export default function AnaSayfa() {
           <p>
             <strong className="font-semibold">Platform geliştirme aşamasında.</strong>{" "}
             Şu an hesap açabilir, firma bilgilerinizi ekleyebilir ve doğrulama
-            başvurusu yapabilirsiniz. İlan ve teklif adımları henüz açılmadı.
+            başvurusu yapabilir, ilan açıp akışta görebilirsiniz. Teklif ve
+            sipariş adımları henüz açılmadı.
           </p>
         </div>
+        <Button asChild className="w-full sm:w-fit">
+          <Link href="/akis">İlanlara göz at</Link>
+        </Button>
       </section>
 
       <section aria-labelledby="roller" className="flex flex-col gap-4">
