@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AskiUyarisi } from "@/components/ortak/aski-uyarisi";
 import { HesapMenusu, UstMenu } from "@/components/ortak/ust-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SITE_ACIKLAMASI, SITE_ADI, siteAdresi } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -13,13 +14,29 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteAdresi(),
+  applicationName: SITE_ADI,
   title: {
-    default: "Tedarikçim",
-    template: "%s | Tedarikçim",
+    default: `${SITE_ADI}: üretici ve toptancıdan teklif alın`,
+    template: `%s | ${SITE_ADI}`,
   },
-  description:
-    "Alıcıları üretici ve toptancılarla buluşturan, talep, teklif ve sipariş takibini tek yerde toplamayı amaçlayan B2B platformu.",
+  description: SITE_ACIKLAMASI,
+  // Paylaşım görseli `opengraph-image.tsx` dosyasından gelir.
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE_ADI,
+    url: "/",
+    description: SITE_ACIKLAMASI,
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 };
+
+const YASAL_BAGLANTILAR = [
+  { ad: "Kullanım koşulları", yol: "/kullanim-kosullari" },
+  { ad: "KVKK aydınlatma metni", yol: "/kvkk" },
+] as const;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -53,9 +70,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="border-t">
-          <p className="mx-auto w-full max-w-5xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
-            Tedarikçim, Bartın Üniversitesi’nde hazırlanan bir final projesidir.
-          </p>
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p>Tedarikçim, Bartın Üniversitesi’nde hazırlanan bir final projesidir.</p>
+            <nav aria-label="Yasal metinler">
+              <ul className="flex flex-wrap gap-x-4">
+                {YASAL_BAGLANTILAR.map(({ ad, yol }) => (
+                  <li key={yol}>
+                    <Link
+                      href={yol}
+                      className="inline-flex min-h-11 items-center rounded-md underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {ad}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

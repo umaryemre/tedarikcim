@@ -2,19 +2,25 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 14. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır. Temel akışlar uçtan uca testlerle denenir.
+**Son güncelleme:** Faz 15. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır. Temel akışlar uçtan uca testlerle denenir. Yayına hazırlık: ortam denetimi, üst veriler, yasal ve hata sayfaları, yayın planı.
 
 ## Uygulama
 
 | Dosya | Görev |
 |---|---|
-| `src/app/layout.tsx` | Kök düzen: Geist yazı tipi, üst menü ve alt alan, sayfa genişliği, varsayılan başlık |
-| `src/app/page.tsx` | Tanıtım sayfası |
-| `src/app/error.tsx` | Beklenmeyen hata ekranı, "Yeniden dene" |
+| `src/app/layout.tsx` | Kök düzen: Geist yazı tipi, üst menü, alt alan (yasal bağlantılar), sayfa genişliği; site başlığı, açıklaması ve paylaşım üst verileri |
+| `src/app/page.tsx` | Tanıtım sayfası: ne yaptığı, üç adım, roller |
+| `src/app/error.tsx` | Beklenmeyen hata ekranı, "Yeniden dene" ve "Ana sayfaya dön" |
+| `src/app/global-error.tsx` | Kök düzen çökerse kendi `<html>`'iyle aynı ekran; her sayfaya yüklendiği için yalnızca `button-variants` kullanır |
 | `src/app/not-found.tsx` | 404 ekranı |
+| `src/app/hata-sayfalari.test.tsx` | Hata sayfalarının teknik ayrıntı göstermediği ve ana sayfa yolu sunduğu |
+| `src/app/(yasal)/` | `kullanim-kosullari`, `kvkk`: derlemede hazırlanan yasal metinler |
+| `src/app/robots.ts`, `sitemap.ts` | `robots.txt` ve site haritası; listeler `lib/site.ts` içinde |
+| `src/app/opengraph-image.tsx`, `icon.svg`, `apple-icon.tsx` | Paylaşım görseli (1200×630) ve simgeler; derlemede üretilir |
+| `src/instrumentation.ts` | Sunucu açılışında ortam değişkenlerini denetler, eksikleri adıyla günlüğe yazar |
 | `src/app/globals.css` | Tailwind girişi; renk, köşe ve yazı tipi değişkenleri (yalnızca açık tema) |
 | `src/app/favicon.ico` | Site simgesi |
-| `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
+| `src/components/ui/` | shadcn bileşenleri: `button` (görünümü `button-variants.ts`), `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
 | `src/instrumentation-client.ts` | Tarayıcıda ilk çalışan kod: Zod'un `eval` denemesini kapatır (CSP) |
 | `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir (sunucu işlemi isteğini yönlendirmez); `proxy.test.ts` |
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
@@ -68,6 +74,9 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/islem-kaydi/` | `metin.ts` (işlem adları, ilgili kaydın bağlantısı), `filtre.ts` (filtre ↔ adres), `liste.ts`, `sorgular.ts` |
 | `src/lib/sikayet/` | `sema.ts`, `sorgular.ts`, `islemler.ts` |
 | `src/lib/ai/` | `oneri.ts` (uçların ortak gövdesi, şema denetimi ve yeniden isteme), `gorevler.ts` (iki işin talimatı, çıktı şeması ve denetimi), `metin.ts` (kişisel veri gizleme, veri alanı, dayanak denetimi, yarım JSON; saf), `forma.ts` (önerinin forma yazılışı, saf), `sema.ts` (istek, sonuç, akış olayları), `saglayici.ts` (tür), `claude.ts`, `sahte.ts` (anahtarsız deneme), `ayarlar.ts` (ortam değişkenleri), `kullanim.ts` (kota ve kullanım kaydı). Eşleştirme: `eslestirme.ts` (firma arama, talep önerileri, uygun talepler), `vektor.ts` (servis, süre sınırı, yedek davranış), `vektor-modeli.ts` (yerel model, bekleyenleri işleme), `oneri-nedeni.ts`, `firma-arama.ts` (şema, adres) |
+| `src/lib/ortam/denetim.ts` | Ortam değişkenlerinin tek listesi ve denetimi (eksik, yanlış biçim, yer değiştirmiş anahtar; saf) |
+| `src/lib/site.ts` | Site adı, açıklaması, herkese açık adresi (`siteAdresi`), iletişim adresi; site haritası ve robots listeleri |
+| `src/components/yasal/yasal-metin.tsx` | Yasal sayfaların ortak gövdesi (içindekiler, bölümler), `IletisimAdresi` |
 | `src/lib/bicim.ts` | Türkçe tarih, saat, sayı, puan ve para biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
 | `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
@@ -107,6 +116,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `playwright.config.ts`, `scripts/e2e.mjs` | Uçtan uca test ayarı (3100 portu, üretim derlemesi) ve betiği (adresleri `supabase status` çıktısından okur) |
 | `vitest.olcum.config.mts`, `scripts/buyuk-veri.sql` | Sorgu ölçümünün ayarı ve 10.000 ilanlık verisi (yalnızca yerel) |
 | `scripts/lighthouse-olc.mjs` | Dört ekranın Lighthouse ölçümü; Lighthouse ayrıca kurulur (dosyanın başında yazar) |
+| `scripts/gizli-tara.mjs` | Depoda ve git geçmişinde gizli anahtar arar (`npm run guvenlik:gizli`; CI'da da çalışır) |
 | `scripts/yerel-supabase.mjs` | Betiklerin ortak işlevi: adresleri `supabase status` çıktısından okur |
 | `scripts/vektorleri-hesapla.mjs`, `scripts/oneri-degerlendir.mjs` | Bekleyen vektörleri hesaplar; aramayı değerlendirme kümesiyle ölçer |
 
@@ -121,9 +131,9 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `components.json` | shadcn ayarları (`npx shadcn@latest add` bunu okur) |
 | `vitest.config.mts` | Birim testi ayarları; `src/**/*.test.ts(x)` dosyalarını çalıştırır |
 | `supabase/config.jsonc` | Yerel Supabase servisleri ve portları |
-| `.env.example` | Ortam değişkeni adları |
+| `.env.example` | Ortam değişkenlerinin listesi; yerel ve canlı değerlerin nereden geldiği |
 | `.nvmrc` | Node sürümü; GitHub Actions da bunu okur |
-| `.github/workflows/denetim.yml` | Her birleştirme isteğinde lint, tip denetimi, test, build; ayrı işlerde yerel Supabase açılıp yetki testleri ve uçtan uca testler |
+| `.github/workflows/denetim.yml` | Her birleştirme isteğinde gizli anahtar taraması, lint, tip denetimi, test, build; ayrı işlerde yerel Supabase açılıp yetki testleri ve uçtan uca testler |
 | `.gitignore` | Depoya girmeyenler (`.env`, derleme çıktıları) |
 
 ## Belgeler ve kurallar
@@ -137,6 +147,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `docs/roadmap/` | Ana plan ve faz dosyaları |
 | `docs/TEKNOLOJILER.md` | Sürümler ve seçim nedenleri |
 | `docs/DEGERLENDIRME.md` | Vektör modeli karşılaştırması ve önerilerin sonuç tablosu |
+| `docs/YAYIN.md` | Ortam değişkenleri (yerel/canlı), canlıya alma adımları, geri dönüş yolu, kullanıcının yapacakları |
 | `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları (Faz 13); uçtan uca testler, uç durumlar, ekran denetimi, kullanılabilirlik yönergesi (Faz 14) |
 | `docs/SOZLESME.md` | Adlandırma, roller, tablolar, sayfa haritası |
 | `docs/oturumlar/` | Oturum kayıtları |
@@ -161,3 +172,4 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run db:tipler` | Veritabanı türlerini yeniden üretir |
 | `npm run ai:vektor` | Bekleyen vektörleri hesaplar; ilk çalıştırmada modeli indirir (yaklaşık 215 MB, `.modeller/`) |
 | `npm run ai:olc` | Firma aramasını örnek taleplerle ölçer |
+| `npm run guvenlik:gizli` | Depoda ve geçmişte gizli anahtar taraması |

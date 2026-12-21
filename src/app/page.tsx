@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Factory, Info, ShoppingCart, Warehouse } from "lucide-react";
+import { Factory, ShieldCheck, ShoppingCart, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -29,10 +29,9 @@ const roller = [
 ];
 
 const adimlar = [
-  "Alıcı ihtiyacını yazar ve talep açar.",
-  "Üreticiler ve toptancılar teklif verir.",
-  "Alıcı teklifleri karşılaştırır, kabul ettiği teklif anlaşmaya dönüşür.",
-  "Sipariş kapora, numune, üretim ve teslim adımlarından geçerek izlenir.",
+  { baslik: "Talep açın", aciklama: "Ne, kaç adet, ne zamana lazım: ihtiyacınızı yazın." },
+  { baslik: "Teklifleri karşılaştırın", aciklama: "Doğrulanmış üretici ve toptancıların fiyat, en az adet ve teslim sürelerini yan yana görün." },
+  { baslik: "Siparişi izleyin", aciklama: "Kabul ettiğiniz teklif anlaşmaya dönüşür; kapora, numune, üretim ve teslim adım adım izlenir." },
 ];
 
 export default function AnaSayfa() {
@@ -40,24 +39,42 @@ export default function AnaSayfa() {
     <div className="flex flex-col gap-12">
       <section className="flex max-w-2xl flex-col gap-4">
         <h1 className="text-2xl font-semibold text-balance">
-          Alıcıyı üretici ve toptancıyla buluşturan platform
+          Aradığınız ürünü üretene ya da toptan satana tek talepte ulaşın
         </h1>
-        <p>
-          Tedarikçim; talep açma, teklif karşılaştırma ve sipariş takibini tek
-          yerde toplamak için geliştiriliyor.
+        <p className="text-muted-foreground">
+          Tedarikçim, alıcıyı Türkiye’deki üretici ve toptancılarla buluşturan bir B2B platformudur.
+          Talebinizi yazarsınız, firmalar teklif verir, siz en uygununu seçersiniz.
         </p>
-        <div className="flex gap-3 rounded-lg border bg-muted p-4">
-          <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-          <p>
-            <strong className="font-semibold">Platform geliştirme aşamasında.</strong>{" "}
-            Şu an hesap açabilir, firma bilgilerinizi ekleyebilir ve doğrulama
-            başvurusu yapabilir, ilan açıp akışta görebilirsiniz. Teklif ve
-            sipariş adımları henüz açılmadı.
-          </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button asChild className="w-full sm:w-fit">
+            <Link href="/kayit">Ücretsiz hesap açın</Link>
+          </Button>
+          <Button asChild variant="outline" className="w-full sm:w-fit">
+            <Link href="/akis">Açık taleplere göz atın</Link>
+          </Button>
         </div>
-        <Button asChild className="w-full sm:w-fit">
-          <Link href="/akis">İlanlara göz at</Link>
-        </Button>
+      </section>
+
+      <section aria-labelledby="isleyis" className="flex flex-col gap-4">
+        <h2 id="isleyis" className="text-lg font-semibold">
+          Üç adımda nasıl çalışır?
+        </h2>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {adimlar.map(({ baslik, aciklama }, sira) => (
+            <li key={baslik} className="flex gap-3 rounded-lg border p-4">
+              <span
+                aria-hidden
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground tabular-nums"
+              >
+                {sira + 1}
+              </span>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-semibold">{baslik}</h3>
+                <p className="text-muted-foreground">{aciklama}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="roller" className="flex flex-col gap-4">
@@ -81,22 +98,14 @@ export default function AnaSayfa() {
         </ul>
       </section>
 
-      <section aria-labelledby="isleyis" className="flex max-w-2xl flex-col gap-4">
-        <h2 id="isleyis" className="text-lg font-semibold">
-          Nasıl çalışacak?
-        </h2>
-        <ol className="flex list-decimal flex-col gap-2 pl-6 marker:text-muted-foreground">
-          {adimlar.map((adim) => (
-            <li key={adim} className="pl-1">
-              {adim}
-            </li>
-          ))}
-        </ol>
-        <p className="text-muted-foreground">
-          Platform para tutmaz. Kapora doğrudan satıcıya gönderilir; burada
-          yalnızca kaydı ve dekontu saklanır.
+      <div className="flex max-w-2xl gap-3 rounded-lg border bg-muted p-4">
+        <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+        <p>
+          <strong className="font-semibold">Platform para tutmaz.</strong> Kapora doğrudan satıcıya
+          gönderilir; burada yalnızca kaydı ve dekontu saklanır. Firmalar vergi levhasıyla
+          doğrulanır, anlaşmazlıkta itiraz açabilirsiniz.
         </p>
-      </section>
+      </div>
     </div>
   );
 }

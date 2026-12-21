@@ -24,10 +24,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Gizli anahtar taraması bütün geçmişe bakar.
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: npm run guvenlik:gizli
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

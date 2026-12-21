@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10), yapay zekâ önerileri (Faz 11), benzerlik araması ve eşleştirme (Faz 12), güvenlik ve performans denetimi (Faz 13) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10), yapay zekâ önerileri (Faz 11), benzerlik araması ve eşleştirme (Faz 12), güvenlik ve performans denetimi (Faz 13), uçtan uca testler (Faz 14) ve yayına hazırlık (Faz 15) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -287,6 +287,14 @@ Puan:
 - Yeni sayfa `e2e/ekranlar.spec.ts` içindeki ilgili role eklenir; üç genişlikte taşma, başlık, yazı boyutu ve axe denetiminden geçer.
 - Form gönderiminde ağ koparsa `IslemFormu` hata ekranına düşmez, `BAGLANTI_YOK` iletisini gösterir. `proxy` sunucu işlemi isteklerini (`next-action` başlıklı POST) girişe yönlendirmez; oturumu işlem denetler.
 
+## Yayın (Faz 15)
+
+- Ortam değişkenlerinin tek listesi `src/lib/ortam/denetim.ts` (`ORTAM_DEGISKENLERI`) ve `.env.example`'dır. **Yeni değişken ikisine ve `docs/YAYIN.md` tablosuna birlikte eklenir.** Açılışta `src/instrumentation.ts` eksikleri adıyla günlüğe yazar; uygulamayı durdurmaz.
+- Sitenin adresi yalnızca `siteAdresi()` ile alınır (`NEXT_PUBLIC_SITE_URL` → Vercel üretim adresi → localhost). Oturumsuz açık yeni sayfa `ACIK_SAYFALAR`'a, oturum isteyen yeni yol `GIZLI_YOLLAR`'a eklenir (`src/lib/site.test.ts` `KORUNAN_YOLLAR` ile karşılaştırır).
+- `global-error.tsx` her sayfanın koduna girer: ağır bileşen ya da kütüphane eklenmez.
+- Depoya girmeden önce `npm run guvenlik:gizli`; CI aynı taramayı bütün geçmişe yapar.
+- Canlıya alma ve geri dönüş adımları `docs/YAYIN.md` içindedir.
+
 ## Örnek veri ve deneme hesapları
 
 `npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (biri dört parçalı "Elektrikli yükselen masa"), 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
@@ -295,7 +303,8 @@ Puan:
 
 | Adres | Sayfa | Erişim | Faz |
 |---|---|---|---|
-| `/` | Tanıtım | Herkes | 1 |
+| `/` | Tanıtım | Herkes | 1, 15 |
+| `/kullanim-kosullari`, `/kvkk` | Kullanım koşulları, KVKK aydınlatma metni | Herkes | 15 |
 | `/giris`, `/kayit` | Kimlik | Oturumsuz | 3 |
 | `/parola-sifirla`, `/parola-sifirla/yeni`, `/onay` | Parola yenileme, e-posta bağlantısı | Herkes | 3 |
 | `/profil` | Profil ve firma bilgileri | Oturumlu | 3 |

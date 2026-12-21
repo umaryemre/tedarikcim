@@ -90,7 +90,7 @@ for (const genislik of GENISLIKLER) {
       const { urunId, firmaId, ilanId } = await ornekKimlikler();
       await hepsiniDenetle(
         page,
-        ["/", "/giris", "/kayit", "/parola-sifirla", "/onay", "/akis", "/stok", `/stok/${urunId}`, `/firma/${firmaId}`, `/gonderi/${ilanId}`],
+        ["/", "/giris", "/kayit", "/parola-sifirla", "/onay", "/kullanim-kosullari", "/kvkk", "/akis", "/stok", `/stok/${urunId}`, `/firma/${firmaId}`, `/gonderi/${ilanId}`],
         genislik,
       );
     });
