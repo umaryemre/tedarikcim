@@ -8,6 +8,7 @@ import { KaporaBolumu, ParaNotu } from "@/components/anlasma/kapora-bolumu";
 import { KaporaFormu } from "@/components/anlasma/kapora-formu";
 import { AnlasmaDurumuRozeti } from "@/components/anlasma/rozetler";
 import { ZamanCizelgesi } from "@/components/anlasma/zaman-cizelgesi";
+import { SohbetDugmesi } from "@/components/mesaj/sohbet-dugmesi";
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
@@ -76,6 +77,10 @@ async function Icerik({ params, searchParams }: Ozellikler) {
           {ben === "alici" ? `Firma: ${anlasma.saglayici_ad}` : `Alıcı: ${anlasma.alici_ad}`}
         </SayfaBasligi>
         <AnlasmaDurumuRozeti durum={anlasma.durum} />
+        <SohbetDugmesi
+          teklifId={anlasma.teklif_id}
+          kime={ben === "alici" ? anlasma.saglayici_ad : anlasma.alici_ad}
+        />
       </div>
 
       <SiradakiAdim
@@ -153,7 +158,7 @@ function SiradakiAdim({ anlasma, ben, eylemler }: AnlasmaVeTaraf & { eylemler: E
           <p>
             Göndermeniz gereken kapora:{" "}
             <strong className="tabular-nums">{paraYaz(anlasma.kapora_tutari_kurus)}</strong>. Hesap
-            bilgisini firmadan alın ve hesap adının firmaya ait olduğunu kontrol edin.
+            bilgisini “Mesaj yaz” ile firmadan isteyin ve hesap adının firmaya ait olduğunu kontrol edin.
           </p>
           <ParaNotu />
           <KaporaFormu
