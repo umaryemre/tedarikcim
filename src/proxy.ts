@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { supabaseAcikAnahtari, supabaseAdresi } from "@/lib/supabase/ortam";
+import { supabaseAcikAnahtari, supabaseAdresi, supabaseAyarliMi } from "@/lib/supabase/ortam";
 import { KORUNAN_YOLLAR, OTURUMSUZ_YOLLAR } from "@/lib/yetki/yollar";
 
 /**
@@ -9,6 +9,7 @@ import { KORUNAN_YOLLAR, OTURUMSUZ_YOLLAR } from "@/lib/yetki/yollar";
  */
 export async function proxy(istek: NextRequest) {
   let yanit = NextResponse.next({ request: istek });
+  if (!supabaseAyarliMi()) return yanit;
 
   const supabase = createServerClient(supabaseAdresi(), supabaseAcikAnahtari(), {
     cookies: {

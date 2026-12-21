@@ -15,3 +15,10 @@ export function supabaseAcikAnahtari(): string {
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   );
 }
+
+/** Supabase bağlanmamış ortamda (ör. ayarsız önizleme) tanıtım sayfası yine açılabilsin diye. */
+export function supabaseAyarliMi(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+}
