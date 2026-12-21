@@ -7,6 +7,7 @@ import { BosDurum } from "@/components/ortak/bos-durum";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { Button } from "@/components/ui/button";
+import { aiDurumuOku } from "@/lib/ai/kullanim";
 import { gunYaz } from "@/lib/bicim";
 import { acilabilirTurler } from "@/lib/gonderi/kurallar";
 import { kategorileriOku } from "@/lib/gonderi/sorgular";
@@ -46,9 +47,10 @@ async function Icerik() {
     );
   }
 
-  const [kategoriler, firma] = await Promise.all([
+  const [kategoriler, firma, ai] = await Promise.all([
     kategorileriOku(),
     firmaOku(oturum.kullaniciId),
+    aiDurumuOku(oturum),
   ]);
   return (
     <>
@@ -68,6 +70,7 @@ async function Icerik() {
         bugun={gunYaz(new Date())}
         turler={turler}
         sehir={firma?.sehir}
+        ai={ai}
       />
     </>
   );

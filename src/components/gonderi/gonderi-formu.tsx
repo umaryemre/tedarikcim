@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { TalepOnerisiKutusu } from "@/components/ai/talep-onerisi";
 import { MetinAlani, SecenekGrubu, SecimAlani, UzunMetinAlani } from "@/components/ortak/alan";
 import { Bolum } from "@/components/ortak/bolum";
 import { IslemFormu } from "@/components/ortak/islem-formu";
+import type { AiDurumu } from "@/lib/ai/kullanim";
+import { AI_KAPALI } from "@/lib/ai/sema";
 import { GONDERI_TURU_ETIKETI, GORUNURLUK_ETIKETI } from "@/lib/etiketler";
 import { ilanAc, ilanDuzenle } from "@/lib/gonderi/islemler";
 import type { GonderiTuru } from "@/lib/gonderi/kurallar";
@@ -33,7 +36,7 @@ type GonderiFormuProps = {
   /** Tarih seçicinin en erken günü (YYYY-AA-GG), sunucudan gelir. */
   bugun: string;
 } & (
-  | { gonderi?: undefined; turler: readonly GonderiTuru[]; sehir?: string }
+  | { gonderi?: undefined; turler: readonly GonderiTuru[]; sehir?: string; ai?: AiDurumu }
   | { gonderi: GonderiAyrintisi }
 );
 
@@ -44,6 +47,8 @@ export function GonderiFormu(props: GonderiFormuProps) {
   const [tur, setTur] = useState<string | undefined>(turler.length === 1 ? turler[0] : undefined);
   const [hazirlaniyor, setHazirlaniyor] = useState(false);
   const uretim = tur === "uretim_talebi";
+  const ai = props.gonderi ? undefined : props.ai;
+  const [kalan, setKalan] = useState(ai?.kalan ?? null);
 
   return (
     <IslemFormu
@@ -90,6 +95,15 @@ export function GonderiFormu(props: GonderiFormuProps) {
           defaultValue={gonderi?.aciklama}
           yardim="Malzeme, ölçü, renk ve teslimat gibi teklif vermek için gereken bilgileri yazın."
         />
+        {ai && (
+          <div hidden={tur === "stok_ilani"}>
+            {ai.acik ? (
+              <TalepOnerisiKutusu kalan={kalan} kalanDegisti={setKalan} />
+            ) : (
+              <p className="rounded-md border bg-muted p-4 text-sm">{AI_KAPALI}</p>
+            )}
+          </div>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <SecimAlani
             ad="kategori_id"
@@ -127,7 +141,10 @@ export function GonderiFormu(props: GonderiFormuProps) {
       <fieldset disabled={!uretim} hidden={!uretim} className="min-w-0">
         <legend className="sr-only">Parça listesi</legend>
         <Bolum baslik="Parça listesi (isteğe bağlı)">
-          <ParcaListesi mevcut={gonderi?.parcalar} />
+          <ParcaListesi
+            mevcut={gonderi?.parcalar}
+            ai={ai?.acik ? { kalan, kalanDegisti: setKalan } : undefined}
+          />
         </Bolum>
       </fieldset>
 
