@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -78,7 +78,8 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `bildirimler` | Uygulama içi bildirim: tür, ilgili kaydın adı, ayrıntı, bağlantı, okundu | 2, 8 |
 | `puanlar` | Karşılıklı değerlendirme: ölçütler, ortalaması, yorum, açılıp açılmadığı | 2, 9 |
 | `itirazlar` | Neden, açıklama, yanıt, ekler, karar sonucu ve gerekçesi | 2, 9 |
-| `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
+| `ilan_sikayetleri` | İlan şikâyeti: neden, açıklama, durum, karar gerekçesi | 10 |
+| `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı: yapan, işlem, ilgili kayıt, gerekçe | 2, 10 |
 | `hiz_sinirlari` | Giriş, kayıt, parola, başvuru, ilan, mesaj ve benzeri deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 11 |
 
@@ -96,6 +97,8 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | İtiraz durumu | `acik`, `yanitlandi`, `karara_baglandi` |
 | İtiraz nedeni | `kapora`, `gecikme`, `kalite`, `eksik_teslim`, `iletisim`, `diger` |
 | İtiraz sonucu | `surdur`, `iptal`, `tamamlandi` |
+| Şikâyet nedeni | `yaniltici`, `yasak_urun`, `iletisim_bilgisi`, `mukerrer`, `diger` |
+| Şikâyet durumu | `yeni`, `hakli`, `yersiz` |
 | Puan süresi | Sipariş tamamlandıktan sonra 14 gün |
 | Kapora oranı | 10, 30, 50 |
 
@@ -127,14 +130,15 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 
 | Tablo grubu | Okuma | Yazma (istemciden) |
 |---|---|---|
-| `kategoriler`, `firmalar`, `puanlar` | Herkes (puanda yalnızca açılmış olan) | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
-| `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; teklif veren kapansa da; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
+| `kategoriler`, `firmalar`, `puanlar` | Herkes (puanda yalnızca açılmış olan) | Firmayı sahibi; puanı tamamlanan anlaşmanın tarafı; kategori yalnızca sunucudan |
+| `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; teklif veren kapansa da; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez, silemez). Yönetici yalnızca `ilan_kaldir()` ile kaldırır |
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
 | `teklifler` | Veren, ilan sahibi, yönetici | Üretim talebine üretici, toptan alıma toptancı verir; bekleyeni düzenler ya da geri çeker. Kararı ilan sahibi işlevle verir |
 | `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi); anlaşma ve olayları yönetici de | **Yalnızca sunucu** (anlaşmada Faz 7 işlevleri); bildirimde sahibi `okundu` işaretler |
 | `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar; kapora ve itirazı yönetici de. Mesajı yönetici yalnızca itiraz işleviyle okur (Faz 9) | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
-| `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler; değişmez |
+| `ilan_sikayetleri` | Şikâyet eden, yönetici | Oturumlu kullanıcı, gördüğü ve kendisinin olmayan yayındaki ilanı şikâyet eder; kararı yönetici işlevle verir |
+| `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler ve işlevler; değişmez |
 | `hiz_sinirlari` | Yalnızca sunucu | **Yalnızca sunucu** (`service_role`) |
 
 Kurallar:
@@ -230,6 +234,17 @@ Puan:
 - Yönetici yazışmayı yalnızca `itiraz_yazismasi()` ile, yalnızca itiraz açılmış anlaşmada okur; her çağrı `islem_kaydi` tablosuna `yazisma_okundu` olarak yazılır. **Yönetici `sohbetler` ve `mesajlar` tablolarını doğrudan okuyamaz.**
 - Ekler `/anlasmalar/[id]/itiraz-eki/[kayit]` adresinden (`?belge=yanit`) 60 saniyelik bağlantıyla açılır.
 
+## Yönetici paneli (Faz 10)
+
+- Yönetici kararı yalnızca kayda geçen yoldan verilir: `ilan_kaldir(p_gonderi_id, p_gerekce)`, `sikayetleri_yersiz_bul(p_gonderi_id, p_son, p_gerekce)`, `hesap_askisi(p_kullanici_id, p_askida, p_gerekce)`, `itiraz_karar_ver(…)` ve başvuru satırının güncellenmesi. Hepsi `islem_kaydi.gerekce` yazar. Hata kodları: `42501` yetki, `YN001` kayıt bu arada değişmiş, `AN003` gerekçe 10 karakterden kısa.
+- **Yeni bir `islem_kaydi.eylem` değeri `EYLEM_ETIKETI` tablosuna da eklenir** (yetki testi denetler).
+- Yöneticinin ilan, ürün, kategori ve rol tablolarını doğrudan değiştirme ve silme yetkisi yoktur; `yonetici` rolünü yalnızca sunucu verir ve alır. Şikâyet edilmiş ya da kaldırılmış ilanı sahibi silemez.
+- Kaldırılan ilan geri açılamaz. Bekleyen şikâyetler `hakli` olur, bekleyen teklifler reddedilir; yapılmış anlaşmalar sürer.
+- Askıdaki hesap (`profiller.askiya_alinma`) oturum açar ve okur, hiçbir şey yazamaz (`AH001`). Engel, istemcinin yazabildiği her tabloda `askida_engelle` tetikleyicisi ve depodaki kısıtlayıcı kurallardır. **Yeni tablo açan geçiş bu tetikleyiciyi ekler;** `askida_eksik_tablolar()` boş dönmelidir.
+- Yazma yapan sunucu işlemi `oturumOku()` değil `islemOturumu()` çağırır; askıda hata fırlatır, `hatayiYaz()` bunu kullanıcıya anlatan iletiye çevirir.
+- Askıdaki hesabın ilanları ve ürünleri `sahip_askida` sütunuyla gizlenir; teklifi kabul edilemez (`TK006`). Yönetici hesabı askıya alınamaz.
+- Yönetim listeleri `YonetimTablosu` ve `ListeGezinme` bileşenlerini kullanır; karar, satırın ayrıntı sayfasında verilir. Yeni sayfa `YONETIM_MENUSU` listesine eklenir ve yöneticiliği kendisi denetler; `src/app/yonetim/erisim.test.tsx` klasördeki her sayfayı sınar.
+
 ## Örnek veri ve deneme hesapları
 
 `npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 30 talep, 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
@@ -254,9 +269,12 @@ Puan:
 | `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |
 | `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
 | `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |
-| `/yonetim/dogrulamalar` | Doğrulama başvuruları | Yönetici | 3 |
+| `/yonetim` | Bekleyen işlerin özeti | Yönetici | 10 |
+| `/yonetim/dogrulamalar`, `/yonetim/dogrulamalar/[id]` | Başvuru listesi; levha ve karar | Yönetici | 3, 10 |
 | `/yonetim/itirazlar`, `/yonetim/itirazlar/[id]` | İtiraz listesi; dosyası ve kararı | Yönetici | 9 |
-| `/yonetim` | İlan, kullanıcı, işlem kaydı | Yönetici | 10 |
+| `/yonetim/ilanlar`, `/yonetim/ilanlar/[id]` | İlan şikâyetleri; ilanın dosyası ve kararı | Yönetici | 10 |
+| `/yonetim/kullanicilar`, `/yonetim/kullanicilar/[id]` | Kullanıcı arama; hesap askısı ve geçmişi | Yönetici | 10 |
+| `/yonetim/islem-kaydi` | İşlem kaydı; kişi, işlem ve tarih filtresi | Yönetici | 10 |
 
 ## Ortak davranış
 

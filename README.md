@@ -103,7 +103,7 @@ tedarikcim/
 │   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
-│   │   └── faz-0.md … faz-9.md
+│   │   └── faz-0.md … faz-10.md
 │   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
 │   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
 │   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
