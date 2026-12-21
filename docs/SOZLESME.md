@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7), mesajlaşma ve bildirim (Faz 8), puan ve itiraz (Faz 9), yönetici paneli (Faz 10), yapay zekâ önerileri (Faz 11), benzerlik araması ve eşleştirme (Faz 12) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -82,6 +82,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı: yapan, işlem, ilgili kayıt, gerekçe | 2, 10 |
 | `hiz_sinirlari` | Giriş, kayıt, parola, başvuru, ilan, mesaj ve benzeri deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Öneri isteği: işlem (`talep`, `parca`), model, durum (`basladi`, `tamam`, `hata`, `iptal`), token sayıları; metin saklanmaz | 11 |
+| `arama_kayitlari` | Aranan metin ve vektörü: firmanın tanıtım cümlesi ve yeteneği, ürün, talep, talebin parçası | 12 |
 
 Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 
@@ -139,7 +140,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
 | `ilan_sikayetleri` | Şikâyet eden, yönetici | Oturumlu kullanıcı, gördüğü ve kendisinin olmayan yayındaki ilanı şikâyet eder; kararı yönetici işlevle verir |
 | `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler ve işlevler; değişmez |
-| `hiz_sinirlari` | Yalnızca sunucu | **Yalnızca sunucu** (`service_role`) |
+| `hiz_sinirlari`, `arama_kayitlari` | Yalnızca sunucu | **Yalnızca sunucu** (`service_role`); arama kaydını tetikleyiciler yazar |
 
 Kurallar:
 
@@ -256,9 +257,20 @@ Puan:
 - Günlük hak `AI_GUNLUK_KOTA` (varsayılan 20), Türkiye saatiyle gece yarısı yenilenir. İptal ve token harcayan hata sayılır; servise hiç ulaşamayan istek sayılmaz.
 - `ANTHROPIC_API_KEY` yoksa özellik kapalı görünür, form elle çalışır. `AI_SAGLAYICI=sahte` internete çıkmayan deneme sağlayıcısını açar; yayında yok sayılır.
 
+## Benzerlik araması ve eşleştirme (Faz 12)
+
+- Her aranan metin `arama_kayitlari` tablosunda bir satırdır; satırı kaynağının tetikleyicisi yazar. Tanıtım cümlelere bölünür. **Metin değişmedikçe satıra dokunulmaz, vektör yeniden hesaplanmaz.** Stok ilanı kayda girmez.
+- Vektörü sunucu hesaplar: metni yazan işlem `vektorleriSonraTamamla()` çağırır; kalan kayıtlar sonraki aramada ya da `npm run ai:vektor` ile tamamlanır.
+- Model yerelde çalışır (`src/lib/ai/vektor-modeli.ts`); metin dışarı gönderilmez, anahtar gerekmez. **Model, sürüm ya da ön ek değişirse** yeni geçişte vektörler boşaltılır, `eslesme_esigi()` yeniden ölçülür (`docs/DEGERLENDIRME.md`).
+- `firma_ara(p_metin, p_vektor, …)` herkese açık firma bilgisinde arar; `talep_onerileri(p_gonderi_id)` yalnızca ilan sahibine, `uygun_talepler()` yalnızca oturumdaki üretici ya da toptancıya satır döner.
+- Bu işlevler `security definer`dır ve görünürlüğü `kayit_onerilebilir()` içinde yineler. **`gonderiler` ya da `stok_urunleri` okuma kuralı değişirse o da değişir.** Kartların bilgisi ayrıca RLS altında okunur.
+- Puan = benzerlik + 0,15 × geçen sözcük oranı. Eşiğin altındaki ve en iyi puanın 0,65 katına ulaşamayan eşleşme gösterilmez; sonuç yoksa ekranda açıkça yazar.
+- Servis kapalıysa (`AI_VEKTOR=kapali`), 4 saniyede yanıt vermezse ya da `firma_ara` hız sınırı aşılırsa arama yalnızca sözcüklerle sürer ve ekranda söylenir.
+- Önerinin nedeni `oneri-nedeni.ts` ile, eşleşen metin aynen aktarılarak yazılır; dil modeli kullanılmaz. Her öneri kartı `OneriRozeti` ve `OneriNedeni` taşır.
+
 ## Örnek veri ve deneme hesapları
 
-`npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 30 talep, 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
+`npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (biri dört parçalı "Elektrikli yükselen masa"), 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
 
 ## Sayfa haritası
 
@@ -270,6 +282,8 @@ Puan:
 | `/profil` | Profil ve firma bilgileri | Oturumlu | 3 |
 | `/dogrulama` | Doğrulama başvurusu | Üretici, toptancı | 3 |
 | `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 4–5 |
+| `/akis?liste=uygun` | Firmaya uygun açık talepler | Üretici, toptancı | 12 |
+| `/uretici-bul` | Ürünü anlatarak firma arama | Oturumlu | 12 |
 | `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Alıcı, toptancı / görünürlüğe göre | 4 |
 | `/gonderi/[id]/duzenle` | İlan düzenleme | İlan sahibi | 4 |
 | `/stok`, `/stok/[id]` | Toptan stok kataloğu ve ürün ayrıntısı | Herkes | 5 |
