@@ -25,7 +25,10 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 | `cn` | 0.5.2 | shadcn'in sınıf birleştirme aracı; çakışan Tailwind sınıflarını çözer |
 | `lucide-react` | 1.91.0 | Tek simge kütüphanesi; yalnızca kullanılan simge tarayıcıya gider |
 | `vitest` | 5.1.2 | Bileşenlerin ve sonraki fazlarda iş kurallarının hızlı birim testi |
-| `@supabase/supabase-js` | 2.120.0 | Veritabanı, kimlik ve dosya için tek istemci; Faz 2'de yetki testleri kullanır, Faz 3'te uygulamaya bağlanır |
+| `@supabase/supabase-js` | 2.120.0 | Veritabanı, kimlik ve dosya için tek istemci; yetki testleri ve uygulama kullanır |
+| `@supabase/ssr` | 0.12.7 | Oturumun Next.js sunucusunda çerezle okunması ve yenilenmesi |
+| `zod` | 4.6.7 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
+| `server-only` | 0.0.1 | Yönetim anahtarı kullanan dosya istemci koduna girerse derlemeyi durdurur |
 | `supabase` (komut satırı) | 3.6.0 | Yerel veritabanı, geçişler ve tür üretimi |
 | `eslint` | 10.17.0 | Kod hatalarını ve kötü kalıpları denetler |
 | `eslint-config-next` | 16.5.1 | Next.js, React ve erişilebilirlik kuralları; `next` ile aynı sürümde tutulur |
@@ -39,8 +42,6 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 
 | Paket | Güncel sürüm | Ne zaman | Neden |
 |---|---|---|---|
-| `@supabase/ssr` | 0.12.7 | Faz 3 | Oturumun Next.js sunucusunda çerezle okunması |
-| `zod` | 4.6.7 | Faz 3 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
 | `@anthropic-ai/sdk` | 1.20.0 | Faz 11 | Claude API'nin resmî istemcisi |
 | `@playwright/test` | 1.66.0 | Faz 14 | Kritik akışların gerçek tarayıcıda uçtan uca testi |
 

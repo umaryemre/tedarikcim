@@ -1,0 +1,53 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
+
+type Sinir = { sinir: number; saniye: number };
+
+const DAKIKA = 60;
+
+/** Eylem başına sınırlar. `kisi` e-posta ya da kullanıcı, `ip` bağlantı adresi içindir. */
+const SINIRLAR = {
+  giris: { kisi: { sinir: 10, saniye: 15 * DAKIKA }, ip: { sinir: 50, saniye: 15 * DAKIKA } },
+  kayit: { kisi: { sinir: 5, saniye: 60 * DAKIKA }, ip: { sinir: 20, saniye: 60 * DAKIKA } },
+  parola: { kisi: { sinir: 5, saniye: 60 * DAKIKA }, ip: { sinir: 20, saniye: 60 * DAKIKA } },
+  onay: { kisi: { sinir: 10, saniye: 15 * DAKIKA }, ip: { sinir: 50, saniye: 15 * DAKIKA } },
+  basvuru: { kisi: { sinir: 10, saniye: 60 * DAKIKA }, ip: { sinir: 50, saniye: 60 * DAKIKA } },
+} satisfies Record<string, { kisi: Sinir; ip: Sinir }>;
+
+export const HIZ_SINIRI_ILETISI = "Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.";
+
+function anahtar(eylem: string, tur: string, deger: string): string {
+  return `${eylem}:${tur}:${createHash("sha256").update(deger).digest("hex")}`;
+}
+
+/**
+ * Denemeyi sayar, sınır aşılmadıysa true döner. Sayaç okunamazsa hata
+ * fırlatır: sınır denetlenemiyorken istek geçirilmez.
+ */
+export async function hizSiniriIcinde(
+  eylem: keyof typeof SINIRLAR,
+  kisi: string,
+): Promise<boolean> {
+  const basliklar = await headers();
+  // Yayında bu başlığı barındırma hizmeti yazar; istemcinin gönderdiği değer ezilir.
+  const ip = basliklar.get("x-forwarded-for")?.split(",")[0]?.trim() || "bilinmiyor";
+  const sinirlar = SINIRLAR[eylem];
+  const istemci = yonetimIstemcisi();
+
+  const sonuclar = await Promise.all(
+    ([["kisi", kisi, sinirlar.kisi], ["ip", ip, sinirlar.ip]] as const).map(
+      ([tur, deger, { sinir, saniye }]) =>
+        istemci.rpc("hiz_siniri_dene", {
+          p_anahtar: anahtar(eylem, tur, deger),
+          p_sinir: sinir,
+          p_saniye: saniye,
+        }),
+    ),
+  );
+  for (const { error } of sonuclar) {
+    if (error) throw new Error("Hız sınırı denetlenemedi.", { cause: error });
+  }
+  return sonuclar.every(({ data }) => data === true);
+}

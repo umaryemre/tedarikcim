@@ -201,6 +201,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"hiz_sinirlari": {
+                  Row: {
+                    "anahtar": string,"bitis": string,"id": string,"olusturulma": string,"sayac": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anahtar": string,"bitis": string,"id"?: string,"olusturulma"?: string,"sayac"?: number
+                  }
+                  Update: {
+                    "anahtar"?: string,"bitis"?: string,"id"?: string,"olusturulma"?: string,"sayac"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"islem_kaydi": {
                   Row: {
                     "ayrinti": NonNullable<Json>,"eylem": string,"hedef_id": string | null,"hedef_tablo": string | null,"id": string,"olusturulma": string,"yapan_id": string | null
@@ -484,11 +498,17 @@ isOneToOne: false
             "dogrulanmis_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"hiz_siniri_dene":
+{ Args: { "p_anahtar": string,"p_saniye": number,"p_sinir": number }; Returns: boolean
+                           },
 "rls_eksik_tablolar":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "rol_var_mi":
 { Args: { "p_rol": Database["public"]['Enums']["rol"] }; Returns: boolean
+                           },
+"vergi_no_gecerli":
+{ Args: { "p_no": string }; Returns: boolean
                            },
 "yonetici_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean

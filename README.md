@@ -43,6 +43,8 @@ Gereksinimler: Node.js 24 ve npm 11 (geliştirmede Node 24.22.0, npm 11.19.1 kul
 git clone https://github.com/umaryemre/tedarikcim.git
 cd tedarikcim
 npm install
+npm run db:baslat            # Docker açık olmalı; ilk seferde imajları indirir
+cp .env.example .env.local   # Değerler: npm run db:durum
 npm run dev
 ```
 
@@ -63,7 +65,9 @@ npm run db:tipler    # Veritabanı türlerini src/lib/supabase/veritabani.ts iç
 
 İlk başlatma birkaç GB imaj indirir ve bağlantı hızına göre uzun sürebilir. API `http://127.0.0.1:54321`, yerel e-posta kutusu `http://127.0.0.1:54324` adresindedir.
 
-Uygulama şu an veritabanına bağlanmaz ve ortam değişkeni gerektirmez; tanıtım sayfası Docker olmadan da açılır. Gerekecek değişkenlerin adları `.env.example` dosyasındadır. Gerçek değerler `.env.local` dosyasına yazılır ve depoya girmez.
+Uygulama çalışırken üç ortam değişkeni ister; adları `.env.example` dosyasındadır, değerler `.env.local` dosyasına yazılır ve depoya girmez. Derleme (`npm run build`) değişken gerektirmez.
+
+Kayıt ve parola e-postaları yerelde dışarı gitmez, `http://127.0.0.1:54324` adresinde okunur. Dört rolün deneme hesapları ve ortak parolaları `supabase/seed.sql` başında yazılıdır. `supabase/config.jsonc` değişince `npm run db:durdur` ve `npm run db:baslat` çalıştırılır.
 
 ### Denetim komutları
 
@@ -99,18 +103,22 @@ tedarikcim/
 │   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
-│   │   └── faz-0.md, faz-1.md
+│   │   └── faz-0.md … faz-3.md
 │   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
 │   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
 │   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
 ├── src/
-│   ├── app/                      Next.js App Router: düzen, sayfalar, genel stiller
-│   └── components/
-│       ├── ui/                   shadcn/ui bileşenleri
-│       └── ortak/                Boş, yükleniyor ve hata durumları, testleri
+│   ├── proxy.ts                  Oturum yenileme ve girişe yönlendirme
+│   ├── app/                      Next.js App Router: kimlik, uygulama ve yönetim sayfaları
+│   ├── components/
+│   │   ├── ui/                   shadcn/ui bileşenleri
+│   │   ├── ortak/                Form alanları, rozetler, menü, boş/yükleniyor/hata halleri
+│   │   └── <modül>/              Modüle özgü formlar (kimlik, profil, dogrulama)
+│   └── lib/                      Supabase istemcileri, yetki, şemalar, sorgular, işlemler
 ├── supabase/
 │   ├── config.jsonc              Yerel Supabase ayarları
 │   ├── migrations/               Sıralı veritabanı geçişleri (tablolar, RLS, depolar)
+│   ├── sablonlar/                Kayıt onayı ve parola sıfırlama e-postaları
 │   └── seed.sql                  Örnek veri (yalnızca yerel)
 ├── tests/yetki/                  Gerçek yerel veritabanına karşı yetki testleri
 ├── scripts/                      Yardımcı betikler (`yetki-testi.mjs`)
@@ -133,7 +141,6 @@ Sonraki adımlarda eklenecek klasörler:
 
 | Klasör | İçerik | Ne zaman |
 |---|---|---|
-| `src/lib/<modül>/` | İş kuralları, sorgular, yetki kontrolü | Faz 3+ |
 | `e2e/` | Uçtan uca testler | Faz 14 |
 
 ## Dokümantasyon Yapısı

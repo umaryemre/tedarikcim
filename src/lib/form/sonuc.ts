@@ -1,0 +1,43 @@
+import type { z } from "zod";
+
+export type AlanHatalari = Record<string, string>;
+
+/** Sunucu işlemlerinin ortak dönüş biçimi (docs/SOZLESME.md → Ortak davranış). */
+export type Sonuc<T = string> =
+  | { tamam: true; veri: T }
+  | { tamam: false; hata: string; alanHatalari?: AlanHatalari };
+
+export const GENEL_HATA = "İşlem tamamlanamadı. Biraz sonra yeniden deneyin.";
+export const ALAN_HATASI = "Formda düzeltilmesi gereken alanlar var.";
+export const OTURUM_YOK = "Oturumunuz kapanmış. Yeniden giriş yapıp tekrar deneyin.";
+
+/** Zod hatasını alan başına tek iletiye indirir. */
+export function alanHatalari(hata: z.ZodError): AlanHatalari {
+  const sonuc: AlanHatalari = {};
+  for (const { path, message } of hata.issues) {
+    const alan = String(path[0] ?? "");
+    if (alan && !(alan in sonuc)) sonuc[alan] = message;
+  }
+  return sonuc;
+}
+
+export function alanHatasi(hata: z.ZodError): Sonuc<never> {
+  return { tamam: false, hata: ALAN_HATASI, alanHatalari: alanHatalari(hata) };
+}
+
+/** FormData'yı şemanın okuyacağı nesneye çevirir; `coklu` alanlar dizi olur. */
+export function formVerisi(form: FormData, coklu: readonly string[] = []) {
+  const sonuc: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {};
+  for (const ad of new Set(form.keys())) {
+    if (!ad.startsWith("$ACTION") && !coklu.includes(ad)) sonuc[ad] = form.get(ad)!;
+  }
+  for (const ad of coklu) sonuc[ad] = form.getAll(ad);
+  return sonuc;
+}
+
+/** Beklenmeyen hatayı günlüğe yazar. Yalnızca eylem adı ve hata kodu; kişisel veri yazılmaz. */
+export function hatayiYaz(eylem: string, hata: unknown): Sonuc<never> {
+  const { code, status, name } = (hata ?? {}) as { code?: string; status?: number; name?: string };
+  console.error(`[${eylem}] işlem başarısız`, { code, status, name });
+  return { tamam: false, hata: GENEL_HATA };
+}

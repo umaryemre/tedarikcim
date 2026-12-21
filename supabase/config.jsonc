@@ -27,7 +27,25 @@
     "enabled": true,
     "site_url": "http://localhost:3000",
     "additional_redirect_urls": ["http://127.0.0.1:3000"],
-    "enable_anonymous_sign_ins": false
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "email": {
+      // Onay açıkken kayıt yanıtı, e-postanın kayıtlı olup olmadığını belli etmez.
+      "enable_confirmations": true,
+      // Parola yalnızca sıfırlama bağlantısıyla ya da eski parola yazılarak değişir.
+      "require_current_password": true,
+      // Canlı projede aynı şablonlar panelden girilir (Faz 16).
+      "template": {
+        "confirmation": {
+          "subject": "Tedarikçim: e-posta adresinizi onaylayın",
+          "content_path": "./supabase/sablonlar/kayit-onayi.html"
+        },
+        "recovery": {
+          "subject": "Tedarikçim: parolanızı yenileyin",
+          "content_path": "./supabase/sablonlar/parola-sifirlama.html"
+        }
+      }
+    }
   },
 
   // Dışarı e-posta gitmez; gönderilenler http://127.0.0.1:54324 adresinde okunur.

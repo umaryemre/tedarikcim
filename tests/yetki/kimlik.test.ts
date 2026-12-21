@@ -257,7 +257,7 @@ describe("kimlik, rol ve doğrulama yetkisi", () => {
       await diger.istemci.from("dogrulama_basvurulari").insert({
         firma_id: digerFirma,
         basvuran_id: diger.id,
-        vergi_no: "9876543210",
+        vergi_no: "9876543217",
         vergi_dairesi: "İzmir Vergi Dairesi",
         levha_yolu: `${diger.id}/levha.pdf`,
       });

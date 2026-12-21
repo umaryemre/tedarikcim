@@ -47,9 +47,9 @@ export default function AnaSayfa() {
         <div className="flex gap-3 rounded-lg border bg-muted p-4">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
           <p>
-            <strong className="font-semibold">Platform henüz kullanıma açık değil.</strong>{" "}
-            Şu an yalnızca bu tanıtım sayfası var. Aşağıda platformun nasıl
-            çalışacağı anlatılıyor.
+            <strong className="font-semibold">Platform geliştirme aşamasında.</strong>{" "}
+            Şu an hesap açabilir, firma bilgilerinizi ekleyebilir ve doğrulama
+            başvurusu yapabilirsiniz. İlan ve teklif adımları henüz açılmadı.
           </p>
         </div>
       </section>
