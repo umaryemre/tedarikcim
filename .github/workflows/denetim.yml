@@ -29,3 +29,23 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Yetki testleri gerçek bir Supabase (Postgres, Auth, Storage) üzerinde çalışır.
+  # Veritabanı açılamazsa ya da bir test atlanırsa iş başarısız olur.
+  yetki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Boş veritabanına geçişler ve örnek veri tek komutla yüklenir.
+      - run: npm run db:baslat
+      - run: npm run test:yetki
+      - if: always()
+        run: npm run db:durdur

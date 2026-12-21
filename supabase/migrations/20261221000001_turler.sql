@@ -41,13 +41,18 @@ end;
 $$;
 
 -- Değişmez kayıt tabloları (anlasma_olaylari, islem_kaydi) için:
--- güncelleme ve silme, service_role dahil herkese kapalıdır.
+-- doğrudan güncelleme ve silme, service_role dahil herkese kapalıdır.
+-- Tek istisna: üst kaydın (anlaşmanın) silinmesiyle zincirleme gelen silme
+-- (iç içe tetikleyici); anlaşmayı yalnızca service_role silebilir.
 create function public.degistirilemez()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
+  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then
+    return old;
+  end if;
   raise exception 'Bu kayıt değiştirilemez ve silinemez.'
     using errcode = '42501';
 end;

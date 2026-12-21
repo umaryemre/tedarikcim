@@ -75,7 +75,7 @@ create trigger anlasmalar_guncellenme before update on public.anlasmalar
 -- ---------------------------------------------------------------------------
 create table public.anlasma_olaylari (
   id uuid primary key default gen_random_uuid(),
-  anlasma_id uuid not null references public.anlasmalar (id) on delete restrict,
+  anlasma_id uuid not null references public.anlasmalar (id) on delete cascade,
   onceki_durum public.anlasma_durumu,
   yeni_durum public.anlasma_durumu not null,
   yapan_id uuid,

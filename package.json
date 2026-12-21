@@ -13,9 +13,12 @@
     "db:baslat": "supabase start -x imgproxy,postgres-meta",
     "db:durdur": "supabase stop",
     "db:durum": "supabase status",
-    "db:sifirla": "supabase db reset"
+    "db:sifirla": "supabase db reset",
+    "test:yetki": "node scripts/yetki-testi.mjs",
+    "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "lucide-react": "1.91.0",
