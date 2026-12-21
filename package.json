@@ -19,7 +19,8 @@
     "olc:sorgu": "VITEST_AYARI=vitest.olcum.config.mts node scripts/yetki-testi.mjs",
     "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts",
     "ai:vektor": "node scripts/vektorleri-hesapla.mjs",
-    "ai:olc": "node scripts/oneri-degerlendir.mjs"
+    "ai:olc": "node scripts/oneri-degerlendir.mjs",
+    "guvenlik:gizli": "node scripts/gizli-tara.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.23.0",
