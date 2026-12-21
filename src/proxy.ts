@@ -42,8 +42,12 @@ export async function proxy(istek: NextRequest) {
 
   const { data, error } = await supabase.auth.getClaims();
   const korunan = KORUNAN_YOLLAR.some((on) => yol === on || yol.startsWith(`${on}/`));
+  // Sunucu işlemi (form gönderimi) yönlendirilmez: işlem oturumu kendisi denetler ve
+  // "Oturumunuz kapanmış" iletisi döner. Yönlendirme formu hata ekranına düşürüp
+  // yazılanları kaybettiriyordu (Faz 14).
+  const sunucuIslemi = istek.method === "POST" && istek.headers.has("next-action");
   // Auth sunucusuna ulaşılamadıysa yönlendirilmez; sayfa hata halini gösterir.
-  if (korunan && !data && !error) {
+  if (korunan && !sunucuIslemi && !data && !error) {
     const hedef = new URL("/giris", istek.url);
     hedef.searchParams.set("donus", yol);
     return yonlendir(hedef);

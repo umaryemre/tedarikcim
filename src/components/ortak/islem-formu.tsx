@@ -11,9 +11,17 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import type { z } from "zod";
-import { ALAN_HATASI, alanHatalari, formVerisi, type AlanHatalari, type Sonuc } from "@/lib/form/sonuc";
+import {
+  ALAN_HATASI,
+  BAGLANTI_YOK,
+  alanHatalari,
+  formVerisi,
+  type AlanHatalari,
+  type Sonuc,
+} from "@/lib/form/sonuc";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -65,7 +73,22 @@ export function IslemFormu({
   onay,
   children,
 }: IslemFormuProps) {
-  const [sonuc, calistir, bekliyor] = useActionState(islem, null);
+  // Betik yüklenmeden gönderilen form doğrudan sunucu işlemine gider (aşağıdaki `action`).
+  const [betiksizSonuc, betiksizGonder] = useActionState(islem, null);
+  // Betikle gönderimde istek kopar ya da sunucu yanıt vermezse hata sınırına düşülmez:
+  // form ve yazılanlar yerinde kalır, ileti gösterilir.
+  const [betikliSonuc, calistir, bekliyor] = useActionState(
+    async (onceki: Sonuc | null, veri: FormData): Promise<Sonuc> => {
+      try {
+        return await islem(onceki, veri);
+      } catch (hata) {
+        unstable_rethrow(hata);
+        return { tamam: false, hata: BAGLANTI_YOK };
+      }
+    },
+    null,
+  );
+  const sonuc = betikliSonuc ?? betiksizSonuc;
   const [tarayiciHatalari, setTarayiciHatalari] = useState<AlanHatalari | null>(null);
   const [onayBekleyen, setOnayBekleyen] = useState<{ veri: FormData; metin: Onay } | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -110,7 +133,7 @@ export function IslemFormu({
       {/* action, betik yüklenmeden gönderilen formu da sunucu işlemine (POST) götürür. */}
       <form
         ref={form}
-        action={calistir}
+        action={betiksizGonder}
         onSubmit={gonderildi}
         noValidate
         className="flex flex-col gap-6"
