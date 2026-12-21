@@ -1,6 +1,6 @@
 {
   "name": "tedarikcim",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -20,7 +20,11 @@
     "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts",
     "ai:vektor": "node scripts/vektorleri-hesapla.mjs",
     "ai:olc": "node scripts/oneri-degerlendir.mjs",
-    "guvenlik:gizli": "node scripts/gizli-tara.mjs"
+    "guvenlik:gizli": "node scripts/gizli-tara.mjs",
+    "test:canli": "playwright test -c playwright.canli.config.ts",
+    "canli:duman": "node scripts/canli-duman.mjs",
+    "canli:ornek-veri": "node scripts/canli-ornek-veri.mjs",
+    "belge:baglanti": "node scripts/baglanti-denetle.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.23.0",

@@ -40,3 +40,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Canlı örnek veri çıktısı (npm run canli:ornek-veri) ve yedekler
+/.canli/
