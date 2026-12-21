@@ -335,13 +335,14 @@ begin
 
       insert into public.teklifler (
         gonderi_id, veren_id, birim_fiyat_kurus, en_az_adet, sure_gun, numune,
-        kalip_maliyeti_kurus, not_metni, olusturulma
+        numune_ucreti_kurus, kalip_maliyeti_kurus, not_metni, olusturulma
       ) values (
         v_gonderi, v_veren,
         greatest(1, v_butce / v_adet * (84 + k * 7 + t % 5) / 100),
         greatest(1, v_adet / 4),
         14 + (t * 3) % 30,
         v_alan[1] = 'uretim_talebi' and t % 3 = 0,
+        case when v_alan[1] = 'uretim_talebi' and t % 6 = 0 then 25000 end,
         case when v_alan[1] = 'uretim_talebi' and t % 2 = 0 then 150000 else 0 end,
         'Teklifimiz KDV hariçtir. Ödeme: kapora ve teslimde bakiye.',
         now() - make_interval(days => 29 - t, hours => k)

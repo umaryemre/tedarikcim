@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -70,7 +70,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `gonderi_parcalari` | Üretim talebinin parçaları | 2 |
 | `gonderi_gorselleri` | İlan görsellerinin depo yolu ve sırası (en fazla 5) | 4 |
 | `stok_urunleri`, `fiyat_kademeleri` | Toptancı kataloğu ve adede göre fiyat | 2 |
-| `teklifler` | Fiyat, en az adet, süre, numune, kalıp maliyeti, durum | 2 |
+| `teklifler` | Kapsam (tamamı ya da parça), fiyat, en az adet, süre, numune, kalıp, geçerlilik, durum, ret nedeni | 2, 6 |
 | `anlasmalar` | Kabul edilen teklif, taraflar, sabitlenen kapora oranı, durum | 2 |
 | `anlasma_olaylari` | Durum geçişlerinin değişmez kaydı | 2 |
 | `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
@@ -117,9 +117,9 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | Tablo grubu | Okuma | Yazma (istemciden) |
 |---|---|---|
 | `kategoriler`, `firmalar`, `puanlar` | Herkes | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
-| `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
+| `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; teklif veren kapansa da; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
-| `teklifler` | Veren, ilan sahibi, yönetici | Üretici/toptancı verir, bekleyeni düzenler ya da geri çeker |
+| `teklifler` | Veren, ilan sahibi, yönetici | Üretim talebine üretici, toptan alıma toptancı verir; bekleyeni düzenler ya da geri çeker. Kararı ilan sahibi işlevle verir |
 | `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (`service_role`); bildirimde sahibi `okundu` işaretler |
 | `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar, yönetici | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
@@ -129,7 +129,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 Kurallar:
 
 - Yetkisiz sütun yazılamaz: `firmalar.dogrulandi`, puan ve sayaç sütunları, `anlasmalar.durum`, `kapora_kayitlari.onaylandi` için istemciye sütun yetkisi verilmez. Rozet yalnızca yönetici başvuruyu onaylayınca tetikleyiciyle verilir.
-- Teklifin kabulü/reddi, anlaşma geçişleri, kapora onayı, sohbet açma ve bildirim yazma sunucu işleviyle (`service_role`) yapılır; yetkiyi işlev içinde sunucu kodu denetler (Faz 6-8).
+- Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı için de bu kalıp önerilir; sohbet açma ve bildirim yazma sunucudadır (Faz 7-8).
 - `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
 - Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
@@ -153,7 +153,7 @@ Kurallar:
 - Görünürlük yalnızca RLS'tedir; `akisSayfasi(istemci, { imlec, sahipId, … })` verilen istemcinin yetkisiyle okur. Arama ve filtreler de bu sorgudadır.
 - İmleç `<olusturulma>_<id>` biçimindedir (`imlecOku`, `imlecYaz`); sayfa başına 20 ilan.
 - İlan `gonderi_ac()` ve `gonderi_duzenle()` işlevleriyle parçaları ve görselleriyle tek işlemde yazılır; ikisi de kullanıcının yetkisiyle çalışır. Düzenlemede kalan parçanın kimliği korunur (Faz 6'daki parça bazlı teklif için). Tür değişmez.
-- Kapalı ilanı yalnızca sahibi ve yönetici görür. Göremeyen herkes "İlan bulunamadı" ekranını görür; ilanın varlığı belli edilmez.
+- Kapalı ilanı yalnızca sahibi, ilana teklif vermiş firma ve yönetici görür; kaldırılanı teklif veren de göremez. Göremeyen herkes "İlan bulunamadı" ekranını görür; ilanın varlığı belli edilmez.
 - İlanın firması `firma(ad, dogrulandi)` hesaplanan ilişkisiyle tek sorguda gelir; firması olmayan sahipte `null` olur.
 - Görseller tarayıcıda uzun kenarı 1600 px olacak biçimde küçültülür, içeriği sunucuda denetlenir. Yalnızca `gorselAdresi(yol)` ile, 1 saatlik imzalı bağlantıyla açılır; `yol` RLS altında okunan satırdan gelmelidir.
 - İlan açma saatte 20 ile sınırlıdır: hem sunucu işleminde hem veritabanında (`PT429`).
@@ -169,6 +169,16 @@ Kurallar:
 - Ürün `stok_urunu_kaydet()` ile kademeleriyle tek işlemde yazılır; en fazla 10 kademe. Ürün silinmez, `aktif = false` ile katalogdan kaldırılır.
 - Ürünün tek görseli herkese açık `urun-gorselleri` deposundadır; yol, sahibinin klasöründe olmalıdır.
 - Birimler `BIRIMLER` listesindedir. Para ekranda `paraYaz(kurus)` ile yazılır.
+
+## Teklif (Faz 6)
+
+- Kapsam: `parca_id` boşsa talebin tamamı, doluysa tek parça. Aynı kapsama bir firma tek bekleyen teklif verir; kapsam düzenlemede değişmez.
+- `kalip_maliyeti_kurus` ve `numune_ucreti_kurus` boşsa "Belirtilmedi", sıfırsa "yok/ücretsiz" demektir. Toplam yalnızca `toplamMaliyet(teklif, adet)` ile hesaplanır; adet, kapsamın adedidir.
+- Süresi geçen teklif veritabanında `beklemede` kalır; ekranda durum `gecerliDurum()` ile okunur. `suresi_doldu` yalnızca başka teklif kabul edilirken yazılır. Firma tarihi uzatarak teklifi yeniler.
+- `teklif_kabul(p_teklif_id, p_surum)` ilan satırını kilitler, anlaşmayı ve ilk olayı açar, aynı kapsamın bekleyenlerini kapatır. `p_surum`, alıcının gördüğü `guncellenme` değeridir; teklif değiştiyse kabul olmaz. Hata kodları `TK001`–`TK005`.
+- Tamamı ya da bütün parçalar için anlaşma yapılınca ilan kapanır ve yeniden açılamaz. Parça anlaşması varken "tamamı" kapsamı kabul edilemez ve yeni teklif almaz. `iptal` edilen anlaşma kapsamı yeniden açar.
+- Bekleyen ya da kabul edilmiş teklif varken o kapsamın adedi değişmez; teklif almış parça silinmez.
+- Kapora oranı kabul anında firmadan alınır; firması olmayan hesapta %30.
 
 ## Örnek veri ve deneme hesapları
 
@@ -189,7 +199,8 @@ Kurallar:
 | `/stok`, `/stok/[id]` | Toptan stok kataloğu ve ürün ayrıntısı | Herkes | 5 |
 | `/stok/yeni`, `/stok/[id]/duzenle` | Ürün ekleme, düzenleme | Toptancı / ürün sahibi | 5 |
 | `/gonderi/[id]/teklifler` | Karşılaştırma tablosu | Talep sahibi | 6 |
-| `/tekliflerim` | Verilen teklifler | Üretici, toptancı | 6 |
+| `/gonderi/[id]/teklifler/yeni` | Teklif verme | Uygun üretici / toptancı | 6 |
+| `/tekliflerim`, `/tekliflerim/[id]/duzenle` | Verilen teklifler, düzenleme | Üretici, toptancı / teklif sahibi | 6 |
 | `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |
 | `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
 | `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |

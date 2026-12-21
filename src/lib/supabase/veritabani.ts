@@ -27,14 +27,14 @@ isOneToOne: false
                   ]
                 },"anlasmalar": {
                   Row: {
-                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number,"kapora_orani": number,"numune": boolean,"olusturulma": string,"saglayici_id": string,"teklif_id": string
+                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number,"kapora_orani": number,"numune": boolean,"numune_ucreti_kurus": number,"olusturulma": string,"saglayici_id": string,"teklif_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani": number,"numune"?: boolean,"olusturulma"?: string,"saglayici_id": string,"teklif_id": string
+                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani": number,"numune"?: boolean,"numune_ucreti_kurus"?: number,"olusturulma"?: string,"saglayici_id": string,"teklif_id": string
                   }
                   Update: {
-                    "adet"?: number,"alici_id"?: string,"birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani"?: number,"numune"?: boolean,"olusturulma"?: string,"saglayici_id"?: string,"teklif_id"?: string
+                    "adet"?: number,"alici_id"?: string,"birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani"?: number,"numune"?: boolean,"numune_ucreti_kurus"?: number,"olusturulma"?: string,"saglayici_id"?: string,"teklif_id"?: string
                   }
                   Relationships: [
                     {
@@ -517,14 +517,30 @@ isOneToOne: false
                   ]
                 },"teklifler": {
                   Row: {
-                    "birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number,"not_metni": string | null,"numune": boolean,"olusturulma": string,"sure_gun": number,"veren_id": string
+                    "birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gecerlilik_tarihi": string,"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number | null,"not_metni": string | null,"numune": boolean,"numune_ucreti_kurus": number | null,"olusturulma": string,"parca_id": string | null,"ret_nedeni": string | null,"sure_gun": number,"veren_id": string,"firma": {
+              "aciklama": string | null,
+"ad": string,
+"dogrulandi": boolean,
+"dogrulanma": string | null,
+"guncellenme": string,
+"id": string,
+"ilce": string | null,
+"kapora_orani": number,
+"olusturulma": string,
+"puan_ortalamasi": number,
+"puan_sayisi": number,
+"sahip_id": string,
+"sehir": string,
+"tamamlanan_is_sayisi": number,
+"yetenekler": (string)[]
+            } | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "firma"
                   Insert: {
-                    "birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"not_metni"?: string | null,"numune"?: boolean,"olusturulma"?: string,"sure_gun": number,"veren_id": string
+                    "birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gecerlilik_tarihi"?: string,"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number | null,"not_metni"?: string | null,"numune"?: boolean,"numune_ucreti_kurus"?: number | null,"olusturulma"?: string,"parca_id"?: string | null,"ret_nedeni"?: string | null,"sure_gun": number,"veren_id": string
                   }
                   Update: {
-                    "birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet"?: number,"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"not_metni"?: string | null,"numune"?: boolean,"olusturulma"?: string,"sure_gun"?: number,"veren_id"?: string
+                    "birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet"?: number,"gecerlilik_tarihi"?: string,"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number | null,"not_metni"?: string | null,"numune"?: boolean,"numune_ucreti_kurus"?: number | null,"olusturulma"?: string,"parca_id"?: string | null,"ret_nedeni"?: string | null,"sure_gun"?: number,"veren_id"?: string
                   }
                   Relationships: [
                     {
@@ -533,6 +549,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "gonderiler"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teklifler_parca_fk"
+      columns: ["parca_id","gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderi_parcalari"
+      referencedColumns: ["id","gonderi_id"]
     },{
       foreignKeyName: "teklifler_veren_id_fkey"
       columns: ["veren_id"]
@@ -547,7 +569,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "arama_sorgusu":
+            "anlasilan_kapsamlar":
+{ Args: { "p_gonderi_id": string }; Returns: string[]
+                           },
+"arama_sorgusu":
 { Args: { "p_metin": string }; Returns: unknown
                            },
 "arama_sozcukleri":
@@ -572,6 +597,13 @@ isOneToOne: false
 { Args: { "": Database["public"]['Tables']["stok_urunleri"]['Row'] }; Returns: { error: true } & "the function public.firma with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
                           SetofOptions: {
         from: "stok_urunleri"
+        to: "firmalar"
+        isOneToOne: true
+        isSetofReturn: true
+      } } |
+{ Args: { "": Database["public"]['Tables']["teklifler"]['Row'] }; Returns: { error: true } & "the function public.firma with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
+                          SetofOptions: {
+        from: "teklifler"
         to: "firmalar"
         isOneToOne: true
         isSetofReturn: true
@@ -611,6 +643,9 @@ isOneToOne: false
 "hiz_siniri_dene":
 { Args: { "p_anahtar": string,"p_saniye": number,"p_sinir": number }; Returns: boolean
                            },
+"ilan_anlasmasi_tamam":
+{ Args: { "p_gonderi_id": string }; Returns: boolean
+                           },
 "rls_eksik_tablolar":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
@@ -619,6 +654,18 @@ isOneToOne: false
                            },
 "stok_urunu_kaydet":
 { Args: { "p_aciklama": string,"p_ad": string,"p_birim": string,"p_gorsel_yolu"?: string,"p_id"?: string,"p_kademeler": Json,"p_kategori_id": string,"p_stok_adedi": number }; Returns: string
+                           },
+"teklif_kabul":
+{ Args: { "p_surum": string,"p_teklif_id": string }; Returns: string
+                           },
+"teklif_kapsami_acik":
+{ Args: { "p_gonderi_id": string,"p_parca_id": string }; Returns: boolean
+                           },
+"teklif_reddet":
+{ Args: { "p_neden"?: string,"p_teklif_id": string }; Returns: undefined
+                           },
+"teklif_verdigim_ilanlar":
+{ Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "vergi_no_gecerli":
 { Args: { "p_no": string }; Returns: boolean

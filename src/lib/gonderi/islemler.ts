@@ -46,9 +46,10 @@ const GORSEL_ICERIGI = alan(
 function kayitHatasi(eylem: string, hata: { code: string; message: string }): Sonuc<never> {
   if (hata.code === "PT429") return COK_DENEME;
   if (hata.code === "42501") return YETKISIZ;
-  if (hata.code === "23503") return alan("kategori_id", "Listeden bir kategori seçin.");
   const ileti = kisitIletisi(hata.message);
-  return ileti ? { tamam: false, hata: ileti } : hatayiYaz(eylem, hata);
+  if (ileti) return { tamam: false, hata: ileti };
+  if (hata.code === "23503") return alan("kategori_id", "Listeden bir kategori seçin.");
+  return hatayiYaz(eylem, hata);
 }
 
 export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {

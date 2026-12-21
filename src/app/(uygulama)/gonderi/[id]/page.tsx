@@ -11,11 +11,14 @@ import { Bolum } from "@/components/ortak/bolum";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
 import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
+import { TeklifBolumu } from "@/components/teklif/teklif-bolumu";
 import { Button } from "@/components/ui/button";
 import { sayiYaz, tarihYaz } from "@/lib/bicim";
 import { GORUNURLUK_ETIKETI } from "@/lib/etiketler";
 import type { GonderiDurumu } from "@/lib/gonderi/kurallar";
 import { gonderiOku, type GonderiAyrintisi } from "@/lib/gonderi/sorgular";
+import { anlasmaTamam } from "@/lib/teklif/kurallar";
+import { anlasilanKapsamlariOku } from "@/lib/teklif/sorgular";
 import { oturumOku } from "@/lib/yetki/oturum";
 
 type Ozellikler = PageProps<"/gonderi/[id]">;
@@ -44,7 +47,14 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
   if (!gonderi) notFound();
 
   const sahibi = oturum?.kullaniciId === gonderi.sahip_id;
+  const anlasildi =
+    sahibi &&
+    gonderi.durum === "kapandi" &&
+    anlasmaTamam(await anlasilanKapsamlariOku(id), gonderi.parcalar);
   const ileti = sahibi && typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
+
+  // Sahibi gelen teklifleri üstte, firma teklif düğmesini ilanı okuduktan sonra görür.
+  const teklifler = <TeklifBolumu gonderi={gonderi} oturum={oturum} />;
 
   return (
     <article className="flex max-w-3xl flex-col gap-6">
@@ -65,16 +75,20 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         </div>
       </header>
 
-      <KapaliUyarisi durum={gonderi.durum} sahibi={sahibi} />
+      <KapaliUyarisi durum={gonderi.durum} sahibi={sahibi} anlasildi={anlasildi} />
 
       {sahibi && gonderi.durum !== "kaldirildi" && (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           <Button asChild variant="outline">
             <Link href={`/gonderi/${gonderi.id}/duzenle`}>Düzenle</Link>
           </Button>
-          <DurumDugmesi gonderiId={gonderi.id} yayinda={gonderi.durum === "yayinda"} />
+          {!anlasildi && (
+            <DurumDugmesi gonderiId={gonderi.id} yayinda={gonderi.durum === "yayinda"} />
+          )}
         </div>
       )}
+
+      {sahibi && teklifler}
 
       {gonderi.gorseller.length > 0 && <Gorseller gonderi={gonderi} />}
 
@@ -116,13 +130,26 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
           </ol>
         </Bolum>
       )}
+
+      {!sahibi && teklifler}
     </article>
   );
 }
 
-/** Kapalı ilanı yalnızca sahibi ve yönetici açabilir (RLS). */
-function KapaliUyarisi({ durum, sahibi }: { durum: GonderiDurumu; sahibi: boolean }) {
+/** Kapalı ilanı yalnızca sahibi, teklif vermiş firma ve yönetici açabilir (RLS). */
+function KapaliUyarisi({
+  durum,
+  sahibi,
+  anlasildi,
+}: {
+  durum: GonderiDurumu;
+  sahibi: boolean;
+  anlasildi: boolean;
+}) {
   if (durum === "yayinda") return null;
+  const sahibine = anlasildi
+    ? " Anlaşma yapıldığı için yeniden açılamaz."
+    : " Dilediğinizde yeniden açabilirsiniz.";
   return (
     <p className="flex gap-2 rounded-lg border bg-muted p-4">
       <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
@@ -131,7 +158,7 @@ function KapaliUyarisi({ durum, sahibi }: { durum: GonderiDurumu; sahibi: boolea
           {durum === "kapandi" ? "Bu ilan kapalı." : "Bu ilan yönetici tarafından kaldırıldı."}
         </strong>{" "}
         {durum === "kapandi"
-          ? `Akışta görünmez ve yeni teklif almaz.${sahibi ? " Dilediğinizde yeniden açabilirsiniz." : ""}`
+          ? `Akışta görünmez ve yeni teklif almaz.${sahibi ? sahibine : ""}`
           : "Akışta görünmez; düzenlenemez ve yeniden açılamaz."}
       </span>
     </p>

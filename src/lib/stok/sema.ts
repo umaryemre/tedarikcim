@@ -12,26 +12,30 @@ import {
 /** Formda birden fazla değer taşıyan alanlar. */
 export const COKLU_ALANLAR = ["gorseller", "kalan_gorsel", "kademe_adet", "kademe_fiyat"];
 
-/** "42", "42,5" ve "1.250,00" kabul edilir; kuruşa çevrilir. */
-const fiyat = z
-  .string({ error: "Birim fiyat yazın." })
-  .transform((deger) => deger.replace(/[\s₺]/g, ""))
-  .pipe(
-    z
-      .string()
-      .min(1, "Birim fiyat yazın.")
-      .regex(/^(\d{1,12}|\d{1,3}(\.\d{3}){1,3})(,\d{1,2})?$/, "Fiyatı 42,50 biçiminde yazın."),
-  )
-  .transform((deger) => {
-    const [lira, kurus = ""] = deger.replaceAll(".", "").split(",");
-    return Number(lira) * 100 + Number(kurus.padEnd(2, "0"));
-  })
-  .pipe(
-    z
-      .number()
-      .min(1, "Birim fiyat sıfırdan büyük olmalı.")
-      .max(EN_YUKSEK_FIYAT, `Birim fiyat en fazla ${paraYaz(EN_YUKSEK_FIYAT)} olabilir.`),
-  );
+/** Para alanı: "42", "42,5" ve "1.250,00" kabul edilir; kuruşa çevrilir. */
+export const paraAlani = (
+  bos: string,
+  { ad = "Birim fiyat", bicim = "Fiyatı 42,50 biçiminde yazın.", enCok = EN_YUKSEK_FIYAT } = {},
+) =>
+  z
+    .string({ error: bos })
+    .transform((deger) => deger.replace(/[\s₺]/g, ""))
+    .pipe(
+      z
+        .string()
+        .min(1, bos)
+        .regex(/^(\d{1,12}|\d{1,3}(\.\d{3}){1,3})(,\d{1,2})?$/, bicim),
+    )
+    .transform((deger) => {
+      const [lira, kurus = ""] = deger.replaceAll(".", "").split(",");
+      return Number(lira) * 100 + Number(kurus.padEnd(2, "0"));
+    })
+    .pipe(z.number().max(enCok, `${ad} en fazla ${paraYaz(enCok)} olabilir.`));
+
+export const birimFiyatAlani = paraAlani("Birim fiyat yazın.").refine(
+  (kurus) => kurus > 0,
+  "Birim fiyat sıfırdan büyük olmalı.",
+);
 
 const alanlar = {
   ad: z
@@ -57,7 +61,7 @@ const alanlar = {
     .array(adetAlani("Adet yazın.", { enCok: EN_COK_STOK }))
     .min(1, "En az sipariş adedini yazın.")
     .max(EN_COK_KADEME, `En fazla ${EN_COK_KADEME} fiyat kademesi ekleyebilirsiniz.`),
-  kademe_fiyat: z.array(fiyat).min(1, "Birim fiyat yazın.").max(EN_COK_KADEME),
+  kademe_fiyat: z.array(birimFiyatAlani).min(1, "Birim fiyat yazın.").max(EN_COK_KADEME),
   gorseller: gorsellerAlani(1),
 };
 
