@@ -53,3 +53,29 @@ jobs:
       - run: npm run test:yetki
       - if: always()
         run: npm run db:durdur
+
+  # Uçtan uca testler: uygulama derlenip açılır, gerçek tarayıcıyla dört temel akış,
+  # uç durumlar ve ekran denetimi çalışır. Testler kendi örnek hesaplarını açıp siler.
+  uctan-uca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:baslat
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-izleri
+          path: test-results/
+          retention-days: 7
+      - if: always()
+        run: npm run db:durdur
