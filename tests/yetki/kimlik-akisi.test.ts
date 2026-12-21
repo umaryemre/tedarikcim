@@ -42,9 +42,11 @@ describe("hız sınırı", () => {
     for (let i = 0; i < 3; i++) expect((await dene()).data).toBe(true);
     expect((await dene()).data).toBe(false);
 
+    // Süreyi veritabanının saati belirler; bu bilgisayarın saatinden birkaç saniye geride
+    // kalabilir. Bu yüzden "bir saniye önce" değil, kesin geçmiş bir an yazılır.
     await admin
       .from("hiz_sinirlari")
-      .update({ bitis: new Date(Date.now() - 1000).toISOString() })
+      .update({ bitis: new Date(Date.now() - 3_600_000).toISOString() })
       .eq("anahtar", anahtar);
     expect((await dene()).data).toBe(true);
   });

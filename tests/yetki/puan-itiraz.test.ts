@@ -259,7 +259,7 @@ describe("puan ve itiraz", () => {
 
       await admin
         .from("anlasmalar")
-        .update({ puan_bitis: new Date(Date.now() - 1000).toISOString() })
+        .update({ puan_bitis: new Date(Date.now() - 3_600_000).toISOString() })
         .eq("id", id)
         .throwOnError();
       expect((await firmaPuani(id, [1, 1])).error?.code).toBe("PU001");
