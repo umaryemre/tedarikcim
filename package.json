@@ -15,10 +15,13 @@
     "db:durum": "supabase status",
     "db:sifirla": "supabase db reset",
     "test:yetki": "node scripts/yetki-testi.mjs",
-    "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts"
+    "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts",
+    "ai:vektor": "node scripts/vektorleri-hesapla.mjs",
+    "ai:olc": "node scripts/oneri-degerlendir.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.23.0",
+    "@huggingface/transformers": "4.3.2",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
     "class-variance-authority": "0.7.1",

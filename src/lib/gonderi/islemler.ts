@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { gunYaz } from "@/lib/bicim";
+import { vektorleriSonraTamamla } from "@/lib/ai/vektor";
 import { kisitIletisi } from "@/lib/etiketler";
 import {
   ALAN_HATASI,
@@ -87,6 +88,7 @@ export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Son
       return kayitHatasi("ilan-ac", error);
     }
     gonderiId = data;
+    vektorleriSonraTamamla();
   } catch (hata) {
     return hatayiYaz("ilan-ac", hata);
   }
@@ -141,6 +143,7 @@ export async function ilanDuzenle(_onceki: Sonuc | null, form: FormData): Promis
       return kayitHatasi("ilan-duzenle", error);
     }
     await gorselleriSil(silinen);
+    vektorleriSonraTamamla();
   } catch (hata) {
     return hatayiYaz("ilan-duzenle", hata);
   }

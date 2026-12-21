@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { vektorleriSonraTamamla } from "@/lib/ai/vektor";
 import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { SECILEBILIR_ROLLER } from "@/lib/kimlik/sema";
@@ -99,6 +100,7 @@ export async function firmaKaydet(_onceki: Sonuc | null, form: FormData): Promis
       const ileti = kisitIletisi(error.message);
       return ileti ? { tamam: false, hata: ileti } : hatayiYaz("firma", error);
     }
+    vektorleriSonraTamamla();
   } catch (hata) {
     return hatayiYaz("firma", hata);
   }

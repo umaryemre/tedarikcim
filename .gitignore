@@ -9,6 +9,8 @@ coverage/
 playwright-report/
 test-results/
 supabase/.temp/
+# Yerel vektör modeli (npm run ai:vektor indirir)
+.modeller/
 .claude/worktrees/
 .vercel/
 
