@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Faz 2'den beri veri modeli depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -89,6 +89,8 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | Görünürlük | `herkes`, `dogrulanmis` |
 | Teklif durumu | `beklemede`, `kabul`, `ret`, `geri_cekildi`, `suresi_doldu` |
 | Başvuru durumu | `beklemede`, `onaylandi`, `reddedildi` |
+| Gönderi durumu | `yayinda`, `kapandi`, `kaldirildi` |
+| İtiraz durumu | `acik`, `yanitlandi`, `karara_baglandi` |
 | Kapora oranı | 10, 30, 50 |
 
 ## Anlaşma durumları
@@ -104,6 +106,35 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | `teslim_edildi` | `tamamlandi` | Alıcı |
 
 Yan dallar: `iptal` ve `itirazda`. Toptan alımda "üretici" yerine toptancı geçer. Geçişler yalnızca sunucudaki işlevle yapılır.
+
+## Veri modeli ve yetki (Faz 2)
+
+Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etiketler.ts`, üretilen türler `src/lib/supabase/veritabani.ts` (`npm run db:tipler`).
+
+| Tablo grubu | Okuma | Yazma (istemciden) |
+|---|---|---|
+| `kategoriler`, `firmalar`, `puanlar` | Herkes | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
+| `gonderiler`, `gonderi_parcalari` | Yayındaki ve görünürlüğüne uyan; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler |
+| `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
+| `teklifler` | Veren, ilan sahibi, yönetici | Üretici/toptancı verir, bekleyeni düzenler ya da geri çeker |
+| `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (`service_role`); bildirimde sahibi `okundu` işaretler |
+| `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar, yönetici | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
+| `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
+| `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler; değişmez |
+
+Kurallar:
+
+- Yetkisiz sütun yazılamaz: `firmalar.dogrulandi`, puan ve sayaç sütunları, `anlasmalar.durum`, `kapora_kayitlari.onaylandi` için istemciye sütun yetkisi verilmez. Rozet yalnızca yönetici başvuruyu onaylayınca tetikleyiciyle verilir.
+- Teklifin kabulü/reddi, anlaşma geçişleri, kapora onayı, sohbet açma ve bildirim yazma sunucu işleviyle (`service_role`) yapılır; yetkiyi işlev içinde sunucu kodu denetler (Faz 6-8).
+- `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
+- Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
+- Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
+- Kısıt adları `<tablo>_<kural>` biçimindedir; `kisitIletisi()` hata iletisinden Türkçe iletiyi üretir.
+- Kayıtta `raw_user_meta_data.rol` yalnızca `alici`, `uretici`, `toptanci` olabilir; `yonetici` yalnızca sunucudan verilir.
+
+## Örnek veri ve deneme hesapları
+
+`npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 30 talep, 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
 
 ## Sayfa haritası
 
