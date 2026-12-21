@@ -5,7 +5,7 @@
 | **Tarih** | 21 Aralık 2026 |
 | **Model / efor** | Opus 5.5 |
 | **Dal** | `faz-2-veri-modeli` |
-| **Birleştirme isteği** | PR numarası açılınca eklenir |
+| **Birleştirme isteği** | https://github.com/umaryemre/tedarikcim/pull/6 |
 
 ## Yapılanlar
 
@@ -29,7 +29,7 @@
 | `npm test` | 9 test geçti |
 | Akış sorgusu (yayındaki ilanlar, RLS açık, 20 satır) | 0,9 ms yürütme (hedef 200 ms altı) |
 | Giriş | `demo.alici` ile parolayla oturum açıldı (yerel Auth) |
-| GitHub Actions | PR açılınca eklenir |
+| GitHub Actions | `denetim` (42 sn) ve `yetki` (1 dk 29 sn) işleri geçti |
 
 ## Varsayımlar
 

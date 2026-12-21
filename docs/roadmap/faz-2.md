@@ -31,7 +31,7 @@ Projenin bütün tablolarını, satır düzeyi yetki kurallarını (RLS), dosya 
 ### Test ve belge
 - [x] Yetki testleri: dört rol ve oturumsuz ziyaretçi için okuma/yazma denemeleri
 - [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-2.md`
-- [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
+- [x] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
