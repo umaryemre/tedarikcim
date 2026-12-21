@@ -1,6 +1,8 @@
-# Test Raporu – Güvenlik ve Performans
+# Test Raporu
 
-Faz 13 denetimi, 21 Aralık 2026. Bütün denemeler yerel ortamda ve örnek veriyle yapıldı; canlı ortama bağlanılmadı. Uçtan uca testler Faz 14'te bu dosyaya eklenir.
+İki bölümdür: güvenlik ve performans denetimi (Faz 13) ile uçtan uca testler, uç durumlar ve kullanılabilirlik (Faz 14, Bölüm 2). Bütün denemeler yerel ortamda ve örnek veriyle yapıldı; canlı ortama bağlanılmadı.
+
+# Bölüm 1 – Güvenlik ve Performans (Faz 13, 21 Aralık 2026)
 
 ## Özet
 
@@ -129,3 +131,135 @@ Canlı projede, Faz 16'da yapılmalı:
 - Auth'ta `require_current_password` açık olmalıdır; yoksa çalınan oturum parolayı değiştirebilir.
 - Başlıklar ve LCP canlı adreste yeniden denetlenmelidir. HSTS alt alan adlarını da kapsar.
 - Vercel dışında bir barındırma seçilirse `baglantiAdresi()` o hizmetin güvenilir başlığını okumalıdır; yoksa yalnızca hesap başına sınır çalışır.
+
+# Bölüm 2 – Uçtan uca testler ve uç durumlar (Faz 14)
+
+21 Aralık 2026. Testler `e2e/` klasöründedir, `npm run test:e2e` ile çalışır (yerel Supabase açık olmalı). Uygulama üretim derlemesiyle açılır, gerçek Chromium kullanılır. Her test kendi örnek hesaplarını (`…@e2e.tedarikcim.test`) açar ve bitince siler; testler birbirine bağlı değildir, üç işçiyle paralel çalışır. Claude anahtarı verilmez, yapay zekâ kapalı haliyle denenir.
+
+## Özet
+
+| Konu | Sonuç |
+|---|---|
+| Uçtan uca testler | 37 test, 8 dosya. Üretim derlemesinde arka arkaya üç koşu: 37/37, 37/37, 37/37 (65–87 sn) |
+| Tarayıcı konsolu | Her testin sonunda denetlenir: hata, yakalanmamış istisna ve başarısız istek yok (tek gerekçeli istisna B4) |
+| Ekranlar | 47 adres × 3 genişlik (360, 768, 1280 px): yatay taşma, ekran dışına çıkan öğe, üst üste binme, küçük yazı, başlık sırası, küçük dokunma alanı ve axe (WCAG 2.1 AA) ihlali yok |
+| Bulgular | 6: orta 2, düşük 3, bilgi 1. Dördü kapatıldı, ikisi gerekçesiyle ertelendi |
+| Gerçek kişilerle deneme | Yapılmadı; kullanıcı yapmalı. Yönerge ve sonuç tablosu aşağıda |
+
+## Testler: beklenen ve gerçekleşen
+
+| Test | Beklenen | Gerçekleşen | Durum |
+|---|---|---|---|
+| **Kayıt → doğrulama → onay** (`kayit-dogrulama`) | Formla kayıt; onaysız giriş reddedilir; e-postadaki (Mailpit) bağlantıyla onay; firma ve vergi levhası (PDF) başvurusu; yönetici listeden açıp onaylar; başvuranda "Doğrulanmış" rozeti | Aynı | Geçti |
+| **Talep → üç teklif → karşılaştırma → kabul** (`teklif-kabul`) | Alıcı talebi formla açar; üç üretici ayrı oturumlarda aynı anda teklif verir; tablo toplam maliyete göre sıralı, "Teslim süresi" ile sıra değişir; en ucuz kabul edilir, anlaşma açılır, kapora %30 (12.600,00 ₺) | Aynı | Geçti |
+| **Anlaşma → kapora → numune → üretim → teslim → puan** (`siparis`) | Dekontlu kapora, kapora onayı, numune gönderme ve onayı, üretim, teslim ve onayı; iki taraf puanlar; yorum firma sayfasında görünür | Aynı | Geçti |
+| **İtiraz → yönetici kararı** (`itiraz`) | Boş gönderimde Türkçe alan hatası ve odak; itiraz açılır; karşı taraf yanıtlar; yönetici "Siparişi sürdür" der; sipariş önceki adıma döner, gerekçe taraflarda görünür | Aynı | Geçti |
+| Yetkisiz erişim (`yetkisiz-erisim`, 3 test) | Ziyaretçi korunan sayfadan girişe gider; yönetici olmayan beş yönetim sayfasında tablo görmez; taraf olmayan başkasının anlaşmasını, karşılaştırmasını, teklif düzenlemesini ve dekontunu açamaz | Aynı | Geçti |
+| Çift basma (2 test) | Kapora ve teklif düğmesine çift basınca tek kayıt | Tek kayıt | Geçti |
+| İki sekmede iki teklifi kabul | İkinci sekme pencerede anlaşılır hata alır; tek anlaşma | Aynı | Geçti |
+| İki sekmede aynı adım | İkinci sekmede "Sipariş siz bakarken değişti… Sayfayı yenileyin."; tek olay | Aynı | Geçti |
+| Süresi dolmuş oturumla form | "Oturumunuz kapanmış…" iletisi; yazılanlar yerinde | İlk denemede hata ekranı, yazılanlar kayboldu (B2) → düzeltildi | Geçti |
+| Uzun metin, emoji, Türkçe karakter, sayılar | Başlık 160 karakterde kesilir; adet `0`, `-5`, `99999999999`, `1,5`, `abc` için Türkçe alan hatası ve odak; emojili Türkçe başlık kaydolur; "iğne-iplik ışığı" araması "İĞNE-İPLİK ışığı" ilanını bulur; taşma yok | Aynı | Geçti |
+| Teklifte sıfır ve aşırı büyük fiyat, 0 gün | Üçü de alan hatası; teklif yazılmaz | Aynı | Geçti |
+| Yarıda kesilen gönderim (dekontlu kapora) | "Sunucuya ulaşılamadı…" iletisi; düğme açık; yeniden gönderince kaydolur | İlk denemede hata ekranı (B1) → düzeltildi | Geçti |
+| Çevrimdışı gönderim | Aynı ileti; yazılanlar durur; bağlantı gelince gönderilir | İlk denemede hata ekranı (B1) → düzeltildi | Geçti |
+| Yavaş bağlantı | Ölçüm aşağıda; 20 sn altında kullanılabilir | 0,6–1,3 sn | Geçti |
+| Claude anahtarı yok | İlan formunda "Yapay zekâ önerisi şu anda kapalı…"; öneri ucu 4xx döner, model çağrılmaz | Aynı | Geçti |
+| Supabase canlı bağlantısı kurulamaz | Sohbette "Canlı bağlantı kurulamadı…" uyarısı; mesaj yine gönderilir | Aynı | Geçti |
+| Klavye (3 test) | Yalnızca Tab, yazma ve Enter ile giriş; karşılaştırmada kabul düğmesine ulaşma, odak çerçevesi; Escape pencereyi kapatır ve odak düğmeye döner; seçenek grubu ok tuşuyla değişir; telefonda menü etkin sayfayı gösterir | Menü maddesi ilk denemede kaldı (B3) → düzeltildi | Geçti |
+| Ekran gezintisi (`ekranlar`, 15 test) | Dört rol ve ziyaretçi, 47 adres, üç genişlik | Sorun yok | Geçti |
+
+Claude API'nin hata, zaman aşımı ve iptal durumları uçtan uca değil, birim testlerinde taklit sağlayıcıyla denenir (`src/lib/ai/oneri.test.ts`); gerçek çağrı yapılmaz.
+
+### Supabase sunucudan erişilemezken
+
+Uygulamanın kopyası, kapalı bir porta bakan Supabase adresiyle açılıp el ile denendi (asıl veritabanı kapatılmadı):
+
+| Sayfa | Görülen |
+|---|---|
+| `/` | Tanıtım sayfası açılır |
+| `/akis`, `/stok`, `/firma/…` | "… yüklenemedi" başlığı, "Bağlantınızı denetleyip yeniden deneyin…" ve "Yeniden dene" |
+| `/profil` | Giriş sayfasına yönlenir |
+| Giriş formu | "İşlem tamamlanamadı. Biraz sonra yeniden deneyin." |
+
+Yakalanmamış istisna olmadı; teknik ayrıntı gösterilmedi.
+
+## Yavaş bağlantı
+
+Chromium'da 400 ms gecikme, 500 kbit/sn indirme, 250 kbit/sn yükleme (yavaş 3G'ye yakın). Süre, adrese gidişten sayfanın birincil öğesinin görünmesine ve sayfa betiklerinin yüklenmesine kadardır. Üretim derlemesi, üç koşunun aralığı:
+
+| Sayfa | Kullanılabilir olma süresi | Yükleniyor hali |
+|---|---|---|
+| `/akis` | 0,8–1,3 sn | İskelet göründü |
+| `/gonderi/yeni` | 1,2–1,3 sn | İskelet göründü |
+| `/anlasmalar` | 0,6–1,0 sn | İskelet göründü |
+
+## Bulgular
+
+| No | Önem | Bulgu | Durum |
+|---|---|---|---|
+| B1 | Orta | Gönderim isteği koparsa ya da cihaz çevrimdışıysa form hata ekranına ("Bu sayfa yüklenemedi") düşüyor, yazılanlar kayboluyordu | **Kapatıldı.** `IslemFormu` ağ hatasını yakalar, "Sunucuya ulaşılamadı. Bağlantınızı denetleyip yeniden gönderin; yazdıklarınız duruyor." der. Betiksiz gönderim yine doğrudan sunucu işlemine gider |
+| B2 | Orta | Oturumu düşmüş kullanıcının form gönderimi `proxy` tarafından girişe yönlendiriliyor, istemci "beklenmeyen yanıt" hatasıyla hata ekranına düşüyordu | **Kapatıldı.** Sunucu işlemi isteği (`next-action` başlıklı POST) yönlendirilmez; işlem oturumu kendisi denetleyip "Oturumunuz kapanmış…" döner. Birim testi: `src/proxy.test.ts` |
+| B3 | Düşük | Telefonda menüde etkin sayfa sağda kalınca görünmüyordu (Faz 13 kalanı) | **Kapatıldı.** Etkin bağlantı, yalnızca menü kaydırılarak görünür alana getirilir |
+| B4 | Düşük | Girişten ya da kayıttan hemen sonra Next.js, eski sayfanın rota ağacıyla `/akis` parçasını ön yüklemek ister; sunucu önbellekte bulamadığı parçaya 404 döner ve tarayıcı konsola "Failed to load resource … 404" yazar | **Ertelendi, gerekçeli.** Next.js 16'nın parça önbelleğinin tasarımıdır (`app-page-runtime`: "Cache miss … Respond with a 404"); istemci olağan isteğe geçer, kullanıcı bir şey görmez. Test düzeneği yalnızca ön yükleme başlıklı (`next-router-segment-prefetch`, `next-router-prefetch`) isteğin 404'ünü ve eşleşen tek konsol satırını ayırır; başka her 404 hata sayılır. Next.js yükseltmesinde yeniden bakılmalı |
+| B5 | Düşük | Karşılaştırmadaki düğmelerin ekran okuyucu adı "Kabul et : Firma" biçimindedir (iki noktadan önce boşluk) | **Ertelendi, gerekçeli.** Okunuş anlaşılır; görünen metin değişmez |
+| B6 | Bilgi | Altı kat tekrarlı yük denemesinde (dört işçi, her testte üç-dört tarayıcı oturumu) tek `next start` süreci yavaşladı: ön yüklemeler 15 sn'ye, giriş 17 sn'ye çıktı, iki test zaman aşımına uğradı | **Ertelendi.** Tek süreçli yerel sunucunun sınırıdır; yerel işçi sayısı 3'e indirildi. Canlıda (Vercel) yük ölçümü Faz 16'ya önerilir |
+
+Test yazarken çıkan ve uygulamayla ilgisi olmayan sorunlar (aynı milisaniyede üretilen firma adının çakışması, `test.use` seçeneğinin dizi biçimi) testlerde düzeltildi.
+
+## Ekran halleri
+
+"Boş" hali yeni açılan, kaydı olmayan hesaplarla; "yükleniyor" hali yavaş bağlantı testinde ve ekran gezintisinde (iskelet beklenir); "hata" hali Supabase'e ulaşılamayan kopyada görüldü. Her liste ve ayrıntı sayfasının kendi `error.tsx` ya da ortak hata bileşeni vardır.
+
+| Ekran | Boş | Yükleniyor | Hata |
+|---|---|---|---|
+| Akış, ilanlarım, size uygun | ✓ | ✓ | ✓ |
+| Stok kataloğu, ürünlerim | ✓ | ✓ | ✓ |
+| İlan ayrıntısı, teklif karşılaştırma | ✓ ("Henüz teklif gelmedi") | ✓ | ✓ |
+| Tekliflerim | ✓ | ✓ | ✓ |
+| Anlaşmalarım, sipariş ekranı | ✓ | ✓ | ✓ |
+| Mesajlar, sohbet | ✓ | ✓ | ✓ (canlı bağlantı kopuk uyarısı) |
+| Bildirimler | ✓ | ✓ | ✓ |
+| Firma sayfası | ✓ (puan yok) | ✓ | ✓ |
+| Üretici bul | ✓ | ✓ | ✓ |
+| Yönetim listeleri | ✓ | ✓ | ✓ |
+| Profil, doğrulama | ✓ (firma yok, başvuru yok) | ✓ | Giriş yönlendirmesi |
+
+## Tasarım ve erişilebilirlik denetimi
+
+Her adres üç genişlikte otomatik denetlenir (`e2e/ekranlar.spec.ts`). Denetleyicinin gerçekten yakaladığı, sayfaya bilerek geniş öğe, 11 px yazı, h1'den h4'e atlayan başlık, 20 px yüksekliğinde düğme, alt metinsiz görsel ve etiketsiz alan eklenerek sınandı; altısını da buldu.
+
+| Kural | Denetim | Sonuç |
+|---|---|---|
+| 360 px'te yatay kaydırma yok | Belge genişliği ve ekran dışına taşan öğe | Yok |
+| Üst üste binme | Üst menü ile sayfa başlığı | Yok |
+| Yazı en az `text-sm` (14 px) | Metin taşıyan her görünür öğe | Yok |
+| Sayfa başına tek `h1`, düzey atlanmaz | Bütün başlıklar | Uygun |
+| Dokunma alanı (360 px) | Düğme ve alanların yüksekliği | 40 px altı yok |
+| Kontrast, etiket, rol, ad | axe-core, WCAG 2.1 A ve AA | İhlal yok |
+| Renk kodu ve keyfi boşluk | Faz 13'teki kod taraması; bu fazda yeni renk ya da boşluk değeri eklenmedi | Uygun |
+
+Görsel olarak da 360 px'te karşılaştırma, akış ve sipariş ekranlarına bakıldı; taşma ya da binme yok.
+
+**Ekran okuyucu:** Gerçek ekran okuyucuyla (VoiceOver, NVDA) denenmedi. Yerine erişilebilirlik ağacı denetlendi: testler öğeleri yalnızca rol ve erişilebilir adla bulur (ör. `radiogroup "Kalite"`, `list "Sipariş adımları"`, `alertdialog "Teklif kabul edilsin mi?"`), axe ihlali yoktur. Gerçek ekran okuyucu denemesi kullanıcı yapmalıdır.
+
+## Gerçek kişilerle kullanılabilirlik denemesi (kullanıcı yapmalı)
+
+Projeyi bilmeyen en az iki kişiyle yapılır; dış kişi gerektirdiği için bu oturumda yapılamadı.
+
+**Hazırlık:** `npm run db:sifirla`, `npm run dev`. Bir kişiye `demo.alici`, diğerine `demo.uretici` hesabı verilir (parola `supabase/seed.sql` başında). Telefon ya da tarayıcıda 360 px.
+
+**Görevler (yardım edilmez, sesli düşünmeleri istenir):**
+
+1. Alıcı: "500 adet logolu bez çanta yaptırmak istiyorsunuz. İlan açın."
+2. Üretici: "Akışta bu talebi bulun ve teklif verin: birim fiyat 42 ₺, 20 günde teslim, numune yok."
+3. Alıcı: "Gelen teklifleri karşılaştırın ve uygun olanı kabul edin."
+
+**Kaydedilecekler:** göreve başlayıp bitirme süresi, yardım istenen ya da takılınan her an (bulgu olarak), yanlış basılan yer, görevin sonunda "Zor muydu?" sorusuna 1–5 puan.
+
+| Kişi | Görev | Süre | Tamamladı mı | Takıldığı yer | Puan |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+
+Takılınan her nokta yukarıdaki bulgu tablosuna eklenir.

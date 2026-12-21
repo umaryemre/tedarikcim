@@ -33,6 +33,8 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 | `server-only` | 0.0.1 | Yönetim anahtarı kullanan dosya istemci koduna girerse derlemeyi durdurur |
 | `supabase` (komut satırı) | 3.6.0 | Yerel veritabanı, geçişler ve tür üretimi |
 | `eslint` | 10.17.0 | Kod hatalarını ve kötü kalıpları denetler |
+| `@playwright/test` | 1.66.1 | Uçtan uca testler: gerçek tarayıcıda (Chromium) birden çok oturum, ağ kesme, çevrimdışı ve yavaş bağlantı benzetimi; Faz 14 |
+| `@axe-core/playwright` | 4.14.1 | Uçtan uca testlerde her ekranın WCAG 2.1 AA denetimi (kontrast, etiket, rol); Faz 14 |
 | `eslint-config-next` | 16.5.1 | Next.js, React ve erişilebilirlik kuralları; `next` ile aynı sürümde tutulur |
 | `@types/node` | 24.19.5 | Node.js tür tanımları |
 | `@types/react` | 19.3.3 | React tür tanımları |
@@ -40,11 +42,7 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 
 ## Eklenecek paketler
 
-Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sürümdür; kurulan kesin sürüm kurulum sırasında üstteki tabloya taşınır.
-
-| Paket | Güncel sürüm | Ne zaman | Neden |
-|---|---|---|---|
-| `@playwright/test` | 1.66.0 | Faz 14 | Kritik akışların gerçek tarayıcıda uçtan uca testi |
+Planlanan paketlerin hepsi kuruldu (son olarak Playwright, Faz 14).
 
 ## Hizmetler
 
@@ -62,6 +60,7 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 - **TypeScript 5.9.3:** npm'de 7.0.2 yayında. Proje, iskeletin kurduğu 5 ana sürümünde kalır; ana sürüm yükseltmesi ayrı bir iş olarak, lint ve build denenerek yapılır.
 - **Next.js 16.5.1, Tailwind CSS 4.3.5, ESLint 10.17.0:** küçük sürüm yükseltmesi Faz 1'de yapıldı; lint, test ve build geçti.
 - **`@types/node` 24:** çalışma ortamı Node 24 olduğu için 20'den yükseltildi.
+- **Playwright yalnızca Chromium ile çalışır:** proje tek tarayıcıda denetlenir; Firefox ve WebKit indirme ve CI süresini üçe katlardı. Tarayıcı `npx playwright install chromium` ile ayrıca kurulur, depoya girmez.
 - **Lighthouse 13.9.1 projeye eklenmedi:** yalnızca ölçüm yapılırken `npm install --no-save` ile kurulur; bağımlılık listesini ve CI süresini büyütmez.
 - **shadcn/ui paket değildir:** bileşen kodu `src/components/ui/` altına kopyalanır. Yeni bileşen `npx shadcn@latest add <ad>` ile eklenir; ayarları `components.json` içindedir.
 - **Supabase'in deneysel yeni yerel yığını** (`SUPABASE_EXPERIMENTAL_STACK_ENABLED`) kullanılmadı; kararlı yığınla devam edilir.
