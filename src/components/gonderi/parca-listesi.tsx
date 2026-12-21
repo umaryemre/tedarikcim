@@ -2,15 +2,26 @@
 
 import { useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { OneriRozeti } from "@/components/ai/oneri-kutusu";
+import { ParcaOnerisiKutusu, type OnerilenParca } from "@/components/ai/parca-onerisi";
 import { MetinAlani, UzunMetinAlani } from "@/components/ortak/alan";
 import { Button } from "@/components/ui/button";
 import { EN_COK_PARCA } from "@/lib/gonderi/kurallar";
 
 export type Parca = { id: string; ad: string; aciklama: string | null; adet: number };
 
+type Satir = { anahtar: string; oneri?: boolean; parca?: Omit<Parca, "id"> & { id?: string } };
+
 /** Üretim talebinin isteğe bağlı parça listesi. */
-export function ParcaListesi({ mevcut = [] }: { mevcut?: readonly Parca[] }) {
-  const [satirlar, setSatirlar] = useState<{ anahtar: string; parca?: Parca }[]>(() =>
+export function ParcaListesi({
+  mevcut = [],
+  ai,
+}: {
+  mevcut?: readonly Parca[];
+  /** Verilirse parça önerisi alınabilir. */
+  ai?: { kalan: number | null; kalanDegisti: (kalan: number) => void };
+}) {
+  const [satirlar, setSatirlar] = useState<Satir[]>(() =>
     mevcut.map((parca) => ({ anahtar: parca.id, parca })),
   );
   const sayac = useRef(0);
@@ -21,18 +32,32 @@ export function ParcaListesi({ mevcut = [] }: { mevcut?: readonly Parca[] }) {
     setSatirlar((onceki) => [...onceki, { anahtar }]);
   }
 
+  function onerileriEkle(parcalar: OnerilenParca[]) {
+    const sigan = parcalar.slice(0, EN_COK_PARCA - satirlar.length);
+    const yeniler = sigan.map((parca) => {
+      sayac.current += 1;
+      return { anahtar: `yeni-${sayac.current}`, oneri: true, parca };
+    });
+    setSatirlar((onceki) => [...onceki, ...yeniler]);
+    return sigan.length;
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground">
         Ürün birden fazla parçadan oluşuyorsa parçaları yazın; üreticiler her parçayı ayrı görür.
         Gerekmiyorsa boş bırakın.
       </p>
+      {ai && <ParcaOnerisiKutusu {...ai} ekle={onerileriEkle} />}
       {satirlar.length > 0 && (
         <ol className="flex flex-col gap-4">
-          {satirlar.map(({ anahtar, parca }, sira) => (
+          {satirlar.map(({ anahtar, oneri, parca }, sira) => (
             <li key={anahtar} className="flex flex-col gap-4 rounded-md border p-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-semibold">{sira + 1}. parça</h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-semibold">{sira + 1}. parça</h3>
+                  {oneri && <OneriRozeti />}
+                </div>
                 <Button
                   type="button"
                   variant="ghost"

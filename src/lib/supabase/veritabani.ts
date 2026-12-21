@@ -5,7 +5,27 @@ export type Database = {
   
   "public": {
           Tables: {
-            "anlasma_olaylari": {
+            "ai_kullanimi": {
+                  Row: {
+                    "cikti_token": number,"durum": string,"girdi_token": number,"id": string,"islem": string,"kullanici_id": string,"model": string,"olusturulma": string,"onbellek_token": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cikti_token"?: number,"durum"?: string,"girdi_token"?: number,"id"?: string,"islem": string,"kullanici_id": string,"model": string,"olusturulma"?: string,"onbellek_token"?: number
+                  }
+                  Update: {
+                    "cikti_token"?: number,"durum"?: string,"girdi_token"?: number,"id"?: string,"islem"?: string,"kullanici_id"?: string,"model"?: string,"olusturulma"?: string,"onbellek_token"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_kullanimi_kullanici_id_fkey"
+      columns: ["kullanici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"anlasma_olaylari": {
                   Row: {
                     "aciklama": string | null,"anlasma_id": string,"id": string,"olusturulma": string,"onceki_durum": Database["public"]['Enums']["anlasma_durumu"] | null,"yapan_id": string | null,"yeni_durum": Database["public"]['Enums']["anlasma_durumu"]
                   }
@@ -633,7 +653,13 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "anlasilan_kapsamlar":
+            "ai_hakki_al":
+{ Args: { "p_islem": string,"p_kota": number,"p_kullanici_id": string,"p_model": string }; Returns: string
+                           },
+"ai_kullanilan_hak":
+{ Args: { "p_kullanici_id": string }; Returns: number
+                           },
+"anlasilan_kapsamlar":
 { Args: { "p_gonderi_id": string }; Returns: string[]
                            },
 "anlasma_gecir":

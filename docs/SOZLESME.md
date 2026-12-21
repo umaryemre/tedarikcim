@@ -81,7 +81,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `ilan_sikayetleri` | İlan şikâyeti: neden, açıklama, durum, karar gerekçesi | 10 |
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı: yapan, işlem, ilgili kayıt, gerekçe | 2, 10 |
 | `hiz_sinirlari` | Giriş, kayıt, parola, başvuru, ilan, mesaj ve benzeri deneme sayaçları (özetlenmiş anahtar) | 3 |
-| `ai_kullanimi` | Kota ve maliyet takibi | 11 |
+| `ai_kullanimi` | Öneri isteği: işlem (`talep`, `parca`), model, durum (`basladi`, `tamam`, `hata`, `iptal`), token sayıları; metin saklanmaz | 11 |
 
 Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 
@@ -244,6 +244,17 @@ Puan:
 - Yazma yapan sunucu işlemi `oturumOku()` değil `islemOturumu()` çağırır; askıda hata fırlatır, `hatayiYaz()` bunu kullanıcıya anlatan iletiye çevirir.
 - Askıdaki hesabın ilanları ve ürünleri `sahip_askida` sütunuyla gizlenir; teklifi kabul edilemez (`TK006`). Yönetici hesabı askıya alınamaz.
 - Yönetim listeleri `YonetimTablosu` ve `ListeGezinme` bileşenlerini kullanır; karar, satırın ayrıntı sayfasında verilir. Yeni sayfa `YONETIM_MENUSU` listesine eklenir ve yöneticiliği kendisi denetler; `src/app/yonetim/erisim.test.tsx` klasördeki her sayfayı sınar.
+
+## Yapay zekâ (Faz 11)
+
+- Öneri uçları `POST /api/ai/talep` ve `POST /api/ai/parca`; yalnızca alıcıya açıktır. Yeni uç `oneriYaniti(gorev, istek)` ile yazılır: oturum, rol, Zod, anahtar, hız sınırı (`ai`, 10 dakikada 10), günlük kota, sonra akış.
+- İş, `Gorev` nesnesidir (`src/lib/ai/gorevler.ts`): sabit talimat, çıktı şeması, denetim ve ilerleme satırları. Uymayan yanıt bir kez yeniden istenir. Süre sınırı 45 saniyedir.
+- Yanıt satır satır JSON'dur (`olaySemasi`): `ilerleme` (yalnızca tamamlanmış satırlar), `sonuc` (veri ve kalan hak), `hata`. Akıştan önceki ret `{ hata, kotaDoldu? }` ve uygun durum koduyla döner.
+- Kullanıcı metni modele `kisiselVeriyiGizle()` ve `veriAlani()` işlevlerinden geçerek gider; sistem talimatına hiçbir zaman eklenmez. Modele araç verilmez.
+- **Metinden çıkarılan değer, metne dayandığı denetlenmeden kullanıcıya gösterilmez** (`metindeGeciyor`, `alintiVar`); dayanmıyorsa boş bırakılır.
+- Yapay zekâ veritabanına öneri yazmaz. Öneri forma aktarılır, kayıt kullanıcının "İlanı yayınla" demesiyle `gonderi_ac()` üzerinden yapılır. Parçanın malzemesi ve üretim yöntemi `gonderi_parcalari.aciklama` içinde `Malzeme:` ve `Üretim yöntemi:` satırlarıdır.
+- Günlük hak `AI_GUNLUK_KOTA` (varsayılan 20), Türkiye saatiyle gece yarısı yenilenir. İptal ve token harcayan hata sayılır; servise hiç ulaşamayan istek sayılmaz.
+- `ANTHROPIC_API_KEY` yoksa özellik kapalı görünür, form elle çalışır. `AI_SAGLAYICI=sahte` internete çıkmayan deneme sağlayıcısını açar; yayında yok sayılır.
 
 ## Örnek veri ve deneme hesapları
 

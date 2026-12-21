@@ -28,6 +28,7 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 | `@supabase/supabase-js` | 2.120.0 | Veritabanı, kimlik ve dosya için tek istemci; yetki testleri ve uygulama kullanır |
 | `@supabase/ssr` | 0.12.7 | Oturumun Next.js sunucusunda çerezle okunması ve yenilenmesi |
 | `zod` | 4.6.7 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
+| `@anthropic-ai/sdk` | 1.23.0 | Claude API'nin resmî istemcisi: akış, yeniden deneme, hata türleri ve şemalı çıktı; yalnızca sunucuda |
 | `server-only` | 0.0.1 | Yönetim anahtarı kullanan dosya istemci koduna girerse derlemeyi durdurur |
 | `supabase` (komut satırı) | 3.6.0 | Yerel veritabanı, geçişler ve tür üretimi |
 | `eslint` | 10.17.0 | Kod hatalarını ve kötü kalıpları denetler |
@@ -42,7 +43,6 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 
 | Paket | Güncel sürüm | Ne zaman | Neden |
 |---|---|---|---|
-| `@anthropic-ai/sdk` | 1.20.0 | Faz 11 | Claude API'nin resmî istemcisi |
 | `@playwright/test` | 1.66.0 | Faz 14 | Kritik akışların gerçek tarayıcıda uçtan uca testi |
 
 ## Hizmetler
@@ -52,7 +52,7 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 | GitHub | Kaynak kod, dallar, birleştirme istekleri | Faz 0 (kullanılıyor) | Sürüm geçmişi ve inceleme tek yerde |
 | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1–2 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
 | `pg_cron` (Postgres eklentisi, 1.6.4) | Süresi dolan puanları açan zamanlanmış iş | Faz 9 (kullanılıyor) | Supabase ile gelir; ayrı bir zamanlayıcı servis gerektirmez |
-| Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
+| Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 (kod hazır, anahtar bekliyor) | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
 | Vercel | Canlı yayın, alan adı, SSL | Faz 16 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
 
 ## Sürüm kararları
