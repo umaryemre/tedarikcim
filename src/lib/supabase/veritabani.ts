@@ -155,6 +155,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"gonderi_gorselleri": {
+                  Row: {
+                    "gonderi_id": string,"id": string,"olusturulma": string,"sira": number,"yol": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "gonderi_id": string,"id"?: string,"olusturulma"?: string,"sira": number,"yol": string
+                  }
+                  Update: {
+                    "gonderi_id"?: string,"id"?: string,"olusturulma"?: string,"sira"?: number,"yol"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gonderi_gorselleri_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"gonderi_parcalari": {
                   Row: {
                     "aciklama": string | null,"ad": string,"adet": number,"gonderi_id": string,"id": string,"olusturulma": string,"sira": number
@@ -177,9 +197,25 @@ isOneToOne: false
                   ]
                 },"gonderiler": {
                   Row: {
-                    "aciklama": string,"adet": number,"baslik": string,"butce_kurus": number | null,"durum": Database["public"]['Enums']["gonderi_durumu"],"gorunurluk": Database["public"]['Enums']["gorunurluk"],"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"sehir": string,"son_tarih": string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
+                    "aciklama": string,"adet": number,"baslik": string,"butce_kurus": number | null,"durum": Database["public"]['Enums']["gonderi_durumu"],"gorunurluk": Database["public"]['Enums']["gorunurluk"],"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"sehir": string,"son_tarih": string | null,"tur": Database["public"]['Enums']["gonderi_turu"],"firma": {
+              "aciklama": string | null,
+"ad": string,
+"dogrulandi": boolean,
+"dogrulanma": string | null,
+"guncellenme": string,
+"id": string,
+"ilce": string | null,
+"kapora_orani": number,
+"olusturulma": string,
+"puan_ortalamasi": number,
+"puan_sayisi": number,
+"sahip_id": string,
+"sehir": string,
+"tamamlanan_is_sayisi": number,
+"yetenekler": (string)[]
+            } | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "firma"
                   Insert: {
                     "aciklama"?: string,"adet": number,"baslik": string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"sehir": string,"son_tarih"?: string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
                   }
@@ -497,6 +533,20 @@ isOneToOne: false
           Functions: {
             "dogrulanmis_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"firma":
+{ Args: { "": Database["public"]['Tables']["gonderiler"]['Row'] }; Returns: { error: true } & "the function public.firma with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
+                          SetofOptions: {
+        from: "gonderiler"
+        to: "firmalar"
+        isOneToOne: true
+        isSetofReturn: true
+      } },
+"gonderi_ac":
+{ Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorseller"?: (string)[],"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_tur": Database["public"]['Enums']["gonderi_turu"] }; Returns: string
+                           },
+"gonderi_duzenle":
+{ Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_id": string,"p_kalan_gorseller"?: (string)[],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_yeni_gorseller"?: (string)[] }; Returns: (string)[]
                            },
 "hiz_siniri_dene":
 { Args: { "p_anahtar": string,"p_saniye": number,"p_sinir": number }; Returns: boolean

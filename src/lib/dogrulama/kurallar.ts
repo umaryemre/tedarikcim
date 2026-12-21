@@ -44,7 +44,7 @@ export function dosyaTuruBul(baytlar: Uint8Array): DosyaTuru | null {
 
 export type Imlec = { zaman: string; id: string };
 
-const IMLEC = /^(\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:\d{2}))_([0-9a-f-]{36})$/;
+const IMLEC = /^(\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:\d{2}))_([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
 
 /** Sayfalama imleci: son satırın zamanı ve kimliği. */
 export function imlecYaz({ zaman, id }: Imlec): string {
@@ -53,5 +53,5 @@ export function imlecYaz({ zaman, id }: Imlec): string {
 
 export function imlecOku(deger: unknown): Imlec | null {
   const eslesme = typeof deger === "string" ? IMLEC.exec(deger) : null;
-  return eslesme ? { zaman: eslesme[1], id: eslesme[2] } : null;
+  return eslesme && !Number.isNaN(Date.parse(eslesme[1])) ? { zaman: eslesme[1], id: eslesme[2] } : null;
 }
