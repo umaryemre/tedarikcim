@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ANLASMA_DURUMU_ETIKETI } from "@/lib/etiketler";
 import {
   adimlar,
+  durulanDurum,
   eylemDurumu,
   EYLEMLER,
   GECISLER,
@@ -141,6 +142,15 @@ describe("adım çubuğu", () => {
     ]);
     expect(haller({ durum: "iptal", numune: false, durulan: "anlasildi" })[1]).toBe("durdu");
   });
+});
+
+it("durulan adım itiraz kararından sonra da bulunur", () => {
+  const itiraz = { onceki_durum: "uretimde", yeni_durum: "itirazda" } as const;
+  const once = { onceki_durum: "kapora_onaylandi", yeni_durum: "uretimde" } as const;
+  expect(durulanDurum([itiraz, once])).toBe("uretimde");
+  expect(durulanDurum([{ onceki_durum: "itirazda", yeni_durum: "iptal" }, itiraz, once])).toBe("uretimde");
+  expect(durulanDurum([{ onceki_durum: "anlasildi", yeni_durum: "iptal" }])).toBe("anlasildi");
+  expect(durulanDurum([once])).toBeNull();
 });
 
 it("kapora kaydının sonucu", () => {

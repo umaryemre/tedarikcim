@@ -138,6 +138,20 @@ export type AdimHali = "tamam" | "simdi" | "sonra" | "durdu";
 export type Adim = { durum: AnaDurum; hal: AdimHali };
 
 /**
+ * İptal ya da itirazdan önce varılmış son adım; olaylar yeniden eskiye verilir.
+ * İtiraz kararıyla gelen iptalde, itirazın açıldığı adım döner.
+ */
+export function durulanDurum(
+  olaylar: readonly { onceki_durum: AnlasmaDurumu | null; yeni_durum: AnlasmaDurumu }[],
+): AnlasmaDurumu | null {
+  const duran = olaylar.find(
+    ({ onceki_durum, yeni_durum }) =>
+      (yeni_durum === "iptal" || yeni_durum === "itirazda") && onceki_durum !== "itirazda",
+  );
+  return duran?.onceki_durum ?? null;
+}
+
+/**
  * Siparişin adımları. Bir duruma varılınca o adım tamamdır; ondan sonraki, "şimdi"
  * yapılacak adımdır. İptal ve itirazda `durulan`, siparişin durduğu son durumdur.
  */

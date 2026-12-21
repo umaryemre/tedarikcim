@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { FirmaBaglantisi } from "@/components/ortak/firma-baglantisi";
 import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { FiyatHesaplayici } from "@/components/stok/fiyat-hesaplayici";
@@ -59,7 +60,13 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         <h1 className="text-2xl font-semibold text-balance wrap-anywhere">{ad}</h1>
         <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <span className="wrap-anywhere">
-            {firma ? `${firma.ad}, ${firma.sehir}` : "Firma bilgisi eklenmemiş"}
+            {firma ? (
+              <>
+                <FirmaBaglantisi firma={firma} />, {firma.sehir}
+              </>
+            ) : (
+              "Firma bilgisi eklenmemiş"
+            )}
           </span>
           {firma?.dogrulandi && <DogrulanmisRozeti />}
         </div>

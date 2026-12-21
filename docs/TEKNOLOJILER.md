@@ -51,6 +51,7 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 |---|---|---|---|
 | GitHub | Kaynak kod, dallar, birleştirme istekleri | Faz 0 (kullanılıyor) | Sürüm geçmişi ve inceleme tek yerde |
 | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1–2 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
+| `pg_cron` (Postgres eklentisi, 1.6.4) | Süresi dolan puanları açan zamanlanmış iş | Faz 9 (kullanılıyor) | Supabase ile gelir; ayrı bir zamanlayıcı servis gerektirmez |
 | Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
 | Vercel | Canlı yayın, alan adı, SSL | Faz 16 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
 

@@ -4,7 +4,7 @@ import { EN_COK_OLAY, type AnlasmaAyrintisi } from "@/lib/anlasma/liste";
 import { olayAdi } from "@/lib/anlasma/metin";
 import { zamanYaz } from "@/lib/bicim";
 
-function yapan(anlasma: AnlasmaAyrintisi, yapanId: string | null, ben: Taraf): string {
+function yapan(anlasma: AnlasmaAyrintisi, yapanId: string | null, ben: Taraf | null): string {
   const taraf: Taraf | null =
     yapanId === anlasma.alici_id ? "alici" : yapanId === anlasma.saglayici_id ? "saglayici" : null;
   if (!taraf) return "Yönetici";
@@ -12,8 +12,8 @@ function yapan(anlasma: AnlasmaAyrintisi, yapanId: string | null, ben: Taraf): s
   return taraf === "alici" ? anlasma.alici_ad : anlasma.saglayici_ad;
 }
 
-/** Kim, ne zaman, hangi adımı yaptı; en yeni üstte. */
-export function ZamanCizelgesi({ anlasma, ben }: { anlasma: AnlasmaAyrintisi; ben: Taraf }) {
+/** Kim, ne zaman, hangi adımı yaptı; en yeni üstte. Yönetici ekranında `ben` null olur. */
+export function ZamanCizelgesi({ anlasma, ben }: { anlasma: AnlasmaAyrintisi; ben: Taraf | null }) {
   return (
     <Bolum baslik="Zaman çizelgesi">
       <ol className="flex flex-col divide-y">

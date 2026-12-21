@@ -1,4 +1,4 @@
-import { Circle, CircleCheck, CircleDot, CirclePause } from "lucide-react";
+import { Circle, CircleCheck, CircleDot, CirclePause, TriangleAlert } from "lucide-react";
 import { cn } from "cn";
 import type { Adim, AdimHali } from "@/lib/anlasma/kurallar";
 import { adimAdi, type MetinBaglami } from "@/lib/anlasma/metin";
@@ -10,21 +10,32 @@ const GORUNUM = {
   durdu: { simge: CirclePause, cizgi: "border-warning", renk: "text-warning", metin: "Durdu" },
 } satisfies Record<AdimHali, unknown>;
 
+const ITIRAZ_GORUNUMU = {
+  simge: TriangleAlert,
+  cizgi: "border-destructive",
+  renk: "text-destructive",
+  metin: "İtirazda: sipariş durdu",
+};
+
 /** Siparişin adımları: telefonda dikey, geniş ekranda yatay. Tek adım çubuğu budur. */
 export function AdimCubugu({
   adimlar,
   tur,
   kimde,
+  itirazda = false,
 }: {
   adimlar: readonly Adim[];
   tur: MetinBaglami["tur"];
   /** Şimdiki adımın yanında yazar: "sıra sizde". */
   kimde?: string;
+  /** Sipariş itiraz yüzünden mi durdu? Durduğu adım ayrıca işaretlenir. */
+  itirazda?: boolean;
 }) {
   return (
     <ol aria-label="Sipariş adımları" className="flex flex-col lg:flex-row lg:gap-2">
       {adimlar.map(({ durum, hal }) => {
-        const { simge: Simge, cizgi, renk, metin } = GORUNUM[hal];
+        const { simge: Simge, cizgi, renk, metin } =
+          hal === "durdu" && itirazda ? ITIRAZ_GORUNUMU : GORUNUM[hal];
         return (
           <li
             key={durum}
@@ -36,7 +47,7 @@ export function AdimCubugu({
           >
             <Simge aria-hidden className={cn("mt-0.5 size-5 shrink-0 lg:mt-0", renk)} />
             <span className="flex min-w-0 flex-col">
-              <span className={cn("lg:text-sm", hal === "simdi" && "font-semibold")}>
+              <span className={cn("lg:text-sm", (hal === "simdi" || hal === "durdu") && "font-semibold")}>
                 {adimAdi(durum, tur)}
               </span>
               <span className={cn("text-sm", renk)}>

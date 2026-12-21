@@ -1,6 +1,6 @@
 import { ANLASMA_DURUMU_ETIKETI } from "@/lib/etiketler";
 
-/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql. */
+/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql ve …_puan_itiraz.sql. */
 const METINLER: Record<string, string> = {
   yeni_teklif: "Yeni teklif geldi",
   teklif_kabul: "Teklifiniz kabul edildi",
@@ -9,6 +9,10 @@ const METINLER: Record<string, string> = {
   kapora_ulasmadi: "Kaporanın ulaşmadığı bildirildi",
   numune_duzeltme: "Numunede düzeltme istendi",
   itirazda: "Siparişe itiraz açıldı",
+  itiraz_yaniti: "İtirazınıza yanıt geldi",
+  itiraz_surdur: "İtiraz karara bağlandı: sipariş sürüyor",
+  itiraz_iptal: "İtiraz karara bağlandı: anlaşma iptal edildi",
+  itiraz_tamamlandi: "İtiraz karara bağlandı: sipariş tamamlandı sayıldı",
   tamamlandi: "Sipariş tamamlandı",
   iptal: "Anlaşma iptal edildi",
 };
@@ -27,6 +31,8 @@ export function bildirimAyrintisi(tur: string, govde: string | null): string | n
   if (!govde) return null;
   if (tur === "yeni_mesaj" || tur === "yeni_teklif") return `Gönderen: ${govde}`;
   if (tur === "teklif_ret") return `Ret nedeni: ${govde}`;
+  if (tur === "itiraz_yaniti") return `Yanıt: ${govde}`;
+  if (tur.startsWith("itiraz_")) return `Karar gerekçesi: ${govde}`;
   return `Açıklama: ${govde}`;
 }
 

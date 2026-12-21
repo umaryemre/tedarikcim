@@ -23,7 +23,6 @@ export async function sohbetListesi(
       `id, baslik, parca_ad, anlasma_id, alici_id, alici_ad, saglayici_ad, son_mesaj_zamani,
        son:mesajlar(gonderen_id, icerik), okunmamis:mesajlar(count)`,
     )
-    // Yönetici bütün sohbetleri okuyabilir; liste yine yalnızca kendisininkidir.
     .or(`alici_id.eq.${kullaniciId},saglayici_id.eq.${kullaniciId}`)
     .not("son_mesaj_zamani", "is", null)
     .order("olusturulma", { referencedTable: "son", ascending: false })

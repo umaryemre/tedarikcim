@@ -63,7 +63,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 |---|---|---|
 | `profiller` | Kullanıcı adı ve iletişim bilgisi (`auth.users` ile bire bir) | 2 |
 | `kullanici_rolleri` | Kullanıcı–rol eşleşmesi | 2 |
-| `firmalar` | Firma adı, vergi numarası, şehir, yetenekler, kapora oranı, doğrulanma durumu | 2 |
+| `firmalar` | Firma adı, şehir, yetenekler, kapora oranı, doğrulanma durumu; puan ortalamaları, puan ve tamamlanan iş sayısı | 2, 9 |
 | `dogrulama_basvurulari` | Vergi levhası, durum, ret gerekçesi | 2 |
 | `kategoriler` | Ürün kategorileri | 2 |
 | `gonderiler` | Üç türde ilan, görünürlük, adet, durum | 2 |
@@ -76,8 +76,8 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
 | `sohbetler`, `mesajlar` | Teklif başına tek sohbet (kabulde anlaşmaya bağlanır), başlık ve taraf adlarının kopyası, son mesaj zamanı; mesajlar | 2, 8 |
 | `bildirimler` | Uygulama içi bildirim: tür, ilgili kaydın adı, ayrıntı, bağlantı, okundu | 2, 8 |
-| `puanlar` | Karşılıklı değerlendirme | 2 |
-| `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 2 |
+| `puanlar` | Karşılıklı değerlendirme: ölçütler, ortalaması, yorum, açılıp açılmadığı | 2, 9 |
+| `itirazlar` | Neden, açıklama, yanıt, ekler, karar sonucu ve gerekçesi | 2, 9 |
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
 | `hiz_sinirlari` | Giriş, kayıt, parola, başvuru, ilan, mesaj ve benzeri deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 11 |
@@ -94,6 +94,9 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | Başvuru durumu | `beklemede`, `onaylandi`, `reddedildi` |
 | Gönderi durumu | `yayinda`, `kapandi`, `kaldirildi` |
 | İtiraz durumu | `acik`, `yanitlandi`, `karara_baglandi` |
+| İtiraz nedeni | `kapora`, `gecikme`, `kalite`, `eksik_teslim`, `iletisim`, `diger` |
+| İtiraz sonucu | `surdur`, `iptal`, `tamamlandi` |
+| Puan süresi | Sipariş tamamlandıktan sonra 14 gün |
 | Kapora oranı | 10, 30, 50 |
 
 ## Anlaşma durumları
@@ -110,10 +113,11 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | `uretimde` | `teslim_edildi` | Üretici |
 | `teslim_edildi` | `tamamlandi` | Alıcı |
 
-Yan dallar (ikisi de gerekçeli, ikisinden de çıkış yok; itirazı Faz 9 karara bağlar):
+Yan dallar (ikisi de gerekçeli):
 
-- `iptal`: yalnızca `anlasildi` durumundan. Alıcı her zaman; üretici, alıcı hiç kapora bildirmediyse.
+- `iptal`: çıkışı yoktur. Taraflar yalnızca `anlasildi` durumundan. Alıcı her zaman; üretici, alıcı hiç kapora bildirmediyse.
 - `itirazda`: `kapora_gonderildi` ile `teslim_edildi` arasındaki her durumdan iki taraf; `anlasildi` durumundan yalnızca daha önce kapora bildirildiyse.
+- `itirazda` durumundan yalnızca yönetici kararıyla çıkılır: `surdur` (itirazdan önceki adıma döner), `iptal` ya da `tamamlandi`.
 
 Toptan alımda "üretici" yerine toptancı geçer. Geçişler yalnızca sunucudaki işlevle yapılır.
 
@@ -123,12 +127,12 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 
 | Tablo grubu | Okuma | Yazma (istemciden) |
 |---|---|---|
-| `kategoriler`, `firmalar`, `puanlar` | Herkes | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
+| `kategoriler`, `firmalar`, `puanlar` | Herkes (puanda yalnızca açılmış olan) | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
 | `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; teklif veren kapansa da; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
 | `teklifler` | Veren, ilan sahibi, yönetici | Üretim talebine üretici, toptan alıma toptancı verir; bekleyeni düzenler ya da geri çeker. Kararı ilan sahibi işlevle verir |
-| `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (anlaşmada Faz 7 işlevleri); bildirimde sahibi `okundu` işaretler |
-| `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar, yönetici | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
+| `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi); anlaşma ve olayları yönetici de | **Yalnızca sunucu** (anlaşmada Faz 7 işlevleri); bildirimde sahibi `okundu` işaretler |
+| `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar; kapora ve itirazı yönetici de. Mesajı yönetici yalnızca itiraz işleviyle okur (Faz 9) | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
 | `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler; değişmez |
 | `hiz_sinirlari` | Yalnızca sunucu | **Yalnızca sunucu** (`service_role`) |
@@ -139,7 +143,7 @@ Kurallar:
 - Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı da bu kalıptadır (Faz 7); sohbet açma da böyledir, bildirimi tetikleyiciler yazar (Faz 8).
 - `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
-- Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
+- Dosya depoları: `vergi-levhalari`, `dekontlar` ve `itiraz-ekleri` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta ve itiraz ekinde `<kullanici_id>/<anlasma_id>/…`.
 - Kısıt adları `<tablo>_<kural>` biçimindedir; `kisitIletisi()` hata iletisinden Türkçe iletiyi üretir.
 - Kayıtta `raw_user_meta_data.roller` (dizi) ya da `rol` yalnızca `alici`, `uretici`, `toptanci` taşıyabilir; `yonetici` yalnızca sunucudan verilir.
 
@@ -194,7 +198,7 @@ Kurallar:
 - Kapora tutarı `kapora_tutari_kurus` sütunundan okunur, başka yerde hesaplanmaz: toplam (fiyat × adet + kalıp + numune) × oran.
 - Sıranın kimde olduğu `sira_kimde` sütunundadır; biten ve duran siparişte boştur.
 - İlan başlığı, açıklaması, parça ve taraf adları anlaşma açılırken kopyalanır (`anlasmalar_kopya`); ekran ilandan değil anlaşmadan okur.
-- `kapora_kayitlari` ve `itirazlar` satırı yalnızca `olay_id` doluysa siparişin parçasıdır. Doğrudan eklenen satır yok sayılır; Faz 9 itiraz listesi de buna göre süzmelidir.
+- `kapora_kayitlari` ve `itirazlar` satırı yalnızca `olay_id` doluysa siparişin parçasıdır. Doğrudan eklenen satır yok sayılır; itiraz sorguları da buna göre süzer.
 - Dekont `/anlasmalar/[id]/dekont/[kayit]` adresinden 60 saniyelik bağlantıyla açılır. Yönetici, kayda bağlı dekontu yalnızca itiraz varsa açar (depo kuralı).
 
 ## Mesajlaşma ve bildirim (Faz 8)
@@ -206,6 +210,25 @@ Kurallar:
 - Canlı veri `postgres_changes` ile gelir; yayında yalnızca `mesajlar` ve `bildirimler` vardır ve her satır dinleyenin RLS kuralından geçer. Sohbet kanalı yalnızca sohbet sayfası açıkken, bildirim kanalı oturum açıkken dinlenir. **Bu iki tablonun okuma kuralı değişirse canlı yayın da değişir.**
 - Bildirimi doğuran kayıtla aynı işlemde tetikleyici yazar: `yeni_teklif`, `teklif_ret`, `teklif_kabul`, `yeni_mesaj` ve anlaşma durumunun adı (`kapora_ulasmadi`, `numune_duzeltme` ayrı). Ekran metni `bildirimMetni(tur)` ile gelir. `anlasma_olaylari` satırı, onu yapmayan tarafa kendiliğinden bildirilir; yapan taraf değilse ikisine de.
 - Okunmamış mesajlar için sohbet başına tek bildirim tutulur. Sohbet açılınca mesajlar ve bildirimi okundu olur.
+
+## Puan ve itiraz (Faz 9)
+
+Puan:
+
+- Alıcı firmaya kalite, zamanında teslim ve iletişim; firma alıcıya ödeme ve iletişim puanı verir. `puan`, ölçütlerin ortalamasıdır ve tetikleyici hesaplar.
+- Yalnızca `tamamlandi` durumunda, taraf başına bir kez, `anlasmalar.puan_bitis` anına kadar verilir. Hata kodları: `42501` taraf değil ya da tamamlanmamış, `23505` ikinci puan, `PU001` süre doldu.
+- İki taraf da verince ikisi birlikte açılır (`acik`). Tek kalan puanı, süre dolunca `suresi-dolan-puanlari-ac` işi (`pg_cron`, 10 dakikada bir) açar. **Bu iş çalışmazsa tek kalan puan gizli kalır.**
+- Kapalı puanı yalnızca veren görür: `anlasma_puanlari(p_anlasma_id)`. `anlasma_id` ve `puanlayan_id` sütunları istemciye kapalıdır; profilde ad değil sıfat yazar.
+- Ortalamalar ve `tamamlanan_is_sayisi` firmada saklanır; yalnızca `firma_istatistigini_yenile()` yazar. Aynı hesabın saf hali `firmaOrtalamalari()` içindedir; yetki testi ikisini karşılaştırır.
+- Yorumdaki telefon ve IBAN gizlenir.
+
+İtiraz:
+
+- `itiraz_ac(p_anlasma_id, p_surum, p_neden, p_aciklama, p_ek_yolu)`, `itiraz_yanitla(p_itiraz_id, p_yanit, p_ek_yolu)`, `itiraz_karar_ver(p_itiraz_id, p_sonuc, p_gerekce)`. Ek hata kodu: `IT001` itiraz zaten yanıtlanmış ya da karara bağlanmış.
+- Yanıt ve karar birer kez yazılır. Ek dosya itirazdan önce yüklenmiş olmalıdır. Yönetici, tarafı olduğu anlaşmanın itirazına karar veremez. Tabloya doğrudan yazılan yanıt ve karar reddedilir.
+- Karar `anlasma_olaylari` satırı yazar; bildirimi iki tarafa oradan gider (`itiraz_surdur`, `itiraz_iptal`, `itiraz_tamamlandi`). Yanıt itirazı açana bildirilir (`itiraz_yaniti`).
+- Yönetici yazışmayı yalnızca `itiraz_yazismasi()` ile, yalnızca itiraz açılmış anlaşmada okur; her çağrı `islem_kaydi` tablosuna `yazisma_okundu` olarak yazılır. **Yönetici `sohbetler` ve `mesajlar` tablolarını doğrudan okuyamaz.**
+- Ekler `/anlasmalar/[id]/itiraz-eki/[kayit]` adresinden (`?belge=yanit`) 60 saniyelik bağlantıyla açılır.
 
 ## Örnek veri ve deneme hesapları
 
@@ -232,7 +255,8 @@ Kurallar:
 | `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
 | `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |
 | `/yonetim/dogrulamalar` | Doğrulama başvuruları | Yönetici | 3 |
-| `/yonetim` | İlan, kullanıcı, itiraz, işlem kaydı | Yönetici | 9 ve 10 |
+| `/yonetim/itirazlar`, `/yonetim/itirazlar/[id]` | İtiraz listesi; dosyası ve kararı | Yönetici | 9 |
+| `/yonetim` | İlan, kullanıcı, işlem kaydı | Yönetici | 10 |
 
 ## Ortak davranış
 

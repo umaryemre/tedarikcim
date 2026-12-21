@@ -17,17 +17,18 @@ describe("gecisSemasi", () => {
   };
 
   it("gerekçe isteyen eylemde kısa açıklamayı reddeder, diğerinde boş geçer", () => {
-    for (const eylem of ["iptal", "itiraz", "kapora_ulasmadi", "numune_duzelt"]) {
+    for (const eylem of ["iptal", "kapora_ulasmadi", "numune_duzelt"]) {
       expect(hata({ eylem, aciklama: "  kısa  " })?.aciklama, eylem).toMatch(/En az 10 karakter/);
       expect(hata({ eylem, aciklama: "Yeterince uzun bir gerekçe." }), eylem).toBeNull();
     }
     expect(hata({ eylem: "kapora_onayla" })).toBeNull();
   });
 
-  it("uzun açıklamayı, bilinmeyen eylemi ve kapora gönderimini reddeder", () => {
+  it("uzun açıklamayı, bilinmeyen eylemi, kapora gönderimini ve itirazı reddeder", () => {
     expect(hata({ eylem: "iptal", aciklama: "a".repeat(1001) })?.aciklama).toMatch(/En fazla 1000/);
     expect(hata({ eylem: "tamamlandi" })).toHaveProperty("eylem");
     expect(hata({ eylem: "kapora_gonder" })).toHaveProperty("eylem");
+    expect(hata({ eylem: "itiraz", aciklama: "Yeterince uzun bir gerekçe." })).toHaveProperty("eylem");
     expect(hata({ eylem: "tamamla", surum: "dün" })).toHaveProperty("surum");
   });
 });

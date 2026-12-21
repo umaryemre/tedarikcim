@@ -38,7 +38,10 @@ export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
     ogeler.push({ ad: "Anlaşmalarım", yol: "/anlasmalar" }, { ad: "Mesajlar", yol: "/mesajlar" });
   }
   if (roller.includes("yonetici")) {
-    ogeler.push({ ad: "Başvurular", yol: "/yonetim/dogrulamalar" });
+    ogeler.push(
+      { ad: "Başvurular", yol: "/yonetim/dogrulamalar" },
+      { ad: "İtirazlar", yol: "/yonetim/itirazlar" },
+    );
   }
   if (teklifVerir) ogeler.push({ ad: "Doğrulama", yol: "/dogrulama" });
   ogeler.push({ ad: "Profil", yol: "/profil" });

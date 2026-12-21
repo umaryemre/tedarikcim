@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { cn } from "cn";
-import { Lock } from "lucide-react";
 import { z } from "zod";
 import { KararDugmeleri } from "@/components/dogrulama/karar-dugmeleri";
 import { BasvuruDurumuRozeti } from "@/components/ortak/basvuru-durumu-rozeti";
 import { BosDurum } from "@/components/ortak/bos-durum";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
+import { YalnizcaYonetici } from "@/components/ortak/yalnizca-yonetici";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -39,18 +39,7 @@ export default function DogrulamalarSayfasi({ searchParams }: PageProps<"/yoneti
 async function Icerik({ searchParams }: Pick<PageProps<"/yonetim/dogrulamalar">, "searchParams">) {
   const oturum = await oturumIste(YOL);
   if (!rolVarMi(oturum, "yonetici")) {
-    return (
-      <BosDurum
-        simge={Lock}
-        baslik="Bu sayfa yalnızca yöneticiler içindir"
-        aciklama="Hesabınızın bu sayfayı görme yetkisi yok."
-        eylem={
-          <Button asChild>
-            <Link href="/profil">Profile git</Link>
-          </Button>
-        }
-      />
-    );
+    return <YalnizcaYonetici />;
   }
 
   const { durum: hamDurum, imlec } = await searchParams;

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { SohbetDugmesi } from "@/components/mesaj/sohbet-dugmesi";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { FirmaBaglantisi } from "@/components/ortak/firma-baglantisi";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { paraYaz, sayiYaz, tarihYaz } from "@/lib/bicim";
@@ -145,7 +146,9 @@ function Karar({ teklif, ...tablo }: TabloProps & { teklif: GelenTeklif }) {
 function Firma({ firma }: Pick<GelenTeklif, "firma">) {
   return (
     <span className="flex flex-col items-start gap-1">
-      <span className="font-semibold wrap-anywhere">{firma?.ad ?? FIRMASIZ}</span>
+      <span className="font-semibold wrap-anywhere">
+        {firma ? <FirmaBaglantisi firma={firma} /> : FIRMASIZ}
+      </span>
       {firma && <span className="text-sm font-normal text-muted-foreground">{firma.sehir}</span>}
       {firma?.dogrulandi && <DogrulanmisRozeti />}
     </span>

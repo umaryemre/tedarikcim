@@ -16,8 +16,8 @@ export const GEREKCE_KISA = `En az ${EN_AZ_GEREKCE} karakter yazın; karşı tar
 export const gecisSemasi = z
   .object({
     ...kimlik,
-    // Kapora gönderimi tarih ve dekont ister; kendi formu ve şeması vardır.
-    eylem: z.enum(EYLEMLER).exclude(["kapora_gonder"]),
+    // Kapora gönderimi ve itirazın kendi formu ve şeması vardır (belge isterler).
+    eylem: z.enum(EYLEMLER).exclude(["kapora_gonder", "itiraz"]),
     aciklama: z
       .string()
       .default("")

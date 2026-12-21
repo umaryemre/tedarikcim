@@ -1,5 +1,6 @@
 const SAYI = new Intl.NumberFormat("tr-TR");
 const TUTAR = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PUAN = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const TARIH = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" });
 
 const ZAMAN = new Intl.DateTimeFormat("tr-TR", {
@@ -24,6 +25,11 @@ export function zamanYaz(deger: string): string {
 /** "12.500" */
 export function sayiYaz(deger: number): string {
   return SAYI.format(deger);
+}
+
+/** Puan ortalaması, tek basamakla: "4,3" */
+export function puanYaz(deger: number): string {
+  return PUAN.format(deger);
 }
 
 /** Kuruşu form alanına yazılacak biçime çevirir: "1.250,00" */
