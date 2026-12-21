@@ -29,7 +29,7 @@ describe("role göre menü", () => {
     expect(yollar("alici")).toEqual(["/akis", "/stok", "/anlasmalar", "/mesajlar", "/profil"]);
     expect(yollar("uretici")).toEqual(["/akis", "/stok", "/tekliflerim", "/anlasmalar", "/mesajlar", "/dogrulama", "/profil"]);
     expect(yollar("toptanci")).toEqual(["/akis", "/stok", "/tekliflerim", "/anlasmalar", "/mesajlar", "/dogrulama", "/profil"]);
-    expect(yollar("yonetici")).toEqual(["/akis", "/stok", "/yonetim/dogrulamalar", "/profil"]);
+    expect(yollar("yonetici")).toEqual(["/akis", "/stok", "/yonetim/dogrulamalar", "/yonetim/itirazlar", "/profil"]);
   });
 
   it("birden fazla rolde öğeler yinelenmez", () => {

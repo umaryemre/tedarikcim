@@ -19,6 +19,9 @@ describe("bildirim metni", () => {
     expect(bildirimAyrintisi("yeni_mesaj", "Usta A.Ş.")).toBe("Gönderen: Usta A.Ş.");
     expect(bildirimAyrintisi("teklif_ret", "Fiyat yüksek")).toBe("Ret nedeni: Fiyat yüksek");
     expect(bildirimAyrintisi("iptal", null)).toBeNull();
+    expect(bildirimAyrintisi("itirazda", "Eksik geldi")).toBe("Açıklama: Eksik geldi");
+    expect(bildirimAyrintisi("itiraz_yaniti", "Tam gitti")).toBe("Yanıt: Tam gitti");
+    expect(bildirimAyrintisi("itiraz_surdur", "Kanıt yok")).toBe("Karar gerekçesi: Kanıt yok");
   });
 
   it("sayaç iki basamağı aşmaz", () => {

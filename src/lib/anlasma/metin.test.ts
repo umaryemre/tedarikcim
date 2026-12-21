@@ -41,6 +41,9 @@ describe("olay ve eylem metinleri", () => {
     expect(olayAdi("kapora_gonderildi", "anlasildi")).toBe("Kaporanın ulaşmadığı bildirildi");
     expect(olayAdi("numune_gonderildi", "kapora_onaylandi")).toBe("Numunede düzeltme istendi");
     expect(olayAdi("kapora_gonderildi", "kapora_onaylandi")).toBe("Kapora onaylandı");
+    expect(olayAdi("itirazda", "uretimde")).toMatch(/kaldığı adımdan sürüyor/);
+    expect(olayAdi("itirazda", "iptal")).toMatch(/iptal edildi/);
+    expect(olayAdi("itirazda", "tamamlandi")).toMatch(/tamamlandı sayıldı/);
   });
 
   it("gerekçe isteyen her eylemin açıklama alanı vardır", () => {
@@ -52,6 +55,7 @@ describe("olay ve eylem metinleri", () => {
 
   it("açıklamanın sahibini yazar", () => {
     expect(aciklamaBasligi("alici", "uretim_talebi", "alici")).toBe("Açıklamanız");
+    expect(aciklamaBasligi(null, "uretim_talebi", "alici")).toBe("Yöneticinin kararı");
     expect(aciklamaBasligi("saglayici", "toptan_alim", "alici")).toBe("Toptancının açıklaması");
   });
 });

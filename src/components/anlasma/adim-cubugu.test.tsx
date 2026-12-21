@@ -31,6 +31,23 @@ describe("adım çubuğu", () => {
   });
 });
 
+describe("itirazdaki sipariş", () => {
+  const cubuk = (durum: AnlasmaDurumu, itirazda: boolean) =>
+    renderToStaticMarkup(
+      <AdimCubugu
+        adimlar={adimlar({ durum, numune: false, durulan: "uretimde" })}
+        tur="uretim_talebi"
+        itirazda={itirazda}
+      />,
+    );
+
+  it("durduğu adım simge ve metinle bir kez işaretlenir; iptalden ayrılır", () => {
+    expect(cubuk("itirazda", true).match(/İtirazda: sipariş durdu/g)).toHaveLength(1);
+    expect(cubuk("iptal", false)).not.toContain("İtirazda");
+    expect(cubuk("iptal", false)).toContain("Durdu");
+  });
+});
+
 it("her durum rozeti simge ve metin taşır", () => {
   for (const durum of Object.keys(ANLASMA_DURUMU_ETIKETI) as AnlasmaDurumu[]) {
     const html = renderToStaticMarkup(<AnlasmaDurumuRozeti durum={durum} />);
