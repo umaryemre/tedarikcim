@@ -14,6 +14,16 @@ import {
 import { CircleAlert, CircleCheck } from "lucide-react";
 import type { z } from "zod";
 import { ALAN_HATASI, alanHatalari, formVerisi, type AlanHatalari, type Sonuc } from "@/lib/form/sonuc";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 
 const HataBaglami = createContext<AlanHatalari>({});
@@ -22,6 +32,8 @@ const HataBaglami = createContext<AlanHatalari>({});
 export function useAlanHatasi(ad: string): string | undefined {
   return use(HataBaglami)[ad];
 }
+
+export type Onay = { soru: string; sonuc: string; onayla: string };
 
 type IslemFormuProps = {
   islem: (onceki: Sonuc | null, form: FormData) => Promise<Sonuc>;
@@ -36,6 +48,8 @@ type IslemFormuProps = {
   dugmeTuru?: "default" | "destructive" | "outline";
   /** Dosya hazırlanırken gönderimi bekletir. */
   hazirlaniyor?: boolean;
+  /** Verilirse, alanlar geçerliyse göndermeden önce onay penceresi açılır. */
+  onay?: (veri: FormData) => Onay;
   children: ReactNode;
 };
 
@@ -48,10 +62,12 @@ export function IslemFormu({
   basariylaKapan = false,
   dugmeTuru = "default",
   hazirlaniyor = false,
+  onay,
   children,
 }: IslemFormuProps) {
   const [sonuc, calistir, bekliyor] = useActionState(islem, null);
   const [tarayiciHatalari, setTarayiciHatalari] = useState<AlanHatalari | null>(null);
+  const [onayBekleyen, setOnayBekleyen] = useState<{ veri: FormData; metin: Onay } | null>(null);
   const form = useRef<HTMLFormElement>(null);
 
   const sunucuHatalari = sonuc && !sonuc.tamam ? sonuc.alanHatalari : undefined;
@@ -60,7 +76,9 @@ export function IslemFormu({
 
   useEffect(() => {
     if (tarayiciHatalari || sunucuHatalari) {
-      form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+      const alan = form.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+      // Yıldızlı puanda hata grubun üstündedir; odak ilk seçeneğe gider.
+      (alan?.matches("fieldset") ? alan.querySelector("input") : alan)?.focus();
     }
   }, [tarayiciHatalari, sunucuHatalari]);
 
@@ -75,7 +93,8 @@ export function IslemFormu({
       return;
     }
     setTarayiciHatalari(null);
-    startTransition(() => calistir(veri));
+    if (onay) setOnayBekleyen({ veri, metin: onay(veri) });
+    else startTransition(() => calistir(veri));
   }
 
   const basari = sonuc?.tamam && !tarayiciHatalari && !bekliyor && (
@@ -108,6 +127,25 @@ export function IslemFormu({
           {bekliyor ? gonderiliyor : gonder}
         </Button>
       </form>
+      {onayBekleyen && (
+        <AlertDialog open onOpenChange={(acik) => !acik && setOnayBekleyen(null)}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{onayBekleyen.metin.soru}</AlertDialogTitle>
+              <AlertDialogDescription>{onayBekleyen.metin.sonuc}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Vazgeç</AlertDialogCancel>
+              <AlertDialogAction
+                variant={dugmeTuru}
+                onClick={() => startTransition(() => calistir(onayBekleyen.veri))}
+              >
+                {onayBekleyen.metin.onayla}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </HataBaglami>
   );
 }

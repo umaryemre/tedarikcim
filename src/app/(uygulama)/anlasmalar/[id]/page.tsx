@@ -3,21 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdimCubugu } from "@/components/anlasma/adim-cubugu";
+import { Kosullar } from "@/components/anlasma/kosullar";
 import { GecisDugmesi } from "@/components/anlasma/gecis-dugmesi";
 import { KaporaBolumu, ParaNotu } from "@/components/anlasma/kapora-bolumu";
 import { KaporaFormu } from "@/components/anlasma/kapora-formu";
 import { AnlasmaDurumuRozeti } from "@/components/anlasma/rozetler";
 import { ZamanCizelgesi } from "@/components/anlasma/zaman-cizelgesi";
+import { ItirazBolumu } from "@/components/itiraz/itiraz-bolumu";
+import { ItirazFormu } from "@/components/itiraz/itiraz-formu";
 import { SohbetDugmesi } from "@/components/mesaj/sohbet-dugmesi";
-import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
 import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
-import { kalipYaz, numuneYaz } from "@/components/teklif/teklif-degerleri";
+import { PuanBolumu } from "@/components/puan/puan-bolumu";
 import { Button } from "@/components/ui/button";
 import {
   adimlar,
+  durulanDurum,
   EYLEMLER,
   gerekceGerekli,
   siradakiTaraf,
@@ -29,8 +32,9 @@ import {
 import type { AnlasmaAyrintisi } from "@/lib/anlasma/liste";
 import { aciklamaBasligi, durumCumlesi, eylemMetni, siraMetni } from "@/lib/anlasma/metin";
 import { anlasmaOku } from "@/lib/anlasma/sorgular";
-import { gunYaz, paraYaz, sayiYaz, tarihYaz } from "@/lib/bicim";
-import { toplamMaliyet } from "@/lib/teklif/kurallar";
+import { gunYaz, paraYaz } from "@/lib/bicim";
+import { anlasmaItirazlariniOku } from "@/lib/itiraz/sorgular";
+import { anlasmaPuanlariniOku, firmaYoluOku } from "@/lib/puan/sorgular";
 import { oturumIste } from "@/lib/yetki/oturum";
 
 export const metadata: Metadata = { title: "Sipariş" };
@@ -49,6 +53,8 @@ export default function AnlasmaSayfasi({ params, searchParams }: Ozellikler) {
 function sonucIletisi(sonuc: unknown, { anlasma, ben }: AnlasmaVeTaraf): string | null {
   if (sonuc === "kabul") return "Teklifi kabul ettiniz ve anlaşma oluştu.";
   if (sonuc === "kapora_gonder") return "Kaporayı gönderdiğiniz kaydedildi.";
+  if (sonuc === "itiraz_yaniti") return "Yanıtınız kaydedildi ve karşı tarafa bildirildi.";
+  if (sonuc === "puan") return "Puanınız kaydedildi.";
   const eylem = EYLEMLER.find((ad) => ad === sonuc);
   if (!eylem || eylem === "kapora_gonder") return null;
   return eylemMetni(eylem, { tur: anlasma.tur, ben }).ileti;
@@ -61,6 +67,14 @@ async function Icerik({ params, searchParams }: Ozellikler) {
   if (!veri) notFound();
 
   const { anlasma, ben } = veri;
+  const karsi = ben === "alici"
+    ? { ad: anlasma.saglayici_ad, id: anlasma.saglayici_id }
+    : { ad: anlasma.alici_ad, id: anlasma.alici_id };
+  const [firmaYolu, itirazlar, puanlar] = await Promise.all([
+    firmaYoluOku(karsi.id),
+    anlasmaItirazlariniOku(anlasma.id),
+    anlasma.durum === "tamamlandi" ? anlasmaPuanlariniOku(anlasma.id) : null,
+  ]);
   const ileti = sonucIletisi(sonuc, veri);
   const eylemler = yapilabilirler(
     { ...anlasma, kaporaBildirildi: anlasma.kaporalar.length > 0 },
@@ -74,12 +88,19 @@ async function Icerik({ params, searchParams }: Ozellikler) {
       {ileti && <SonucIletisi key={anlasma.guncellenme}>{ileti}</SonucIletisi>}
       <div className="flex flex-col items-start gap-3">
         <SayfaBasligi baslik={anlasma.baslik}>
-          {ben === "alici" ? `Firma: ${anlasma.saglayici_ad}` : `Alıcı: ${anlasma.alici_ad}`}
+          {ben === "alici" ? "Firma: " : "Alıcı: "}
+          {firmaYolu ? (
+            <Link href={firmaYolu} className="text-primary underline underline-offset-4">
+              {karsi.ad}
+            </Link>
+          ) : (
+            karsi.ad
+          )}
         </SayfaBasligi>
         <AnlasmaDurumuRozeti durum={anlasma.durum} />
         <SohbetDugmesi
           teklifId={anlasma.teklif_id}
-          kime={ben === "alici" ? anlasma.saglayici_ad : anlasma.alici_ad}
+          kime={karsi.ad}
         />
       </div>
 
@@ -87,6 +108,8 @@ async function Icerik({ params, searchParams }: Ozellikler) {
         {...veri}
         eylemler={eylemler.filter((eylem) => !YAN_EYLEMLER.includes(eylem))}
       />
+      {puanlar && <PuanBolumu {...veri} puanlar={puanlar} />}
+      <ItirazBolumu {...veri} itirazlar={itirazlar} />
       <KaporaBolumu anlasma={anlasma} notGoster={!eylemler.includes("kapora_gonder")} />
       <Kosullar {...veri} />
       <ZamanCizelgesi {...veri} />
@@ -95,15 +118,24 @@ async function Icerik({ params, searchParams }: Ozellikler) {
         <Bolum baslik="Sorun mu var?">
           <p>
             {!yanEylemler.includes("iptal")
-              ? `Önce ${ben === "alici" ? "firmayla" : "alıcıyla"} konuşmayı deneyin. Çözülmezse itiraz açın; kararı yönetici verir.`
+              ? `Önce ${ben === "alici" ? "firmayla" : "alıcıyla"} konuşmayı deneyin. Çözülmezse itiraz açın: sipariş durur, kararı yönetici verir.`
               : yanEylemler.includes("itiraz")
-                ? "Kaporayı gönderdiyseniz iptal etmeyin, itiraz açın; kararı yönetici verir. Göndermediyseniz anlaşmadan vazgeçebilirsiniz."
+                ? "Kaporayı gönderdiyseniz iptal etmeyin, itiraz açın: sipariş durur, kararı yönetici verir. Göndermediyseniz anlaşmadan vazgeçebilirsiniz."
                 : "Kapora gönderilmeden anlaşmadan vazgeçebilirsiniz."}
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
-            {yanEylemler.map((eylem) => (
-              <Gecis key={eylem} {...veri} eylem={eylem} />
-            ))}
+            {yanEylemler.map((eylem) =>
+              eylem === "itiraz" ? (
+                <ItirazFormu
+                  key={eylem}
+                  anlasmaId={anlasma.id}
+                  surum={anlasma.guncellenme}
+                  metin={eylemMetni(eylem, { tur: anlasma.tur, ben })}
+                />
+              ) : (
+                <Gecis key={eylem} {...veri} eylem={eylem} />
+              ),
+            )}
           </div>
         </Bolum>
       )}
@@ -141,11 +173,16 @@ function SiradakiAdim({ anlasma, ben, eylemler }: AnlasmaVeTaraf & { eylemler: E
   return (
     <Bolum baslik="Sıradaki adım">
       <p className="font-semibold">{durumCumlesi({ ...anlasma, ben })}</p>
-      {son?.aciklama && (
+      {/* İtirazın açıklaması kendi bölümündedir. */}
+      {son?.aciklama && anlasma.durum !== "itirazda" && (
         <div className="rounded-lg border p-4">
           <p className="text-sm text-muted-foreground">
             {aciklamaBasligi(
-              son.yapan_id === anlasma.alici_id ? "alici" : "saglayici",
+              son.yapan_id === anlasma.alici_id
+                ? "alici"
+                : son.yapan_id === anlasma.saglayici_id
+                  ? "saglayici"
+                  : null,
               anlasma.tur,
               ben,
             )}
@@ -183,52 +220,11 @@ function SiradakiAdim({ anlasma, ben, eylemler }: AnlasmaVeTaraf & { eylemler: E
           ))}
       </div>
       <AdimCubugu
-        adimlar={adimlar({ ...anlasma, durulan: son?.onceki_durum })}
+        adimlar={adimlar({ ...anlasma, durulan: durulanDurum(anlasma.olaylar) })}
+        itirazda={anlasma.durum === "itirazda"}
         tur={anlasma.tur}
         kimde={taraf ? siraMetni(taraf, anlasma.tur, ben) : undefined}
       />
-    </Bolum>
-  );
-}
-
-/** Anlaşma anında sabitlenen koşullar; ilan sonradan değişse de bunlar değişmez. */
-function Kosullar({ anlasma, ben }: AnlasmaVeTaraf) {
-  const aciklama = [anlasma.parca_aciklamasi, anlasma.talep_aciklamasi].filter(Boolean).join("\n\n");
-  return (
-    <Bolum baslik="Anlaşma koşulları">
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {anlasma.parca_ad && <Bilgi ad="Parça">{anlasma.parca_ad}</Bilgi>}
-        <Bilgi ad="Adet">{sayiYaz(anlasma.adet)}</Bilgi>
-        <Bilgi ad="Birim fiyat">{paraYaz(anlasma.birim_fiyat_kurus)}</Bilgi>
-        <Bilgi ad="Kalıp maliyeti">{kalipYaz(anlasma.teklif.kalip_maliyeti_kurus)}</Bilgi>
-        <Bilgi ad="Numune">
-          {numuneYaz(anlasma.numune, anlasma.teklif.numune_ucreti_kurus)}
-        </Bilgi>
-        <Bilgi ad="Toplam">{paraYaz(toplamMaliyet(anlasma, anlasma.adet))}</Bilgi>
-        <Bilgi ad="Teslim süresi">{sayiYaz(anlasma.teklif.sure_gun)} gün</Bilgi>
-        <Bilgi ad="Anlaşma tarihi">{tarihYaz(anlasma.olusturulma)}</Bilgi>
-      </dl>
-      {anlasma.teklif.not_metni && (
-        <dl>
-          <Bilgi ad="Teklif notu">
-            <span className="whitespace-pre-line">{anlasma.teklif.not_metni}</span>
-          </Bilgi>
-        </dl>
-      )}
-      {aciklama && (
-        <dl>
-          <Bilgi ad="Talebin anlaşma anındaki açıklaması">
-            <span className="whitespace-pre-line">{aciklama}</span>
-          </Bilgi>
-        </dl>
-      )}
-      {ben === "alici" && (
-        <Button asChild variant="outline" className="w-full sm:w-fit">
-          <Link href={`/gonderi/${anlasma.gonderi_id}`}>
-            {anlasma.durum === "iptal" ? "İlana gidip yeniden teklif alın" : "İlanı aç"}
-          </Link>
-        </Button>
-      )}
     </Bolum>
   );
 }

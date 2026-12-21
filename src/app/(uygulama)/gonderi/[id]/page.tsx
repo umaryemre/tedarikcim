@@ -9,6 +9,7 @@ import { GonderiDurumuRozeti, GonderiTuruRozeti } from "@/components/gonderi/roz
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { FirmaBaglantisi } from "@/components/ortak/firma-baglantisi";
 import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { TeklifBolumu } from "@/components/teklif/teklif-bolumu";
@@ -67,9 +68,13 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         <h1 className="text-2xl font-semibold text-balance wrap-anywhere">{gonderi.baslik}</h1>
         <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <span className="wrap-anywhere">
-            {gonderi.firma
-              ? `${gonderi.firma.ad}, ${gonderi.firma.sehir}`
-              : "Firma bilgisi eklenmemiş"}
+            {gonderi.firma ? (
+              <>
+                <FirmaBaglantisi firma={gonderi.firma} />, {gonderi.firma.sehir}
+              </>
+            ) : (
+              "Firma bilgisi eklenmemiş"
+            )}
           </span>
           {gonderi.firma?.dogrulandi && <DogrulanmisRozeti />}
         </div>
