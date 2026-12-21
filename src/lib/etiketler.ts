@@ -112,6 +112,8 @@ export const KISIT_ILETILERI: Record<string, string> = {
   puanlar_puan_aralik: "Puan 1 ile 5 arasında olmalıdır.",
   puanlar_anlasma_puanlayan_tekil: "Bu anlaşma için zaten puan verdiniz.",
   itirazlar_gerekce_uzunluk: "İtiraz gerekçesi 10 ile 2000 karakter arasında olmalıdır.",
+  anlasma_olaylari_aciklama_uzunluk: "Açıklama en fazla 1000 karakter olabilir.",
+  kapora_kayitlari_tarih_aralik: "Gönderim tarihi anlaşma günü ile bugün arasında olmalıdır.",
   kapora_kayitlari_tutar_pozitif: "Kapora tutarı sıfırdan büyük olmalıdır.",
   anlasmalar_kapora_orani_gecerli: "Kapora oranı yüzde 10, 30 ya da 50 olmalıdır.",
   kullanici_rolleri_tekil: "Bu rol hesabınıza zaten ekli.",
