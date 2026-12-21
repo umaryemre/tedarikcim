@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 1. Tanıtım sayfası, ortak durum bileşenleri, yerel Supabase ve otomatik denetim hazır; iş özelliği ve veritabanı tablosu henüz yoktur.
+**Son güncelleme:** Faz 2. Veri modeli, RLS, dosya depoları, örnek veri ve yetki testleri hazır; ekranlar henüz yoktur.
 
 ## Uygulama
 
@@ -16,6 +16,23 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/favicon.ico` | Site simgesi |
 | `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton` |
 | `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor` ve birim testleri |
+| `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
+| `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
+
+## Veritabanı ve testler
+
+| Dosya | Görev |
+|---|---|
+| `supabase/migrations/…_turler.sql` | Numaralandırılmış türler, `guncellenme_ayarla` ve `degistirilemez` tetikleyici işlevleri |
+| `supabase/migrations/…_kimlik.sql` | `profiller`, `kullanici_rolleri`, `firmalar`, `dogrulama_basvurulari`, `islem_kaydi`; yetki işlevleri ve tetikleyiciler |
+| `supabase/migrations/…_ilan.sql` | `kategoriler`, `gonderiler`, `gonderi_parcalari`, `stok_urunleri`, `fiyat_kademeleri` |
+| `supabase/migrations/…_is.sql` | `teklifler`, `anlasmalar`, `anlasma_olaylari`, `kapora_kayitlari` |
+| `supabase/migrations/…_iletisim.sql` | `sohbetler`, `mesajlar`, `bildirimler`, `puanlar`, `itirazlar` |
+| `supabase/migrations/…_depolar.sql` | `vergi-levhalari`, `dekontlar`, `urun-gorselleri` ve depo kuralları |
+| `supabase/migrations/…_rls_denetimi.sql` | `rls_eksik_tablolar()` denetim işlevi |
+| `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
+| `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |
+| `vitest.yetki.config.mts`, `scripts/yetki-testi.mjs` | Yetki testi ayarı; betik adresleri `supabase status` çıktısından okur |
 
 ## Yapılandırma
 
@@ -30,7 +47,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/config.jsonc` | Yerel Supabase servisleri ve portları |
 | `.env.example` | Ortam değişkeni adları |
 | `.nvmrc` | Node sürümü; GitHub Actions da bunu okur |
-| `.github/workflows/denetim.yml` | Her birleştirme isteğinde lint, tip denetimi, test, build |
+| `.github/workflows/denetim.yml` | Her birleştirme isteğinde lint, tip denetimi, test, build; ayrı işte yerel Supabase açılıp yetki testleri |
 | `.gitignore` | Depoya girmeyenler (`.env`, derleme çıktıları) |
 
 ## Belgeler ve kurallar
@@ -60,3 +77,5 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run db:baslat`, `npm run db:durdur` | Yerel Supabase'i açar, kapatır (veriler korunur) |
 | `npm run db:durum` | Yerel adresler ve anahtarlar |
 | `npm run db:sifirla` | Yerel veritabanını baştan kurar: geçişler ve örnek veri |
+| `npm run test:yetki` | Yetki testleri (yerel Supabase açık olmalı; atlanmaz, açık değilse hata verir) |
+| `npm run db:tipler` | Veritabanı türlerini yeniden üretir |

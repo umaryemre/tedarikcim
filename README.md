@@ -56,6 +56,9 @@ Docker açıkken:
 npm run db:baslat    # Yerel Supabase'i başlatır
 npm run db:durum     # Adresleri ve yerel anahtarları gösterir
 npm run db:durdur    # Durdurur; veriler korunur
+npm run db:sifirla   # Veritabanını baştan kurar: geçişler ve örnek veri
+npm run test:yetki   # Yetki testleri (yerel Supabase açık olmalı)
+npm run db:tipler    # Veritabanı türlerini src/lib/supabase/veritabani.ts içine üretir
 ```
 
 İlk başlatma birkaç GB imaj indirir ve bağlantı hızına göre uzun sürebilir. API `http://127.0.0.1:54321`, yerel e-posta kutusu `http://127.0.0.1:54324` adresindedir.
@@ -106,7 +109,11 @@ tedarikcim/
 │       ├── ui/                   shadcn/ui bileşenleri
 │       └── ortak/                Boş, yükleniyor ve hata durumları, testleri
 ├── supabase/
-│   └── config.jsonc              Yerel Supabase ayarları
+│   ├── config.jsonc              Yerel Supabase ayarları
+│   ├── migrations/               Sıralı veritabanı geçişleri (tablolar, RLS, depolar)
+│   └── seed.sql                  Örnek veri (yalnızca yerel)
+├── tests/yetki/                  Gerçek yerel veritabanına karşı yetki testleri
+├── scripts/                      Yardımcı betikler (`yetki-testi.mjs`)
 ├── .github/workflows/
 │   └── denetim.yml               Otomatik lint, tip denetimi, test ve build
 ├── package.json                  Komutlar ve bağımlılıklar
@@ -115,6 +122,7 @@ tedarikcim/
 ├── tsconfig.json                 TypeScript ayarları
 ├── eslint.config.mjs             Lint kuralları
 ├── vitest.config.mts             Birim testi ayarları
+├── vitest.yetki.config.mts       Yetki testi ayarları
 ├── components.json               shadcn/ui ayarları
 ├── .env.example                  Ortam değişkeni adları
 ├── .nvmrc                        Node.js sürümü
@@ -125,8 +133,7 @@ Sonraki adımlarda eklenecek klasörler:
 
 | Klasör | İçerik | Ne zaman |
 |---|---|---|
-| `supabase/migrations/` | Veritabanı geçişleri | Faz 2 |
-| `src/lib/` | İş kuralları, sorgular, yetki kontrolü | Faz 2 |
+| `src/lib/<modül>/` | İş kuralları, sorgular, yetki kontrolü | Faz 3+ |
 | `e2e/` | Uçtan uca testler | Faz 14 |
 
 ## Dokümantasyon Yapısı

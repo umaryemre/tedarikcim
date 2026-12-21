@@ -1,0 +1,617 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "public": {
+          Tables: {
+            "anlasma_olaylari": {
+                  Row: {
+                    "aciklama": string | null,"anlasma_id": string,"id": string,"olusturulma": string,"onceki_durum": Database["public"]['Enums']["anlasma_durumu"] | null,"yapan_id": string | null,"yeni_durum": Database["public"]['Enums']["anlasma_durumu"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aciklama"?: string | null,"anlasma_id": string,"id"?: string,"olusturulma"?: string,"onceki_durum"?: Database["public"]['Enums']["anlasma_durumu"] | null,"yapan_id"?: string | null,"yeni_durum": Database["public"]['Enums']["anlasma_durumu"]
+                  }
+                  Update: {
+                    "aciklama"?: string | null,"anlasma_id"?: string,"id"?: string,"olusturulma"?: string,"onceki_durum"?: Database["public"]['Enums']["anlasma_durumu"] | null,"yapan_id"?: string | null,"yeni_durum"?: Database["public"]['Enums']["anlasma_durumu"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "anlasma_olaylari_anlasma_id_fkey"
+      columns: ["anlasma_id"]
+isOneToOne: false
+      referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"anlasmalar": {
+                  Row: {
+                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number,"kapora_orani": number,"numune": boolean,"olusturulma": string,"saglayici_id": string,"teklif_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "adet": number,"alici_id": string,"birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani": number,"numune"?: boolean,"olusturulma"?: string,"saglayici_id": string,"teklif_id": string
+                  }
+                  Update: {
+                    "adet"?: number,"alici_id"?: string,"birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["anlasma_durumu"],"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"kapora_orani"?: number,"numune"?: boolean,"olusturulma"?: string,"saglayici_id"?: string,"teklif_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "anlasmalar_alici_id_fkey"
+      columns: ["alici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "anlasmalar_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "anlasmalar_saglayici_id_fkey"
+      columns: ["saglayici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "anlasmalar_teklif_id_fkey"
+      columns: ["teklif_id"]
+isOneToOne: true
+      referencedRelation: "teklifler"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bildirimler": {
+                  Row: {
+                    "baglanti": string | null,"baslik": string,"govde": string | null,"id": string,"kullanici_id": string,"okundu": boolean,"olusturulma": string,"tur": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "baglanti"?: string | null,"baslik": string,"govde"?: string | null,"id"?: string,"kullanici_id": string,"okundu"?: boolean,"olusturulma"?: string,"tur": string
+                  }
+                  Update: {
+                    "baglanti"?: string | null,"baslik"?: string,"govde"?: string | null,"id"?: string,"kullanici_id"?: string,"okundu"?: boolean,"olusturulma"?: string,"tur"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bildirimler_kullanici_id_fkey"
+      columns: ["kullanici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dogrulama_basvurulari": {
+                  Row: {
+                    "basvuran_id": string,"durum": Database["public"]['Enums']["basvuru_durumu"],"firma_id": string,"guncellenme": string,"id": string,"inceleyen_id": string | null,"karar_zamani": string | null,"levha_yolu": string,"olusturulma": string,"ret_gerekcesi": string | null,"vergi_dairesi": string,"vergi_no": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "basvuran_id": string,"durum"?: Database["public"]['Enums']["basvuru_durumu"],"firma_id": string,"guncellenme"?: string,"id"?: string,"inceleyen_id"?: string | null,"karar_zamani"?: string | null,"levha_yolu": string,"olusturulma"?: string,"ret_gerekcesi"?: string | null,"vergi_dairesi": string,"vergi_no": string
+                  }
+                  Update: {
+                    "basvuran_id"?: string,"durum"?: Database["public"]['Enums']["basvuru_durumu"],"firma_id"?: string,"guncellenme"?: string,"id"?: string,"inceleyen_id"?: string | null,"karar_zamani"?: string | null,"levha_yolu"?: string,"olusturulma"?: string,"ret_gerekcesi"?: string | null,"vergi_dairesi"?: string,"vergi_no"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dogrulama_basvurulari_basvuran_id_fkey"
+      columns: ["basvuran_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dogrulama_basvurulari_firma_id_fkey"
+      columns: ["firma_id"]
+isOneToOne: false
+      referencedRelation: "firmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dogrulama_basvurulari_inceleyen_id_fkey"
+      columns: ["inceleyen_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"firmalar": {
+                  Row: {
+                    "aciklama": string | null,"ad": string,"dogrulandi": boolean,"dogrulanma": string | null,"guncellenme": string,"id": string,"ilce": string | null,"kapora_orani": number,"olusturulma": string,"puan_ortalamasi": number,"puan_sayisi": number,"sahip_id": string,"sehir": string,"tamamlanan_is_sayisi": number,"yetenekler": (string)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aciklama"?: string | null,"ad": string,"dogrulandi"?: boolean,"dogrulanma"?: string | null,"guncellenme"?: string,"id"?: string,"ilce"?: string | null,"kapora_orani"?: number,"olusturulma"?: string,"puan_ortalamasi"?: number,"puan_sayisi"?: number,"sahip_id": string,"sehir": string,"tamamlanan_is_sayisi"?: number,"yetenekler"?: (string)[]
+                  }
+                  Update: {
+                    "aciklama"?: string | null,"ad"?: string,"dogrulandi"?: boolean,"dogrulanma"?: string | null,"guncellenme"?: string,"id"?: string,"ilce"?: string | null,"kapora_orani"?: number,"olusturulma"?: string,"puan_ortalamasi"?: number,"puan_sayisi"?: number,"sahip_id"?: string,"sehir"?: string,"tamamlanan_is_sayisi"?: number,"yetenekler"?: (string)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "firmalar_sahip_id_fkey"
+      columns: ["sahip_id"]
+isOneToOne: true
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fiyat_kademeleri": {
+                  Row: {
+                    "birim_fiyat_kurus": number,"en_az_adet": number,"id": string,"olusturulma": string,"stok_urunu_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "birim_fiyat_kurus": number,"en_az_adet": number,"id"?: string,"olusturulma"?: string,"stok_urunu_id": string
+                  }
+                  Update: {
+                    "birim_fiyat_kurus"?: number,"en_az_adet"?: number,"id"?: string,"olusturulma"?: string,"stok_urunu_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fiyat_kademeleri_stok_urunu_id_fkey"
+      columns: ["stok_urunu_id"]
+isOneToOne: false
+      referencedRelation: "stok_urunleri"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gonderi_parcalari": {
+                  Row: {
+                    "aciklama": string | null,"ad": string,"adet": number,"gonderi_id": string,"id": string,"olusturulma": string,"sira": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aciklama"?: string | null,"ad": string,"adet": number,"gonderi_id": string,"id"?: string,"olusturulma"?: string,"sira"?: number
+                  }
+                  Update: {
+                    "aciklama"?: string | null,"ad"?: string,"adet"?: number,"gonderi_id"?: string,"id"?: string,"olusturulma"?: string,"sira"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gonderi_parcalari_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gonderiler": {
+                  Row: {
+                    "aciklama": string,"adet": number,"baslik": string,"butce_kurus": number | null,"durum": Database["public"]['Enums']["gonderi_durumu"],"gorunurluk": Database["public"]['Enums']["gorunurluk"],"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"sehir": string,"son_tarih": string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aciklama"?: string,"adet": number,"baslik": string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"sehir": string,"son_tarih"?: string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
+                  }
+                  Update: {
+                    "aciklama"?: string,"adet"?: number,"baslik"?: string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id"?: string,"sehir"?: string,"son_tarih"?: string | null,"tur"?: Database["public"]['Enums']["gonderi_turu"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gonderiler_kategori_id_fkey"
+      columns: ["kategori_id"]
+isOneToOne: false
+      referencedRelation: "kategoriler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gonderiler_sahip_id_fkey"
+      columns: ["sahip_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"islem_kaydi": {
+                  Row: {
+                    "ayrinti": NonNullable<Json>,"eylem": string,"hedef_id": string | null,"hedef_tablo": string | null,"id": string,"olusturulma": string,"yapan_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ayrinti"?: NonNullable<Json>,"eylem": string,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
+                  }
+                  Update: {
+                    "ayrinti"?: NonNullable<Json>,"eylem"?: string,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"itirazlar": {
+                  Row: {
+                    "acan_id": string,"anlasma_id": string,"durum": Database["public"]['Enums']["itiraz_durumu"],"gerekce": string,"guncellenme": string,"id": string,"karar": string | null,"karar_veren_id": string | null,"karar_zamani": string | null,"olusturulma": string,"yanit": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acan_id": string,"anlasma_id": string,"durum"?: Database["public"]['Enums']["itiraz_durumu"],"gerekce": string,"guncellenme"?: string,"id"?: string,"karar"?: string | null,"karar_veren_id"?: string | null,"karar_zamani"?: string | null,"olusturulma"?: string,"yanit"?: string | null
+                  }
+                  Update: {
+                    "acan_id"?: string,"anlasma_id"?: string,"durum"?: Database["public"]['Enums']["itiraz_durumu"],"gerekce"?: string,"guncellenme"?: string,"id"?: string,"karar"?: string | null,"karar_veren_id"?: string | null,"karar_zamani"?: string | null,"olusturulma"?: string,"yanit"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "itirazlar_acan_id_fkey"
+      columns: ["acan_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "itirazlar_anlasma_id_fkey"
+      columns: ["anlasma_id"]
+isOneToOne: false
+      referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "itirazlar_karar_veren_id_fkey"
+      columns: ["karar_veren_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"kapora_kayitlari": {
+                  Row: {
+                    "anlasma_id": string,"dekont_yolu": string | null,"gonderen_id": string,"gonderim_tarihi": string,"id": string,"olusturulma": string,"onay_zamani": string | null,"onaylandi": boolean,"onaylayan_id": string | null,"tutar_kurus": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anlasma_id": string,"dekont_yolu"?: string | null,"gonderen_id": string,"gonderim_tarihi"?: string,"id"?: string,"olusturulma"?: string,"onay_zamani"?: string | null,"onaylandi"?: boolean,"onaylayan_id"?: string | null,"tutar_kurus": number
+                  }
+                  Update: {
+                    "anlasma_id"?: string,"dekont_yolu"?: string | null,"gonderen_id"?: string,"gonderim_tarihi"?: string,"id"?: string,"olusturulma"?: string,"onay_zamani"?: string | null,"onaylandi"?: boolean,"onaylayan_id"?: string | null,"tutar_kurus"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "kapora_kayitlari_anlasma_id_fkey"
+      columns: ["anlasma_id"]
+isOneToOne: false
+      referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "kapora_kayitlari_gonderen_id_fkey"
+      columns: ["gonderen_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "kapora_kayitlari_onaylayan_id_fkey"
+      columns: ["onaylayan_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"kategoriler": {
+                  Row: {
+                    "ad": string,"id": string,"olusturulma": string,"sira": number,"slug": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ad": string,"id"?: string,"olusturulma"?: string,"sira"?: number,"slug": string
+                  }
+                  Update: {
+                    "ad"?: string,"id"?: string,"olusturulma"?: string,"sira"?: number,"slug"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"kullanici_rolleri": {
+                  Row: {
+                    "id": string,"kullanici_id": string,"olusturulma": string,"rol": Database["public"]['Enums']["rol"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"kullanici_id": string,"olusturulma"?: string,"rol": Database["public"]['Enums']["rol"]
+                  }
+                  Update: {
+                    "id"?: string,"kullanici_id"?: string,"olusturulma"?: string,"rol"?: Database["public"]['Enums']["rol"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "kullanici_rolleri_kullanici_id_fkey"
+      columns: ["kullanici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"mesajlar": {
+                  Row: {
+                    "gonderen_id": string,"icerik": string,"id": string,"okundu": boolean,"olusturulma": string,"sohbet_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "gonderen_id": string,"icerik": string,"id"?: string,"okundu"?: boolean,"olusturulma"?: string,"sohbet_id": string
+                  }
+                  Update: {
+                    "gonderen_id"?: string,"icerik"?: string,"id"?: string,"okundu"?: boolean,"olusturulma"?: string,"sohbet_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mesajlar_gonderen_id_fkey"
+      columns: ["gonderen_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mesajlar_sohbet_id_fkey"
+      columns: ["sohbet_id"]
+isOneToOne: false
+      referencedRelation: "sohbetler"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiller": {
+                  Row: {
+                    "ad_soyad": string,"guncellenme": string,"id": string,"olusturulma": string,"telefon": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ad_soyad"?: string,"guncellenme"?: string,"id": string,"olusturulma"?: string,"telefon"?: string | null
+                  }
+                  Update: {
+                    "ad_soyad"?: string,"guncellenme"?: string,"id"?: string,"olusturulma"?: string,"telefon"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"puanlar": {
+                  Row: {
+                    "anlasma_id": string,"id": string,"olusturulma": string,"puan": number,"puanlanan_id": string,"puanlayan_id": string,"yorum": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anlasma_id": string,"id"?: string,"olusturulma"?: string,"puan": number,"puanlanan_id": string,"puanlayan_id": string,"yorum"?: string | null
+                  }
+                  Update: {
+                    "anlasma_id"?: string,"id"?: string,"olusturulma"?: string,"puan"?: number,"puanlanan_id"?: string,"puanlayan_id"?: string,"yorum"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "puanlar_anlasma_id_fkey"
+      columns: ["anlasma_id"]
+isOneToOne: false
+      referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "puanlar_puanlanan_id_fkey"
+      columns: ["puanlanan_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "puanlar_puanlayan_id_fkey"
+      columns: ["puanlayan_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sohbetler": {
+                  Row: {
+                    "alici_id": string,"anlasma_id": string | null,"id": string,"olusturulma": string,"saglayici_id": string,"teklif_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alici_id": string,"anlasma_id"?: string | null,"id"?: string,"olusturulma"?: string,"saglayici_id": string,"teklif_id"?: string | null
+                  }
+                  Update: {
+                    "alici_id"?: string,"anlasma_id"?: string | null,"id"?: string,"olusturulma"?: string,"saglayici_id"?: string,"teklif_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sohbetler_alici_id_fkey"
+      columns: ["alici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sohbetler_anlasma_id_fkey"
+      columns: ["anlasma_id"]
+isOneToOne: false
+      referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sohbetler_saglayici_id_fkey"
+      columns: ["saglayici_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sohbetler_teklif_id_fkey"
+      columns: ["teklif_id"]
+isOneToOne: false
+      referencedRelation: "teklifler"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"stok_urunleri": {
+                  Row: {
+                    "aciklama": string,"ad": string,"aktif": boolean,"birim": string,"gorsel_yolu": string | null,"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"stok_adedi": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aciklama"?: string,"ad": string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"stok_adedi"?: number
+                  }
+                  Update: {
+                    "aciklama"?: string,"ad"?: string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id"?: string,"stok_adedi"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stok_urunleri_kategori_id_fkey"
+      columns: ["kategori_id"]
+isOneToOne: false
+      referencedRelation: "kategoriler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stok_urunleri_sahip_id_fkey"
+      columns: ["sahip_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teklifler": {
+                  Row: {
+                    "birim_fiyat_kurus": number,"durum": Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gonderi_id": string,"guncellenme": string,"id": string,"kalip_maliyeti_kurus": number,"not_metni": string | null,"numune": boolean,"olusturulma": string,"sure_gun": number,"veren_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "birim_fiyat_kurus": number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet": number,"gonderi_id": string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"not_metni"?: string | null,"numune"?: boolean,"olusturulma"?: string,"sure_gun": number,"veren_id": string
+                  }
+                  Update: {
+                    "birim_fiyat_kurus"?: number,"durum"?: Database["public"]['Enums']["teklif_durumu"],"en_az_adet"?: number,"gonderi_id"?: string,"guncellenme"?: string,"id"?: string,"kalip_maliyeti_kurus"?: number,"not_metni"?: string | null,"numune"?: boolean,"olusturulma"?: string,"sure_gun"?: number,"veren_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teklifler_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teklifler_veren_id_fkey"
+      columns: ["veren_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "dogrulanmis_mi":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"rls_eksik_tablolar":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"rol_var_mi":
+{ Args: { "p_rol": Database["public"]['Enums']["rol"] }; Returns: boolean
+                           },
+"yonetici_mi":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
+          }
+          Enums: {
+            "anlasma_durumu": "anlasildi"|"kapora_gonderildi"|"kapora_onaylandi"|"numune_gonderildi"|"numune_onaylandi"|"uretimde"|"teslim_edildi"|"tamamlandi"|"iptal"|"itirazda","basvuru_durumu": "beklemede"|"onaylandi"|"reddedildi","gonderi_durumu": "yayinda"|"kapandi"|"kaldirildi","gonderi_turu": "uretim_talebi"|"toptan_alim"|"stok_ilani","gorunurluk": "herkes"|"dogrulanmis","itiraz_durumu": "acik"|"yanitlandi"|"karara_baglandi","rol": "alici"|"uretici"|"toptanci"|"yonetici","teklif_durumu": "beklemede"|"kabul"|"ret"|"geri_cekildi"|"suresi_doldu"
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "public": {
+          Enums: {
+            "anlasma_durumu": ["anlasildi", "kapora_gonderildi", "kapora_onaylandi", "numune_gonderildi", "numune_onaylandi", "uretimde", "teslim_edildi", "tamamlandi", "iptal", "itirazda"],"basvuru_durumu": ["beklemede", "onaylandi", "reddedildi"],"gonderi_durumu": ["yayinda", "kapandi", "kaldirildi"],"gonderi_turu": ["uretim_talebi", "toptan_alim", "stok_ilani"],"gorunurluk": ["herkes", "dogrulanmis"],"itiraz_durumu": ["acik", "yanitlandi", "karara_baglandi"],"rol": ["alici", "uretici", "toptanci", "yonetici"],"teklif_durumu": ["beklemede", "kabul", "ret", "geri_cekildi", "suresi_doldu"]
+          }
+        }
+} as const
