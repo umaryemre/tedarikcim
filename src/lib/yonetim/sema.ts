@@ -29,6 +29,8 @@ export const ilanKarariSemasi = z
     error: "Bu ilanın bekleyen şikâyeti yok.",
   });
 
+export const urunKaldirmaSemasi = z.object({ urun_id: z.guid(), gerekce });
+
 export const askiSemasi = z.object({
   // Örnek verideki kimlikler md5 ile üretilir; uuid() sürüm hanesini de denetlerdi.
   kullanici_id: z.guid(),

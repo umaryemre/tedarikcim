@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { yazmaSiniri } from "@/lib/yetki/bekleme";
 
 export type AlanHatalari = Record<string, string>;
 
@@ -45,11 +46,14 @@ export function formVerisi(form: FormData, coklu: readonly string[] = []) {
 
 /**
  * Beklenmeyen hatayı günlüğe yazar. Yalnızca eylem adı ve hata kodu; kişisel veri
- * yazılmaz. Hesap askıdaysa nedeni kullanıcıya söylenir.
+ * yazılmaz. Hesap askıdaysa nedeni, veritabanındaki hız sınırı aşıldıysa ne kadar
+ * bekleneceği kullanıcıya söylenir.
  */
 export function hatayiYaz(eylem: string, hata: unknown): Sonuc<never> {
   const { code, status, name } = (hata ?? {}) as { code?: string; status?: number; name?: string };
   if (code === ASKIDA_KODU) return { tamam: false, hata: ASKIDA };
+  const bekle = yazmaSiniri((hata ?? {}) as { code?: string; details?: string });
+  if (bekle) return bekle;
   console.error(`[${eylem}] işlem başarısız`, { code, status, name });
   return { tamam: false, hata: GENEL_HATA };
 }

@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 12. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır.
+**Son güncelleme:** Faz 13. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır.
 
 ## Uygulama
 
@@ -15,6 +15,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/globals.css` | Tailwind girişi; renk, köşe ve yazı tipi değişkenleri (yalnızca açık tema) |
 | `src/app/favicon.ico` | Site simgesi |
 | `src/components/ui/` | shadcn bileşenleri: `button`, `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
+| `src/instrumentation-client.ts` | Tarayıcıda ilk çalışan kod: Zod'un `eval` denemesini kapatır (CSP) |
 | `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir |
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
 | `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
@@ -36,7 +37,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/yonetim/islem-kaydi/` | İşlem kaydı: kişi, işlem, tarih filtresi (imleçli) |
 | `src/app/yonetim/itirazlar/` | İtiraz listesi (`?liste=kararli`, imleçli); `[id]` itirazın dosyası: açıklama, yanıt, adımlar, dekont, yazışma, karar |
 | `src/app/api/ai/` | `talep/route.ts`, `parca/route.ts`: öneri uçları; gövdeleri `lib/ai/oneri.ts` içindedir |
-| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `ListeKarti` (ilan, ürün ve firma kartının ortak gövdesi, `IZGARA`); `SonucIletisi`; `UstMenu`, `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe) |
+| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `ListeKarti` (ilan, ürün ve firma kartının ortak gövdesi, `IZGARA`); `SonucIletisi`; `ust-menu` (`HesapMenusu`, `UstMenu`; iki sabit satır), `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe) |
 | `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak, isteğe bağlı onay penceresi (`onay`); etiket, alan, yardım metni |
 | `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
 | `src/components/gonderi/` | `gonderi-karti` (kart, liste, iskelet), `gonderi-formu`, `parca-listesi`, `gorsel-alani`, `rozetler`, `durum-dugmesi`; `filtre-cubugu` (istemci), `etkin-filtreler` |
@@ -46,12 +47,12 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/components/anlasma/` | `adim-cubugu` (tek adım çubuğu), `gecis-dugmesi` (onay pencereli adım), `kapora-formu` (istemci), `kapora-bolumu`, `kosullar`, `zaman-cizelgesi`, `anlasma-karti`, `rozetler` |
 | `src/components/puan/` | `yildiz-secimi` (klavyeyle puan), `puan-formu` (istemci), `puan-bolumu` (sipariş ekranında), `puan-kaydi`, `puan-degeri` |
 | `src/components/itiraz/` | `itiraz-formu`, `yanit-formu`, `karar-formu` (istemci), `itiraz-kaydi` (tarafların ve yöneticinin gördüğü ortak görünüm), `itiraz-bolumu`, `ek-alani`, `rozetler` |
-| `src/components/yonetim/` | `yonetim-tablosu` (bütün yönetim listelerinin tablosu, gezinmesi), `yonetim-menusu`, `kayit-tablosu`, `ilan-karar-formu`, `aski-formu` (istemci), rozetler |
+| `src/components/yonetim/` | `yonetim-tablosu` (bütün yönetim listelerinin tablosu, gezinmesi), `yonetim-menusu`, `kayit-tablosu`, `ilan-karar-formu`, `urun-kaldirma-formu` (ürün sayfasında), `aski-formu` (istemci), rozetler |
 | `src/components/sikayet/` | `sikayet-formu` (istemci), `sikayet-bolumu` (ilan ayrıntısının altında) |
 | `src/components/mesaj/` | `sohbet` (istemci: canlı kanal, gönderim, eskileri yükleme), `mesaj-balonu`, `yazma-alani`, `sohbet-dugmesi` ("Mesaj yaz"), `sohbet-satiri` |
 | `src/components/bildirim/` | `bildirim-zili` (menüdeki canlı sayaç), `bildirim-satiri`, `tumunu-okundu-dugmesi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
-| `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
+| `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` (sayaç, bağlantı adresi), `bekleme.ts` (kalan süre iletisi, saf), `guvenlik-basliklari.ts` (CSP ve diğer başlıklar, saf) |
 | `src/lib/form/` | `sonuc.ts` (`Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük), `dosya.ts` (özel depoya belge yükleme ve silme), `belge-yaniti.ts` (imzalı bağlantıya yönlendirme) |
 | `src/lib/kimlik/`, `src/lib/profil/` | Şemalar ve sunucu işlemleri; `profil/iller.ts` 81 il |
 | `src/lib/dogrulama/` | `kurallar.ts` (vergi no, dosya türü, imleç), şema, sorgular, işlemler |
@@ -63,7 +64,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/bildirim/` | `metin.ts` (tür → metin), `liste.ts` (sayfalı liste, okunmamış sayısı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/puan/` | `kurallar.ts` (ölçütler, ortalama, puan durumu; saf), `liste.ts` (sayfalı puanlar), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/itiraz/` | `kurallar.ts` (yanıt ve karar kuralları, saf), `liste.ts` (yönetici listesi, yazışma), `sorgular.ts`, `sema.ts`, `islemler.ts` |
-| `src/lib/yonetim/` | `liste.ts` (özet, şikâyet ve kullanıcı sorguları), `sorgular.ts`, `sema.ts`, `islemler.ts` (ilan kararı, hesap askısı) |
+| `src/lib/yonetim/` | `liste.ts` (özet, şikâyet ve kullanıcı sorguları), `sorgular.ts`, `sema.ts`, `islemler.ts` (ilan kararı, ürün kaldırma, hesap askısı) |
 | `src/lib/islem-kaydi/` | `metin.ts` (işlem adları, ilgili kaydın bağlantısı), `filtre.ts` (filtre ↔ adres), `liste.ts`, `sorgular.ts` |
 | `src/lib/sikayet/` | `sema.ts`, `sorgular.ts`, `islemler.ts` |
 | `src/lib/ai/` | `oneri.ts` (uçların ortak gövdesi, şema denetimi ve yeniden isteme), `gorevler.ts` (iki işin talimatı, çıktı şeması ve denetimi), `metin.ts` (kişisel veri gizleme, veri alanı, dayanak denetimi, yarım JSON; saf), `forma.ts` (önerinin forma yazılışı, saf), `sema.ts` (istek, sonuç, akış olayları), `saglayici.ts` (tür), `claude.ts`, `sahte.ts` (anahtarsız deneme), `ayarlar.ts` (ortam değişkenleri), `kullanim.ts` (kota ve kullanım kaydı). Eşleştirme: `eslestirme.ts` (firma arama, talep önerileri, uygun talepler), `vektor.ts` (servis, süre sınırı, yedek davranış), `vektor-modeli.ts` (yerel model, bekleyenleri işleme), `oneri-nedeni.ts`, `firma-arama.ts` (şema, adres) |
@@ -92,11 +93,16 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_yonetici.sql` | `ilan_sikayetleri`; gerekçeli işlem kaydı, `ilan_kaldir()`, `sikayetleri_yersiz_bul()`, `hesap_askisi()`, askı engeli tetikleyicileri, `yonetim_ozeti()`, `kullanici_ara()`, `islem_kaydi_ara()` |
 | `supabase/migrations/…_ai_kullanimi.sql` | `ai_kullanimi`; `ai_hakki_al()` (kotayı aşmadan hak ayırır), `ai_kullanilan_hak()` |
 | `supabase/migrations/…_eslestirme.sql` | pgvector, `arama_kayitlari` ve tetikleyicileri, HNSW dizinleri; `firma_ara()`, `talep_onerileri()`, `uygun_talepler()`, `kayit_onerilebilir()`, `eslesme_esigi()` |
+| `supabase/migrations/…_denetim.sql` | `hiz_siniri_bekle()`, `yazma_siniri()` tetikleyicileri; uzunluk ve satır sayısı sınırları, dekont denetimi, teklifli talebin korunması, `teklifler.kapora_orani`, `urun_kaldir()`, depo kuralları, saklanan sözcük vektörü |
 | `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |
+| `tests/yetki/rol-matrisi.test.ts`, `denetim.test.ts` | Bütün tablolar × roller; Faz 13'te kapatılan açıklar |
+| `tests/olcum/sorgular.test.ts` | Büyük veride uygulamanın sorgu süreleri; sınır 200 ms |
 | `tests/degerlendirme/ornek-talepler.json` | Aramanın değerlendirme kümesi: talep ve beklenen firma |
 | `vitest.yetki.config.mts`, `scripts/yetki-testi.mjs` | Yetki testi ayarı ve betiği |
+| `vitest.olcum.config.mts`, `scripts/buyuk-veri.sql` | Sorgu ölçümünün ayarı ve 10.000 ilanlık verisi (yalnızca yerel) |
+| `scripts/lighthouse-olc.mjs` | Dört ekranın Lighthouse ölçümü; Lighthouse ayrıca kurulur (dosyanın başında yazar) |
 | `scripts/yerel-supabase.mjs` | Betiklerin ortak işlevi: adresleri `supabase status` çıktısından okur |
 | `scripts/vektorleri-hesapla.mjs`, `scripts/oneri-degerlendir.mjs` | Bekleyen vektörleri hesaplar; aramayı değerlendirme kümesiyle ölçer |
 
@@ -105,7 +111,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | Dosya | Görev |
 |---|---|
 | `package.json`, `package-lock.json` | Komutlar, bağımlılıklar ve kilitli sürümler |
-| `next.config.ts` | Next.js ayarları: önbellek bileşenleri, izinli görsel adresi, Turbopack ile Tailwind |
+| `next.config.ts` | Next.js ayarları: güvenlik başlıkları, önbellek bileşenleri, izinli görsel adresi, Turbopack ile Tailwind |
 | `tsconfig.json` | TypeScript ayarları; `@/*` kısayolu `src/*` klasörünü gösterir |
 | `eslint.config.mjs` | Next.js ve TypeScript lint kuralları |
 | `components.json` | shadcn ayarları (`npx shadcn@latest add` bunu okur) |
@@ -127,6 +133,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `docs/roadmap/` | Ana plan ve faz dosyaları |
 | `docs/TEKNOLOJILER.md` | Sürümler ve seçim nedenleri |
 | `docs/DEGERLENDIRME.md` | Vektör modeli karşılaştırması ve önerilerin sonuç tablosu |
+| `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları, önce/sonra değerleri |
 | `docs/SOZLESME.md` | Adlandırma, roller, tablolar, sayfa haritası |
 | `docs/oturumlar/` | Oturum kayıtları |
 | `.cursor/rules/` | Dört ilkenin ayrıntılı kuralları |
@@ -145,6 +152,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run db:durum` | Yerel adresler ve anahtarlar |
 | `npm run db:sifirla` | Yerel veritabanını baştan kurar: geçişler ve örnek veri |
 | `npm run test:yetki` | Yetki testleri (yerel Supabase açık olmalı; atlanmaz, açık değilse hata verir) |
+| `npm run olc:sorgu` | Sorgu sürelerini ölçer; önce `scripts/buyuk-veri.sql` yüklenir |
 | `npm run db:tipler` | Veritabanı türlerini yeniden üretir |
 | `npm run ai:vektor` | Bekleyen vektörleri hesaplar; ilk çalıştırmada modeli indirir (yaklaşık 215 MB, `.modeller/`) |
 | `npm run ai:olc` | Firma aramasını örnek taleplerle ölçer |

@@ -62,6 +62,7 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 - **TypeScript 5.9.3:** npm'de 7.0.2 yayında. Proje, iskeletin kurduğu 5 ana sürümünde kalır; ana sürüm yükseltmesi ayrı bir iş olarak, lint ve build denenerek yapılır.
 - **Next.js 16.5.1, Tailwind CSS 4.3.5, ESLint 10.17.0:** küçük sürüm yükseltmesi Faz 1'de yapıldı; lint, test ve build geçti.
 - **`@types/node` 24:** çalışma ortamı Node 24 olduğu için 20'den yükseltildi.
+- **Lighthouse 13.9.1 projeye eklenmedi:** yalnızca ölçüm yapılırken `npm install --no-save` ile kurulur; bağımlılık listesini ve CI süresini büyütmez.
 - **shadcn/ui paket değildir:** bileşen kodu `src/components/ui/` altına kopyalanır. Yeni bileşen `npx shadcn@latest add <ad>` ile eklenir; ayarları `components.json` içindedir.
 - **Supabase'in deneysel yeni yerel yığını** (`SUPABASE_EXPERIMENTAL_STACK_ENABLED`) kullanılmadı; kararlı yığınla devam edilir.
 - **Vektör modeli:** `onnx-community/embeddinggemma-300m-ONNX`, q4. Ölçüm tablosu [DEGERLENDIRME.md](DEGERLENDIRME.md) içindedir. Claude API vektör üretmez; ayrı bir vektör servisi yeni hesap ve anahtar isterdi. Model, Gemma kullanım koşullarıyla dağıtılır. İlk kullanımda Hugging Face'ten indirilir, depoya girmez.

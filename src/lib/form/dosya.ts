@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { dosyaTuruBul } from "@/lib/dogrulama/kurallar";
 import type { Database } from "@/lib/supabase/veritabani";
 import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
+import { cokDeneme } from "@/lib/yetki/bekleme";
 import { ALAN_HATASI, hatayiYaz, type Sonuc } from "./sonuc";
 
 /**
@@ -22,7 +23,10 @@ export async function belgeYukle(
   }
   const yol = `${klasor}/${randomUUID()}.${tur.uzanti}`;
   const { error } = await supabase.storage.from(depo).upload(yol, baytlar, { contentType: tur.mime });
-  return error ? { hata: hatayiYaz(`${depo}-yukle`, error) } : { yol };
+  if (!error) return { yol };
+  const sonuc = hatayiYaz(`${depo}-yukle`, error);
+  // Klasör kullanıcının kendisinindir; depo yine de reddettiyse saatlik yükleme sınırı dolmuştur.
+  return { hata: "status" in error && error.status === 403 ? cokDeneme(3600) : sonuc };
 }
 
 /** Kaydı yazılamayan belgeyi siler; kullanıcının silme yetkisi olmadığı için sunucu yoluyla. */

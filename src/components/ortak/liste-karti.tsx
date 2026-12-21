@@ -23,7 +23,7 @@ export function ListeKarti({
   baslik: string;
   yol: string;
   /** Kart bir bölümün içindeyse başlık sırası bozulmasın diye değişir. */
-  baslikEtiketi?: "h2" | "h4";
+  baslikEtiketi?: "h2" | "h3" | "h4";
   children: ReactNode;
 }) {
   return (

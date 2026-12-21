@@ -6,7 +6,7 @@ import { z } from "zod";
 import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu } from "@/lib/yetki/oturum";
 import { ortalama } from "./kurallar";
 import { PUAN_SEMALARI } from "./sema";
@@ -42,9 +42,8 @@ export async function puanVer(_onceki: Sonuc | null, form: FormData): Promise<So
 
     const girdi = PUAN_SEMALARI[alici ? "alici" : "saglayici"].safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
-    if (!(await hizSiniriIcinde("anlasma", oturum.kullaniciId))) {
-      return { tamam: false, hata: HIZ_SINIRI_ILETISI };
-    }
+    const bekle = await hizSiniri("anlasma", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const { anlasma_id, yorum, ...olcutler } = girdi.data;
     const { error } = await supabase.from("puanlar").insert({

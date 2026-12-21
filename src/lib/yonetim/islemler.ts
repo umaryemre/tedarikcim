@@ -12,10 +12,10 @@ import {
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
-import { askiSemasi, GEREKCE_KISA, ilanKarariSemasi } from "./sema";
+import { askiSemasi, GEREKCE_KISA, ilanKarariSemasi, urunKaldirmaSemasi } from "./sema";
 
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const YETKISIZ: Sonuc<never> = { tamam: false, hata: "Bu işlemi yalnızca yönetici yapabilir." };
+const YETKISIZ: Sonuc<never> & { tamam: false } = { tamam: false, hata: "Bu işlemi yalnızca yönetici yapabilir." };
 
 /** Yönetici işlevlerinin hata kodlarını Türkçe sonuca çevirir. */
 function kararHatasi(eylem: string, kod: string, yetkisiz: string, degismis: string, hata: unknown): Sonuc<never> {
@@ -64,6 +64,36 @@ export async function ilanKarariVer(_onceki: Sonuc | null, form: FormData): Prom
     return hatayiYaz("ilan-karar", hata);
   }
   // Akış, teklifler, ilanın kendisi ve bildirim sayısı birlikte değişir.
+  revalidatePath("/", "layout");
+  redirect(hedef);
+}
+
+/** Tek bir stok ürününü katalogdan kaldırır; kural ve kayıt ilan kaldırmayla aynıdır. */
+export async function urunKaldir(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
+  let hedef: string;
+  try {
+    const oturum = await islemOturumu();
+    if (!oturum) return OTURUMSUZ;
+    if (!rolVarMi(oturum, "yonetici")) return YETKISIZ;
+    const girdi = urunKaldirmaSemasi.safeParse(formVerisi(form));
+    if (!girdi.success) return alanHatasi(girdi.error);
+    const { urun_id, gerekce } = girdi.data;
+
+    const supabase = await sunucuIstemcisi();
+    const { error } = await supabase.rpc("urun_kaldir", { p_urun_id: urun_id, p_gerekce: gerekce });
+    if (error) {
+      return kararHatasi(
+        "urun-kaldir",
+        error.code,
+        YETKISIZ.hata,
+        "Ürün siz bakarken değişti ya da zaten kaldırılmış. Sayfayı yenileyin.",
+        error,
+      );
+    }
+    hedef = `/stok/${urun_id}?sonuc=kaldirildi`;
+  } catch (hata) {
+    return hatayiYaz("urun-kaldir", hata);
+  }
   revalidatePath("/", "layout");
   redirect(hedef);
 }

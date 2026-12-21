@@ -15,6 +15,7 @@
     "db:durum": "supabase status",
     "db:sifirla": "supabase db reset",
     "test:yetki": "node scripts/yetki-testi.mjs",
+    "olc:sorgu": "VITEST_AYARI=vitest.olcum.config.mts node scripts/yetki-testi.mjs",
     "db:tipler": "supabase gen types typescript --local > src/lib/supabase/veritabani.ts",
     "ai:vektor": "node scripts/vektorleri-hesapla.mjs",
     "ai:olc": "node scripts/oneri-degerlendir.mjs"

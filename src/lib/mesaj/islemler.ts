@@ -6,7 +6,7 @@ import { imlecOku } from "@/lib/dogrulama/kurallar";
 import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, oturumOku } from "@/lib/yetki/oturum";
 import type { MesajSayfasi } from "./kurallar";
 import { mesajSayfasi, type ListedekiMesaj } from "./liste";
@@ -14,10 +14,6 @@ import { iletisimMaskele } from "./maskeleme";
 import { mesajSayfasiSemasi, mesajSemasi, sohbetAcSemasi } from "./sema";
 
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_MESAJ: Sonuc<never> = {
-  tamam: false,
-  hata: "Çok hızlı mesaj gönderiyorsunuz. Bir dakika bekleyip yeniden deneyin.",
-};
 const SOHBET_YOK: Sonuc<never> = { tamam: false, hata: "Bu sohbete yazma yetkiniz yok." };
 
 /** Teklifin sohbetini açar (varsa olanı bulur) ve o sayfaya gider. */
@@ -28,7 +24,8 @@ export async function sohbetAc(_onceki: Sonuc | null, form: FormData): Promise<S
     if (!oturum) return OTURUMSUZ;
     const girdi = sohbetAcSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
-    if (!(await hizSiniriIcinde("sohbet", oturum.kullaniciId))) return COK_MESAJ;
+    const bekle = await hizSiniri("sohbet", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     // Taraf olma koşulunu, teklifi kilitleyen veritabanı işlevi denetler.
     const supabase = await sunucuIstemcisi();
@@ -60,7 +57,8 @@ export async function mesajGonder(
     const girdi = mesajSemasi.safeParse(ham);
     if (!girdi.success) return { tamam: false, hata: girdi.error.issues[0].message };
     const { id, sohbet_id, icerik } = girdi.data;
-    if (!(await hizSiniriIcinde("mesaj", oturum.kullaniciId))) return COK_MESAJ;
+    const bekle = await hizSiniri("mesaj", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data: sohbet, error: okumaHatasi } = await supabase
@@ -95,7 +93,6 @@ export async function mesajGonder(
         .maybeSingle();
       if (kayitli) return { tamam: true, veri: kayitli };
     }
-    if (error.code === "PT429") return COK_MESAJ;
     if (error.code === "42501") return SOHBET_YOK;
     const ileti = kisitIletisi(error.message);
     return ileti ? { tamam: false, hata: ileti } : hatayiYaz("mesaj-gonder", error);

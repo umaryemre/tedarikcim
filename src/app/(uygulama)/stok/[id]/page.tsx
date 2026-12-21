@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Info } from "lucide-react";
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
@@ -13,11 +14,12 @@ import { FiyatHesaplayici } from "@/components/stok/fiyat-hesaplayici";
 import { FiyatTablosu } from "@/components/stok/fiyat-tablosu";
 import { KatalogDisiRozeti, StokRozeti } from "@/components/stok/rozetler";
 import { UrunDurumuDugmesi } from "@/components/stok/urun-durumu-dugmesi";
+import { UrunKaldirmaFormu } from "@/components/yonetim/urun-kaldirma-formu";
 import { Button } from "@/components/ui/button";
 import { sayiYaz } from "@/lib/bicim";
 import { enAzSiparis } from "@/lib/stok/kurallar";
 import { urunOku } from "@/lib/stok/sorgular";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
 
 type Ozellikler = PageProps<"/stok/[id]">;
 
@@ -38,6 +40,7 @@ const SONUC_ILETISI: Record<string, string> = {
   eklendi: "Ürün kataloğa eklendi.",
   guncellendi: "Değişiklikler kaydedildi.",
 };
+const KALDIRILDI = "Ürün katalogdan kaldırıldı ve toptancıya bildirildi.";
 
 async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "searchParams">) {
   const [{ id }, { sonuc }, oturum] = await Promise.all([params, searchParams, oturumOku()]);
@@ -46,7 +49,14 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
 
   const { ad, birim, stok_adedi, kademeler, firma, gorsel, aktif } = urun;
   const sahibi = oturum?.kullaniciId === urun.sahip_id;
-  const ileti = sahibi && typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
+  const yonetici = oturum !== null && rolVarMi(oturum, "yonetici");
+  const kaldirildi = urun.kaldirilma !== null;
+  const ileti =
+    yonetici && kaldirildi && sonuc === "kaldirildi"
+      ? KALDIRILDI
+      : sahibi && typeof sonuc === "string"
+        ? SONUC_ILETISI[sonuc]
+        : undefined;
   const enAz = enAzSiparis(kademeler);
 
   return (
@@ -72,7 +82,22 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         </div>
       </header>
 
-      {sahibi && (
+      {kaldirildi && (
+        <p className="flex gap-2 rounded-lg border bg-muted p-4">
+          <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
+          <span>
+            <strong className="font-semibold">Bu ürün yönetici tarafından kaldırıldı.</strong> Katalogda
+            görünmez; düzenlenemez ve geri konamaz.
+            {urun.kaldirma_gerekcesi && (
+              <span className="mt-1 block whitespace-pre-line wrap-anywhere">
+                <strong className="font-semibold">Gerekçe:</strong> {urun.kaldirma_gerekcesi}
+              </span>
+            )}
+          </span>
+        </p>
+      )}
+
+      {sahibi && !kaldirildi && (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           <Button asChild variant="outline">
             <Link href={`/stok/${id}/duzenle`}>Düzenle</Link>
@@ -126,6 +151,12 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         <Button asChild variant="outline" className="sm:w-fit">
           <Link href={`/stok?firma=${firma.id}`}>Toptancının bütün ürünleri</Link>
         </Button>
+      )}
+
+      {yonetici && !kaldirildi && (
+        <Bolum baslik="Yönetici kararı">
+          <UrunKaldirmaFormu urunId={id} />
+        </Bolum>
       )}
     </article>
   );

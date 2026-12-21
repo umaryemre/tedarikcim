@@ -13,13 +13,12 @@ import {
   type Sonuc,
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { ACIKLAMA_KISA, GEREKCE_KISA, itirazSemasi, kararSemasi, yanitSemasi } from "./sema";
 
 const DEPO = "itiraz-ekleri";
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 const YETKISIZ: Sonuc<never> = {
   tamam: false,
   hata: "Bu işlemi siz yapamazsınız. Sayfayı yenileyip durumu kontrol edin.",
@@ -64,7 +63,8 @@ export async function itirazAc(_onceki: Sonuc | null, form: FormData): Promise<S
     const girdi = itirazSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { anlasma_id, surum, neden, aciklama, ek } = girdi.data;
-    if (!(await hizSiniriIcinde("anlasma", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("anlasma", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     // Dosya yüklenmeden önceki denetim; asıl karar kilit altında itiraz_ac'tadır.
     const supabase = await sunucuIstemcisi();
@@ -112,7 +112,8 @@ export async function itirazYanitla(_onceki: Sonuc | null, form: FormData): Prom
     const girdi = yanitSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { itiraz_id, yanit, ek } = girdi.data;
-    if (!(await hizSiniriIcinde("anlasma", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("anlasma", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data: itiraz, error: okumaHatasi } = await supabase

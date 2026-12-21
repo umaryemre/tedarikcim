@@ -27,6 +27,6 @@ async function Icerik({ params }: Pick<Ozellikler, "params">) {
   const { id } = await params;
   const oturum = await oturumIste(`/stok/${id}/duzenle`);
   const [urun, kategoriler] = await Promise.all([urunOku(id), kategorileriOku()]);
-  if (urun?.sahip_id !== oturum.kullaniciId) notFound();
+  if (urun?.sahip_id !== oturum.kullaniciId || urun.kaldirilma) notFound();
   return <UrunFormu kategoriler={kategoriler} urun={urun} />;
 }

@@ -92,6 +92,7 @@ describe("yönetici işlemleri", () => {
     ]);
     return [
       [yonetim.ilanKarariVer, { gonderi_id: ID, karar: "kaldir", gerekce: GEREKCE }],
+      [yonetim.urunKaldir, { urun_id: ID, gerekce: GEREKCE }],
       [yonetim.hesapAskisiDegistir, { kullanici_id: ID, askida: "1", gerekce: GEREKCE }],
       [dogrulama.basvuruyuOnayla, { basvuru_id: ID }],
       [dogrulama.basvuruyuReddet, { basvuru_id: ID, ret_gerekcesi: GEREKCE }],

@@ -16,6 +16,14 @@ export function supabaseAcikAnahtari(): string {
   );
 }
 
+/**
+ * Oturum çerezi yayında yalnızca https ile gider. Tarayıcıdaki canlı bağlantı belirteci
+ * okuduğu için `httpOnly` olamaz; betik eklenmesine karşı içerik güvenlik kuralı vardır.
+ */
+export function cerezAyarlari() {
+  return { secure: supabaseAdresi().startsWith("https:"), sameSite: "lax" as const, path: "/" };
+}
+
 /** Supabase bağlanmamış ortamda (ör. ayarsız önizleme) tanıtım sayfası yine açılabilsin diye. */
 export function supabaseAyarliMi(): boolean {
   return Boolean(

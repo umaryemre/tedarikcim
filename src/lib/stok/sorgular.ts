@@ -34,6 +34,7 @@ export const urunOku = cache(async (id: string) => {
     .from("stok_urunleri")
     .select(
       `id, sahip_id, ad, aciklama, kategori_id, birim, stok_adedi, gorsel_yolu, aktif,
+       kaldirilma, kaldirma_gerekcesi,
        kategori:kategoriler(ad), firma(id, ad, sehir, dogrulandi),
        kademeler:fiyat_kademeleri(en_az_adet, birim_fiyat_kurus)`,
     )

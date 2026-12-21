@@ -74,7 +74,7 @@ export function GonderiListesiIskeleti({
   etiket?: string;
 }) {
   return (
-    <div role="status">
+    <div role="status" data-yukleniyor>
       <span className="sr-only">{etiket}</span>
       <div aria-hidden className={IZGARA}>
         {Array.from({ length: kart }, (_, sira) => (

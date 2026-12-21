@@ -2,7 +2,7 @@ import "server-only";
 import { connection } from "next/server";
 import { gonderileriOku } from "@/lib/gonderi/sorgular";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import type { Oturum } from "@/lib/yetki/oturum";
 import { firmaNedeni, talepNedeni } from "./oneri-nedeni";
 import { aramaVektoru, enCok, vektorleriSonraTamamla, vektorleriTamamla } from "./vektor";
@@ -53,9 +53,8 @@ function onerileriKur(satirlar: Eslesme[], firmalar: Map<string, Firma>): FirmaO
  * kullanıcı çok sık aradıysa yalnızca sözcüklerle arar (`benzerlik: false`).
  */
 export async function firmaAra(oturum: Oturum, metin: string) {
-  const vektor = (await hizSiniriIcinde("firma_ara", oturum.kullaniciId))
-    ? await aramaVektoru(metin)
-    : null;
+  const bekle = await hizSiniri("firma_ara", oturum.kullaniciId);
+  const vektor = bekle ? null : await aramaVektoru(metin);
   const supabase = await sunucuIstemcisi();
   const { data, error } = await supabase.rpc("firma_ara", {
     p_metin: metin,
@@ -64,7 +63,7 @@ export async function firmaAra(oturum: Oturum, metin: string) {
   if (error) throw new Error("Firma aranamadı.", { cause: error });
   vektorleriSonraTamamla();
   const firmalar = await firmalariOku(supabase, data.map(({ firma_id }) => firma_id));
-  return { firmalar: onerileriKur(data, firmalar), benzerlik: vektor !== null };
+  return { firmalar: onerileriKur(data, firmalar), benzerlik: vektor !== null, bekle: bekle?.hata ?? null };
 }
 
 export type KapsamOnerisi = {

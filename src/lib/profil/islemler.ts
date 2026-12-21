@@ -6,6 +6,7 @@ import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { SECILEBILIR_ROLLER } from "@/lib/kimlik/sema";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { firmaSemasi, kisiselSemasi, rolSemasi, ureticiFirmaSemasi } from "./sema";
 
@@ -17,6 +18,8 @@ export async function kisiselKaydet(_onceki: Sonuc | null, form: FormData): Prom
     if (!oturum) return OTURUMSUZ;
     const girdi = kisiselSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("profil", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { error } = await supabase
@@ -37,6 +40,8 @@ export async function rolleriKaydet(_onceki: Sonuc | null, form: FormData): Prom
     if (!oturum) return OTURUMSUZ;
     const girdi = rolSemasi.safeParse(formVerisi(form, ["roller"]));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("profil", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const istenen = girdi.data.roller;
     const eklenecek = istenen.filter((rol) => !oturum.roller.includes(rol));
@@ -76,6 +81,8 @@ export async function firmaKaydet(_onceki: Sonuc | null, form: FormData): Promis
       ? ureticiFirmaSemasi.safeParse(formVerisi(form, ["yetenekler"]))
       : firmaSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
+    const bekle = await hizSiniri("profil", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data: guncellenen, error: guncellemeHatasi } = await supabase
