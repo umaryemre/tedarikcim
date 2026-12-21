@@ -2,17 +2,16 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { z } from "zod";
-import type { Imlec } from "@/lib/dogrulama/kurallar";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { akisSayfasi } from "./akis";
+import { akisSayfasi, type AkisSecenekleri } from "./akis";
 import { gorselAdresi } from "./gorseller";
 
 /** Akış sayfası; kartlardaki kapak görselinin imzalı adresiyle birlikte. */
-export async function akisOku(imlec: Imlec | null, sahipId?: string) {
+export async function akisOku(secenekler: AkisSecenekleri) {
   await connection();
-  const { gonderiler, sonraki } = await akisSayfasi(await sunucuIstemcisi(), { imlec, sahipId });
+  const { gonderiler, ...kalan } = await akisSayfasi(await sunucuIstemcisi(), secenekler);
   return {
-    sonraki,
+    ...kalan,
     gonderiler: await Promise.all(
       gonderiler.map(async ({ gorseller, ...gonderi }) => ({
         ...gonderi,
@@ -61,7 +60,7 @@ export type GonderiAyrintisi = NonNullable<Awaited<ReturnType<typeof gonderiOku>
 
 export async function kategorileriOku() {
   const supabase = await sunucuIstemcisi();
-  const { data, error } = await supabase.from("kategoriler").select("id, ad").order("sira").limit(100);
+  const { data, error } = await supabase.from("kategoriler").select("id, ad, slug").order("sira").limit(100);
   if (error) throw new Error("Kategoriler okunamadı.", { cause: error });
   return data;
 }
