@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 15. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır. Temel akışlar uçtan uca testlerle denenir. Yayına hazırlık: ortam denetimi, üst veriler, yasal ve hata sayfaları, yayın planı.
+**Son güncelleme:** Faz 16. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları, yapay zekâ destekli talep düzenleme, parça ayırma, benzerlik araması ve eşleştirme hazır. Temel akışlar uçtan uca testlerle denenir. Yayına hazırlık: ortam denetimi, üst veriler, yasal ve hata sayfaları, yayın planı. Canlıya geçiş: tek adres yönlendirmesi, örnek veri şeridi, canlı örnek veri üreteci, canlı denetim ve duman testleri, teslim belgeleri.
 
 ## Uygulama
 
@@ -22,7 +22,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/favicon.ico` | Site simgesi |
 | `src/components/ui/` | shadcn bileşenleri: `button` (görünümü `button-variants.ts`), `card`, `skeleton`, `input`, `textarea`, `label`, `alert-dialog` |
 | `src/instrumentation-client.ts` | Tarayıcıda ilk çalışan kod: Zod'un `eval` denemesini kapatır (CSP) |
-| `src/proxy.ts` | Oturum çerezini yeniler, oturumsuzu girişe gönderir (sunucu işlemi isteğini yönlendirmez); `proxy.test.ts` |
+| `src/proxy.ts` | www ve http isteğini tek adrese yönlendirir; oturum çerezini yeniler, oturumsuzu girişe gönderir (sunucu işlemi isteğini yönlendirmez); `proxy.test.ts` |
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
 | `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
 | `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar |
@@ -43,7 +43,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/yonetim/islem-kaydi/` | İşlem kaydı: kişi, işlem, tarih filtresi (imleçli) |
 | `src/app/yonetim/itirazlar/` | İtiraz listesi (`?liste=kararli`, imleçli); `[id]` itirazın dosyası: açıklama, yanıt, adımlar, dekont, yazışma, karar |
 | `src/app/api/ai/` | `talep/route.ts`, `parca/route.ts`: öneri uçları; gövdeleri `lib/ai/oneri.ts` içindedir |
-| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `ListeKarti` (ilan, ürün ve firma kartının ortak gövdesi, `IZGARA`); `SonucIletisi`; `ust-menu` (`HesapMenusu`, `UstMenu`; iki sabit satır), `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe) |
+| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `ListeKarti` (ilan, ürün ve firma kartının ortak gövdesi, `IZGARA`); `SonucIletisi`; `ust-menu` (`HesapMenusu`, `UstMenu`; iki sabit satır), `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe); `OrnekVeriUyarisi` (tanıtım sürümünde her sayfanın üstündeki şerit) |
 | `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak, isteğe bağlı onay penceresi (`onay`), koparsa bağlantı iletisi; etiket, alan, yardım metni |
 | `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
 | `src/components/gonderi/` | `gonderi-karti` (kart, liste, iskelet), `gonderi-formu`, `parca-listesi`, `gorsel-alani`, `rozetler`, `durum-dugmesi`; `filtre-cubugu` (istemci), `etkin-filtreler` |
@@ -58,7 +58,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/components/mesaj/` | `sohbet` (istemci: canlı kanal, gönderim, eskileri yükleme), `mesaj-balonu`, `yazma-alani`, `sohbet-dugmesi` ("Mesaj yaz"), `sohbet-satiri` |
 | `src/components/bildirim/` | `bildirim-zili` (menüdeki canlı sayaç), `bildirim-satiri`, `tumunu-okundu-dugmesi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
-| `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` (sayaç, bağlantı adresi), `bekleme.ts` (kalan süre iletisi, saf), `guvenlik-basliklari.ts` (CSP ve diğer başlıklar, saf) |
+| `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` (sayaç, bağlantı adresi), `bekleme.ts` (kalan süre iletisi, saf), `guvenlik-basliklari.ts` (CSP ve diğer başlıklar, saf), `kanonik.ts` (www ve http → tek adres, saf) |
 | `src/lib/form/` | `sonuc.ts` (`Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük), `dosya.ts` (özel depoya belge yükleme ve silme), `belge-yaniti.ts` (imzalı bağlantıya yönlendirme) |
 | `src/lib/kimlik/`, `src/lib/profil/` | Şemalar ve sunucu işlemleri; `profil/iller.ts` 81 il |
 | `src/lib/dogrulama/` | `kurallar.ts` (vergi no, dosya türü, imleç), şema, sorgular, işlemler |
@@ -75,7 +75,8 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/sikayet/` | `sema.ts`, `sorgular.ts`, `islemler.ts` |
 | `src/lib/ai/` | `oneri.ts` (uçların ortak gövdesi, şema denetimi ve yeniden isteme), `gorevler.ts` (iki işin talimatı, çıktı şeması ve denetimi), `metin.ts` (kişisel veri gizleme, veri alanı, dayanak denetimi, yarım JSON; saf), `forma.ts` (önerinin forma yazılışı, saf), `sema.ts` (istek, sonuç, akış olayları), `saglayici.ts` (tür), `claude.ts`, `sahte.ts` (anahtarsız deneme), `ayarlar.ts` (ortam değişkenleri), `kullanim.ts` (kota ve kullanım kaydı). Eşleştirme: `eslestirme.ts` (firma arama, talep önerileri, uygun talepler), `vektor.ts` (servis, süre sınırı, yedek davranış), `vektor-modeli.ts` (yerel model, bekleyenleri işleme), `oneri-nedeni.ts`, `firma-arama.ts` (şema, adres) |
 | `src/lib/ortam/denetim.ts` | Ortam değişkenlerinin tek listesi ve denetimi (eksik, yanlış biçim, yer değiştirmiş anahtar; saf) |
-| `src/lib/site.ts` | Site adı, açıklaması, herkese açık adresi (`siteAdresi`), iletişim adresi; site haritası ve robots listeleri |
+| `src/lib/site.ts` | Site adı, açıklaması, herkese açık adresi (`siteAdresi`), iletişim adresi, örnek veri şeridi (`ornekVeriUyarisiAcik`); site haritası ve robots listeleri |
+| `src/lib/yayin/canli-betikleri.test.ts` | Canlı betiklerinin birim testleri: örnek veri üreteci, HTTP duman testi (taklit sunucu), bağlantı denetimi |
 | `src/components/yasal/yasal-metin.tsx` | Yasal sayfaların ortak gövdesi (içindekiler, bölümler), `IletisimAdresi` |
 | `src/lib/bicim.ts` | Türkçe tarih, saat, sayı, puan ve para biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
@@ -119,6 +120,11 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `scripts/gizli-tara.mjs` | Depoda ve git geçmişinde gizli anahtar arar (`npm run guvenlik:gizli`; CI'da da çalışır) |
 | `scripts/yerel-supabase.mjs` | Betiklerin ortak işlevi: adresleri `supabase status` çıktısından okur |
 | `scripts/vektorleri-hesapla.mjs`, `scripts/oneri-degerlendir.mjs` | Bekleyen vektörleri hesaplar; aramayı değerlendirme kümesiyle ölçer |
+| `scripts/canli-ornek-veri.mjs` | `seed.sql`'den canlı örnek veri üretir (`.canli/ornek-veri.sql`): deneme yöneticisi yok, parola psql değişkeninden, firma adları "(Örnek)" |
+| `scripts/canli-denetim.sql` | Canlı veritabanının salt okunur denetimi (11 satır: RLS, geçişler, eklentiler, `pg_cron`, yönetici, parola, örnek firmalar, depolar) |
+| `scripts/canli-duman.mjs` | Canlı adresin HTTP duman testi: https, www/http yönlendirmesi, başlıklar, açık sayfalar, robots, site haritası, paylaşım görseli, yazı tipi, 404, KVKK adresi |
+| `scripts/baglanti-denetle.mjs` | README ve belgelerdeki bağlantıları denetler (`--dis` ile dış adresler) |
+| `e2e-canli/duman.spec.ts`, `playwright.canli.config.ts` | Canlı adreste tarayıcı duman testi: dört rolle giriş (masaüstü ve 360 px), talep → teklif → kabul → kapora ve dekont → anlık mesaj, yapay zekâ |
 
 ## Yapılandırma
 
@@ -133,8 +139,9 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/config.jsonc` | Yerel Supabase servisleri ve portları |
 | `.env.example` | Ortam değişkenlerinin listesi; yerel ve canlı değerlerin nereden geldiği |
 | `.nvmrc` | Node sürümü; GitHub Actions da bunu okur |
-| `.github/workflows/denetim.yml` | Her birleştirme isteğinde gizli anahtar taraması, lint, tip denetimi, test, build; ayrı işlerde yerel Supabase açılıp yetki testleri ve uçtan uca testler |
-| `.gitignore` | Depoya girmeyenler (`.env`, derleme çıktıları) |
+| `vercel.json` | Vercel ayarı: işlev bölgesi `fra1` (Supabase ile aynı bölge) |
+| `.github/workflows/denetim.yml` | Her birleştirme isteğinde gizli anahtar taraması, belge bağlantıları, lint, tip denetimi, test, build; ayrı işlerde yerel Supabase açılıp yetki testleri ve uçtan uca testler |
+| `.gitignore` | Depoya girmeyenler (`.env`, derleme çıktıları, `.canli/` örnek veri ve yedek çıktıları) |
 
 ## Belgeler ve kurallar
 
@@ -147,8 +154,10 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `docs/roadmap/` | Ana plan ve faz dosyaları |
 | `docs/TEKNOLOJILER.md` | Sürümler ve seçim nedenleri |
 | `docs/DEGERLENDIRME.md` | Vektör modeli karşılaştırması ve önerilerin sonuç tablosu |
-| `docs/YAYIN.md` | Ortam değişkenleri (yerel/canlı), canlıya alma adımları, geri dönüş yolu, kullanıcının yapacakları |
-| `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları (Faz 13); uçtan uca testler, uç durumlar, ekran denetimi, kullanılabilirlik yönergesi (Faz 14) |
+| `docs/YAYIN.md` | Ortam değişkenleri (yerel/canlı), canlıya alma adımları, örnek veri, canlıya geçiş denetim listesi, yedek ve geri dönüş, sürüm etiketi, kullanıcının yapacakları |
+| `docs/TESLIM.md` | Formun A–F maddelerinin tek tek kontrolü, teslimden önce son kontrol |
+| `docs/SUNUM.md` | Canlı sitede tanıtım akışı ve olası sorular |
+| `docs/TEST_RAPORU.md` | Güvenlik ve performans bulguları (Faz 13); uçtan uca testler, uç durumlar, ekran denetimi, kullanılabilirlik yönergesi (Faz 14); canlıya geçiş provası ve canlı sonuç tablosu (Faz 16) |
 | `docs/SOZLESME.md` | Adlandırma, roller, tablolar, sayfa haritası |
 | `docs/oturumlar/` | Oturum kayıtları |
 | `.cursor/rules/` | Dört ilkenin ayrıntılı kuralları |
@@ -173,3 +182,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run ai:vektor` | Bekleyen vektörleri hesaplar; ilk çalıştırmada modeli indirir (yaklaşık 215 MB, `.modeller/`) |
 | `npm run ai:olc` | Firma aramasını örnek taleplerle ölçer |
 | `npm run guvenlik:gizli` | Depoda ve geçmişte gizli anahtar taraması |
+| `npm run belge:baglanti` | Belgelerdeki depo içi bağlantılar; `-- --dis` ile dış adresler |
+| `npm run canli:ornek-veri` | Canlı örnek veri dosyasını üretir (`.canli/ornek-veri.sql`) |
+| `npm run canli:duman -- <adres>` | Canlı adresin HTTP duman testi (`--yerel` ile https ve www atlanır) |
+| `npm run test:canli` | Canlı adreste tarayıcı duman testi (`CANLI_ADRES` ve hesap değişkenleri) |

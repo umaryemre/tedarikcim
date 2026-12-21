@@ -15,7 +15,7 @@ Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda açmak ve teslim dosya
 - [ ] Deneme hesaplarının parolalarının canlıya özel belirlenmesi
 - [ ] Örnek verinin "örnek" olduğu belli olacak biçimde yüklenmesi
 - [ ] Kimlik e-postalarının yönlendirme adreslerinin canlı alan adına ayarlanması
-- [ ] Yedek alma ve geri dönüş adımlarının yazılması
+- [x] Yedek alma ve geri dönüş adımlarının yazılması
 
 ### Yayın
 - [ ] Vercel projesi ve GitHub bağlantısı; `main` dalından otomatik yayın
@@ -36,7 +36,7 @@ Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda açmak ve teslim dosya
 - [ ] `v1.0.0` etiketi
 
 ### Test ve belge
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-16.md`
+- [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-16.md`
 - [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
@@ -49,7 +49,7 @@ Uygulamayı kendi alan adında, SSL ile, gerçek sunucuda açmak ve teslim dosya
 - [ ] Canlı duman testinin tamamı geçer
 - [ ] Önceki sürüme dönüş bir kez denenmiştir
 - [ ] README'deki her bağlantı çalışır
-- [ ] Lint, test ve build yerelde hatasız geçer
+- [x] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
@@ -67,7 +67,7 @@ Gerçek ödeme altyapısı, mobil uygulama mağazaları, reklam ve pazarlama, s�
 - [ ] Lighthouse ölçümü canlı adreste yinelenir ve rapora yazılır
 
 **Kullanıcı deneyimi**
-- [ ] Sistemdeki verinin örnek olduğu demoda açıkça belirtilir
+- [x] Sistemdeki verinin örnek olduğu demoda açıkça belirtilir
 - [ ] Canlı sitede yarım kalmış bağlantı ya da boş sayfa yoktur
 
 **Ön yüz tasarım kalitesi**

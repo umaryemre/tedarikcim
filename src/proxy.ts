@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cerezAyarlari, supabaseAcikAnahtari, supabaseAdresi, supabaseAyarliMi } from "@/lib/supabase/ortam";
+import { kanonikAdres } from "@/lib/yetki/kanonik";
 import { KORUNAN_YOLLAR, OTURUMSUZ_YOLLAR } from "@/lib/yetki/yollar";
 
 /**
@@ -8,6 +9,18 @@ import { KORUNAN_YOLLAR, OTURUMSUZ_YOLLAR } from "@/lib/yetki/yollar";
  * Asıl yetki denetimi burada değil, sayfada ve sunucu işlemindedir.
  */
 export async function proxy(istek: NextRequest) {
+  // www ve http istekleri tek adrese kalıcı yönlenir (docs/YAYIN.md).
+  const kanonik = kanonikAdres(
+    {
+      yol: istek.nextUrl.pathname,
+      sorgu: istek.nextUrl.search,
+      host: istek.headers.get("host"),
+      protokol: istek.headers.get("x-forwarded-proto"),
+    },
+    process.env.NEXT_PUBLIC_SITE_URL,
+  );
+  if (kanonik) return NextResponse.redirect(kanonik, 308);
+
   let yanit = NextResponse.next({ request: istek });
   if (!supabaseAyarliMi()) return yanit;
 
