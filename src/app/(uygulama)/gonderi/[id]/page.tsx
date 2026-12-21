@@ -1,0 +1,173 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense, type ReactNode } from "react";
+import { ImageOff, Info } from "lucide-react";
+import { DurumDugmesi } from "@/components/gonderi/durum-dugmesi";
+import { GonderiDurumuRozeti, GonderiTuruRozeti } from "@/components/gonderi/rozetler";
+import { SonucIletisi } from "@/components/gonderi/sonuc-iletisi";
+import { Bolum } from "@/components/ortak/bolum";
+import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { Yukleniyor } from "@/components/ortak/yukleniyor";
+import { Button } from "@/components/ui/button";
+import { sayiYaz, tarihYaz } from "@/lib/bicim";
+import { GORUNURLUK_ETIKETI } from "@/lib/etiketler";
+import type { GonderiDurumu } from "@/lib/gonderi/kurallar";
+import { gonderiOku, type GonderiAyrintisi } from "@/lib/gonderi/sorgular";
+import { oturumOku } from "@/lib/yetki/oturum";
+
+type Ozellikler = PageProps<"/gonderi/[id]">;
+
+export async function generateMetadata({ params }: Ozellikler): Promise<Metadata> {
+  const gonderi = await gonderiOku((await params).id);
+  return { title: gonderi?.baslik ?? "İlan bulunamadı" };
+}
+
+export default function GonderiSayfasi({ params, searchParams }: Ozellikler) {
+  return (
+    <Suspense fallback={<Yukleniyor satir={4} etiket="İlan yükleniyor…" />}>
+      <Icerik params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+const SONUC_ILETISI: Record<string, string> = {
+  acildi: "İlanınız yayınlandı.",
+  guncellendi: "Değişiklikler kaydedildi.",
+};
+
+async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "searchParams">) {
+  const [{ id }, { sonuc }, oturum] = await Promise.all([params, searchParams, oturumOku()]);
+  const gonderi = await gonderiOku(id);
+  if (!gonderi) notFound();
+
+  const sahibi = oturum?.kullaniciId === gonderi.sahip_id;
+  const ileti = sahibi && typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
+
+  return (
+    <article className="flex max-w-3xl flex-col gap-6">
+      {ileti && <SonucIletisi>{ileti}</SonucIletisi>}
+      <header className="flex flex-col gap-4">
+        <div className="flex flex-wrap gap-2">
+          <GonderiTuruRozeti tur={gonderi.tur} />
+          <GonderiDurumuRozeti durum={gonderi.durum} />
+        </div>
+        <h1 className="text-2xl font-semibold text-balance wrap-anywhere">{gonderi.baslik}</h1>
+        <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+          <span className="wrap-anywhere">
+            {gonderi.firma
+              ? `${gonderi.firma.ad}, ${gonderi.firma.sehir}`
+              : "Firma bilgisi eklenmemiş"}
+          </span>
+          {gonderi.firma?.dogrulandi && <DogrulanmisRozeti />}
+        </div>
+      </header>
+
+      <KapaliUyarisi durum={gonderi.durum} sahibi={sahibi} />
+
+      {sahibi && gonderi.durum !== "kaldirildi" && (
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <Button asChild variant="outline">
+            <Link href={`/gonderi/${gonderi.id}/duzenle`}>Düzenle</Link>
+          </Button>
+          <DurumDugmesi gonderiId={gonderi.id} yayinda={gonderi.durum === "yayinda"} />
+        </div>
+      )}
+
+      {gonderi.gorseller.length > 0 && <Gorseller gonderi={gonderi} />}
+
+      <Bolum baslik="İlan bilgileri">
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <Bilgi ad="Adet">{sayiYaz(gonderi.adet)}</Bilgi>
+          <Bilgi ad="Kategori">{gonderi.kategori?.ad ?? "Kategorisiz"}</Bilgi>
+          <Bilgi ad="Şehir">{gonderi.sehir}</Bilgi>
+          <Bilgi ad="Hedef teslim tarihi">
+            {gonderi.son_tarih ? tarihYaz(gonderi.son_tarih) : "Belirtilmemiş"}
+          </Bilgi>
+          <Bilgi ad="Yayın tarihi">{tarihYaz(gonderi.olusturulma)}</Bilgi>
+          <Bilgi ad="Görünürlük">{GORUNURLUK_ETIKETI[gonderi.gorunurluk]}</Bilgi>
+        </dl>
+      </Bolum>
+
+      <Bolum baslik="Açıklama">
+        <p className="whitespace-pre-line wrap-anywhere">
+          {gonderi.aciklama || "Açıklama yazılmamış."}
+        </p>
+      </Bolum>
+
+      {gonderi.parcalar.length > 0 && (
+        <Bolum baslik="Parça listesi">
+          <ol className="flex flex-col divide-y">
+            {gonderi.parcalar.map((parca) => (
+              <li key={parca.id} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0">
+                <div className="flex justify-between gap-4">
+                  <h3 className="min-w-0 font-semibold wrap-anywhere">{parca.ad}</h3>
+                  <p className="shrink-0 tabular-nums">{sayiYaz(parca.adet)} adet</p>
+                </div>
+                {parca.aciklama && (
+                  <p className="whitespace-pre-line text-muted-foreground wrap-anywhere">
+                    {parca.aciklama}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </Bolum>
+      )}
+    </article>
+  );
+}
+
+/** Kapalı ilanı yalnızca sahibi ve yönetici açabilir (RLS). */
+function KapaliUyarisi({ durum, sahibi }: { durum: GonderiDurumu; sahibi: boolean }) {
+  if (durum === "yayinda") return null;
+  return (
+    <p className="flex gap-2 rounded-lg border bg-muted p-4">
+      <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
+      <span>
+        <strong className="font-semibold">
+          {durum === "kapandi" ? "Bu ilan kapalı." : "Bu ilan yönetici tarafından kaldırıldı."}
+        </strong>{" "}
+        {durum === "kapandi"
+          ? `Akışta görünmez ve yeni teklif almaz.${sahibi ? " Dilediğinizde yeniden açabilirsiniz." : ""}`
+          : "Akışta görünmez; düzenlenemez ve yeniden açılamaz."}
+      </span>
+    </p>
+  );
+}
+
+function Gorseller({ gonderi }: { gonderi: GonderiAyrintisi }) {
+  return (
+    <ul aria-label="Görseller" className="grid grid-cols-2 gap-4">
+      {gonderi.gorseller.map(({ id, adres }, sira) => (
+        <li
+          key={id}
+          className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg border bg-muted first:col-span-2 first:aspect-video"
+        >
+          {adres ? (
+            <Image
+              src={adres}
+              alt={`${gonderi.baslik}, görsel ${sira + 1}`}
+              fill
+              preload={sira === 0}
+              sizes={sira === 0 ? "(min-width: 768px) 768px, 100vw" : "(min-width: 768px) 376px, 50vw"}
+              className="object-contain"
+            />
+          ) : (
+            <ImageOff aria-label={`Görsel ${sira + 1} yüklenemedi`} className="size-8 text-muted-foreground" />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Bilgi({ ad, children }: { ad: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-sm text-muted-foreground">{ad}</dt>
+      <dd className="break-words">{children}</dd>
+    </div>
+  );
+}

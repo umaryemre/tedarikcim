@@ -34,6 +34,8 @@ type IslemFormuProps = {
   /** Başarılı sonuçta form yerine yalnızca ileti gösterilir. */
   basariylaKapan?: boolean;
   dugmeTuru?: "default" | "destructive" | "outline";
+  /** Dosya hazırlanırken gönderimi bekletir. */
+  hazirlaniyor?: boolean;
   children: ReactNode;
 };
 
@@ -45,6 +47,7 @@ export function IslemFormu({
   gonderiliyor,
   basariylaKapan = false,
   dugmeTuru = "default",
+  hazirlaniyor = false,
   children,
 }: IslemFormuProps) {
   const [sonuc, calistir, bekliyor] = useActionState(islem, null);
@@ -64,7 +67,7 @@ export function IslemFormu({
   function gonderildi(olay: FormEvent<HTMLFormElement>) {
     // Elle gönderilir: React, action bitince formu sıfırlar ve yazılanlar kaybolurdu.
     olay.preventDefault();
-    if (bekliyor) return;
+    if (bekliyor || hazirlaniyor) return;
     const veri = new FormData(olay.currentTarget);
     const girdi = sema.safeParse(formVerisi(veri, coklu));
     if (!girdi.success) {
@@ -101,7 +104,7 @@ export function IslemFormu({
           </p>
         )}
         {basari}
-        <Button type="submit" variant={dugmeTuru} disabled={bekliyor} className="w-full sm:w-fit">
+        <Button type="submit" variant={dugmeTuru} disabled={bekliyor || hazirlaniyor} className="w-full sm:w-fit">
           {bekliyor ? gonderiliyor : gonder}
         </Button>
       </form>

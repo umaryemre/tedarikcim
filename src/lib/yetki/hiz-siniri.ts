@@ -14,6 +14,9 @@ const SINIRLAR = {
   parola: { kisi: { sinir: 5, saniye: 60 * DAKIKA }, ip: { sinir: 20, saniye: 60 * DAKIKA } },
   onay: { kisi: { sinir: 10, saniye: 15 * DAKIKA }, ip: { sinir: 50, saniye: 15 * DAKIKA } },
   basvuru: { kisi: { sinir: 10, saniye: 60 * DAKIKA }, ip: { sinir: 50, saniye: 60 * DAKIKA } },
+  // Veritabanı da saatte 20 ilanla sınırlar; burası başarısız denemeyi de sayar.
+  ilan: { kisi: { sinir: 20, saniye: 60 * DAKIKA }, ip: { sinir: 100, saniye: 60 * DAKIKA } },
+  ilan_duzenle: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
 } satisfies Record<string, { kisi: Sinir; ip: Sinir }>;
 
 export const HIZ_SINIRI_ILETISI = "Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.";

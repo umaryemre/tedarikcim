@@ -10,6 +10,8 @@ import { useAlanHatasi } from "./islem-formu";
 type AlanBilgisi = {
   /** Form alanının adı; hata iletisi bu adla bulunur. */
   ad: string;
+  /** Aynı adın yinelendiği satırlarda hatanın anahtarı: `parca_ad.1`. */
+  hataAdi?: string;
   etiket: string;
   yardim?: ReactNode;
   /** Zorunlu olmayan alanın etiketine "(isteğe bağlı)" yazılır. */
@@ -52,9 +54,9 @@ function tanimlayan(id: string, yardim: ReactNode, hata?: string): string | unde
 }
 
 /** Bütün form alanlarının ortak kalıbı: etiket, alan, yardım metni, hata. */
-export function Alan({ ad, etiket, yardim, istegeBagli = false, children }: AlanProps) {
+export function Alan({ ad, hataAdi = ad, etiket, yardim, istegeBagli = false, children }: AlanProps) {
   const id = useId();
-  const hata = useAlanHatasi(ad);
+  const hata = useAlanHatasi(hataAdi);
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={id}>
@@ -76,13 +78,14 @@ type OrtakNitelik = "id" | "name" | "required" | "aria-invalid" | "aria-describe
 
 export function MetinAlani({
   ad,
+  hataAdi,
   etiket,
   yardim,
   istegeBagli,
   ...girdi
 }: AlanBilgisi & Omit<ComponentProps<"input">, OrtakNitelik>) {
   return (
-    <Alan ad={ad} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
+    <Alan ad={ad} hataAdi={hataAdi} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
       {(nitelikler) => <Input {...girdi} {...nitelikler} />}
     </Alan>
   );
@@ -90,13 +93,14 @@ export function MetinAlani({
 
 export function UzunMetinAlani({
   ad,
+  hataAdi,
   etiket,
   yardim,
   istegeBagli,
   ...girdi
 }: AlanBilgisi & Omit<ComponentProps<"textarea">, OrtakNitelik>) {
   return (
-    <Alan ad={ad} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
+    <Alan ad={ad} hataAdi={hataAdi} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
       {(nitelikler) => <Textarea {...girdi} {...nitelikler} />}
     </Alan>
   );
@@ -104,17 +108,18 @@ export function UzunMetinAlani({
 
 export function SecimAlani({
   ad,
+  hataAdi,
   etiket,
   yardim,
   istegeBagli,
   secenekler,
   ...girdi
-}: AlanBilgisi & { secenekler: readonly string[] } & Omit<
+}: AlanBilgisi & { secenekler: readonly (string | Secenek)[] } & Omit<
     ComponentProps<"select">,
     OrtakNitelik | "children"
   >) {
   return (
-    <Alan ad={ad} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
+    <Alan ad={ad} hataAdi={hataAdi} etiket={etiket} yardim={yardim} istegeBagli={istegeBagli}>
       {(nitelikler) => (
         <select
           {...girdi}
@@ -122,11 +127,15 @@ export function SecimAlani({
           className="h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
         >
           <option value="">Seçin</option>
-          {secenekler.map((secenek) => (
-            <option key={secenek} value={secenek}>
-              {secenek}
-            </option>
-          ))}
+          {secenekler
+            .map((secenek) =>
+              typeof secenek === "string" ? { deger: secenek, etiket: secenek } : secenek,
+            )
+            .map((secenek) => (
+              <option key={secenek.deger} value={secenek.deger}>
+                {secenek.etiket}
+              </option>
+            ))}
         </select>
       )}
     </Alan>
@@ -144,11 +153,14 @@ export function SecenekGrubu({
   secenekler,
   secili,
   tekli = false,
+  degisti,
   className,
 }: AlanBilgisi & {
   secenekler: readonly Secenek[];
   secili: readonly string[];
   tekli?: boolean;
+  /** Seçim değişince çağrılır; seçime göre başka alan açıp kapatmak içindir. */
+  degisti?: (deger: string) => void;
   className?: string;
 }) {
   const id = useId();
@@ -169,6 +181,7 @@ export function SecenekGrubu({
               name={ad}
               value={secenek.deger}
               defaultChecked={secili.includes(secenek.deger)}
+              onChange={degisti && (() => degisti(secenek.deger))}
               aria-invalid={Boolean(hata)}
               className="size-4 shrink-0 accent-primary outline-none"
             />
