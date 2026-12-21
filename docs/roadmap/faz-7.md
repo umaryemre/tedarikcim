@@ -11,29 +11,29 @@ Kabul edilen teklifi, kapora ve numune adımlarıyla baştan sona izlenebilir bi
 ## Yapılacaklar
 
 ### Durum makinesi
-- [ ] Durumlar: anlaşıldı → kapora gönderildi → kapora onaylandı → numune gönderildi → numune onaylandı → üretimde → teslim edildi → tamamlandı
-- [ ] İptal ve itiraz dalları; hangi aşamadan kimin açabileceği
-- [ ] Geçiş tablosu: her geçişi hangi tarafın yapabileceği tek yerde tanımlı
-- [ ] Numune istenmeyen anlaşmada numune adımlarının atlanması
-- [ ] Geçişin veritabanında kilitle yapılması ve `anlasma_olaylari` tablosuna yazılması
-- [ ] Bütün izinli ve izinsiz geçişler için birim testleri
+- [x] Durumlar: anlaşıldı → kapora gönderildi → kapora onaylandı → numune gönderildi → numune onaylandı → üretimde → teslim edildi → tamamlandı
+- [x] İptal ve itiraz dalları; hangi aşamadan kimin açabileceği
+- [x] Geçiş tablosu: her geçişi hangi tarafın yapabileceği tek yerde tanımlı
+- [x] Numune istenmeyen anlaşmada numune adımlarının atlanması
+- [x] Geçişin veritabanında kilitle yapılması ve `anlasma_olaylari` tablosuna yazılması
+- [x] Bütün izinli ve izinsiz geçişler için birim testleri
 
 ### Kapora ve numune
-- [ ] Kapora tutarının üreticinin oranından hesaplanması; oranın anlaşma anında sabitlenmesi
-- [ ] Alıcı: "gönderdim" kaydı ve dekont yükleme
-- [ ] Üretici: "aldım" onayı ya da "ulaşmadı" bildirimi
-- [ ] Numune gönderildi, onaylandı, düzeltme istendi adımları
+- [x] Kapora tutarının üreticinin oranından hesaplanması; oranın anlaşma anında sabitlenmesi
+- [x] Alıcı: "gönderdim" kaydı ve dekont yükleme
+- [x] Üretici: "aldım" onayı ya da "ulaşmadı" bildirimi
+- [x] Numune gönderildi, onaylandı, düzeltme istendi adımları
 
 ### Sipariş ekranı
-- [ ] Adım çubuğu: tamamlanan, şimdiki ve sonraki adım; sıranın kimde olduğu
-- [ ] Yalnızca sırası gelen tarafa görünen eylem düğmesi
-- [ ] Zaman çizelgesi: kim, ne zaman, hangi adımı yaptı
-- [ ] "Anlaşmalarım" listesi (bende bekleyenler önde)
+- [x] Adım çubuğu: tamamlanan, şimdiki ve sonraki adım; sıranın kimde olduğu
+- [x] Yalnızca sırası gelen tarafa görünen eylem düğmesi
+- [x] Zaman çizelgesi: kim, ne zaman, hangi adımı yaptı
+- [x] "Anlaşmalarım" listesi (bende bekleyenler önde)
 
 ### Test ve belge
-- [ ] Bir siparişi iki hesapla baştan sona yürüten deneme
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-7.md`
-- [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
+- [x] Bir siparişi iki hesapla baştan sona yürüten deneme
+- [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-7.md`
+- [x] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
@@ -41,10 +41,10 @@ Kabul edilen teklifi, kapora ve numune adımlarıyla baştan sona izlenebilir bi
 
 ## Kabul ölçütleri
 
-- [ ] Bir sipariş anlaşıldıdan tamamlandıya kadar yürür; her adım zaman çizelgesinde görünür
-- [ ] Sırası gelmeyen taraf, isteği elle gönderse de durumu değiştiremez
-- [ ] Aynı geçişe iki kez basılması ikinci bir olay kaydı oluşturmaz
-- [ ] Lint, test ve build yerelde hatasız geçer
+- [x] Bir sipariş anlaşıldıdan tamamlandıya kadar yürür; her adım zaman çizelgesinde görünür
+- [x] Sırası gelmeyen taraf, isteği elle gönderse de durumu değiştiremez
+- [x] Aynı geçişe iki kez basılması ikinci bir olay kaydı oluşturmaz
+- [x] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
@@ -53,17 +53,17 @@ Mesajlaşma ve bildirim (Faz 8), itirazın karara bağlanması (Faz 9), platform
 ## Dört ilke
 
 **Güvenlik**
-- [ ] Durum yalnızca sunucudaki geçiş işleviyle değişir; tabloya doğrudan güncelleme RLS ile kapalı
-- [ ] Dekont özel depoda; yalnızca iki taraf ve itiraz varsa yönetici süreli bağlantıyla açar
+- [x] Durum yalnızca sunucudaki geçiş işleviyle değişir; tabloya doğrudan güncelleme RLS ile kapalı
+- [x] Dekont özel depoda; yalnızca iki taraf ve itiraz varsa yönetici süreli bağlantıyla açar
 
 **Performans ve hız**
-- [ ] Anlaşma listesi sayfalıdır; taraf ve durum sütunlarında dizin vardır
-- [ ] Sipariş ekranı anlaşma, kapora ve olayları tek sorguda alır
+- [x] Anlaşma listesi sayfalıdır; taraf ve durum sütunlarında dizin vardır
+- [x] Sipariş ekranı anlaşma, kapora ve olayları tek sorguda alır
 
 **Kullanıcı deneyimi**
-- [ ] Her durumda tek cümleyle "şimdi ne olacak, sıra kimde" bilgisi
-- [ ] Platformun para tutmadığı, kapora adımında açıkça yazılır
+- [x] Her durumda tek cümleyle "şimdi ne olacak, sıra kimde" bilgisi
+- [x] Platformun para tutmadığı, kapora adımında açıkça yazılır
 
 **Ön yüz tasarım kalitesi**
-- [ ] Adım çubuğu tek bileşendir; telefonda dikey, geniş ekranda yatay
-- [ ] Durumlar renk yanında simge ve metinle de anlatılır
+- [x] Adım çubuğu tek bileşendir; telefonda dikey, geniş ekranda yatay
+- [x] Durumlar renk yanında simge ve metinle de anlatılır

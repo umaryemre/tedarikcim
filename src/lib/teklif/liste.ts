@@ -17,7 +17,7 @@ export async function verilenTeklifler(
       `id, gonderi_id, birim_fiyat_kurus, en_az_adet, sure_gun, numune, numune_ucreti_kurus,
        kalip_maliyeti_kurus, durum, ret_nedeni, gecerlilik_tarihi, olusturulma,
        gonderi:gonderiler!teklifler_gonderi_id_fkey(id, baslik, tur, adet, durum),
-       parca:gonderi_parcalari!teklifler_parca_fk(ad, adet)`,
+       parca:gonderi_parcalari!teklifler_parca_fk(ad, adet), anlasma:anlasmalar(id)`,
     )
     .eq("veren_id", verenId)
     .order("olusturulma", { ascending: false })
@@ -56,7 +56,7 @@ export async function karsilastirma(istemci: SupabaseClient<Database>, gonderiId
        parcalar:gonderi_parcalari(id, ad, adet),
        teklifler!teklifler_gonderi_id_fkey(id, parca_id, birim_fiyat_kurus, en_az_adet, sure_gun,
          numune, numune_ucreti_kurus, kalip_maliyeti_kurus, not_metni, durum, ret_nedeni,
-         gecerlilik_tarihi, olusturulma, guncellenme, firma(ad, sehir, dogrulandi))`,
+         gecerlilik_tarihi, olusturulma, guncellenme, firma(ad, sehir, dogrulandi), anlasma:anlasmalar(id))`,
     )
     .eq("id", gonderiId)
     .neq("teklifler.durum", "geri_cekildi")

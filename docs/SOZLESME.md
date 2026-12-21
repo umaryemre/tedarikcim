@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5), teklif (Faz 6), sipariş (Faz 7) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -71,7 +71,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `gonderi_gorselleri` | İlan görsellerinin depo yolu ve sırası (en fazla 5) | 4 |
 | `stok_urunleri`, `fiyat_kademeleri` | Toptancı kataloğu ve adede göre fiyat | 2 |
 | `teklifler` | Kapsam (tamamı ya da parça), fiyat, en az adet, süre, numune, kalıp, geçerlilik, durum, ret nedeni | 2, 6 |
-| `anlasmalar` | Kabul edilen teklif, taraflar, sabitlenen kapora oranı, durum | 2 |
+| `anlasmalar` | Kabul edilen teklif, taraflar, talep metninin kopyası, sabitlenen kapora oranı ve tutarı, durum, sıranın kimde olduğu | 2, 7 |
 | `anlasma_olaylari` | Durum geçişlerinin değişmez kaydı | 2 |
 | `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
 | `sohbetler`, `mesajlar` | Teklif ve anlaşma bazlı yazışma | 2 |
@@ -103,12 +103,19 @@ Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
 | `anlasildi` | `kapora_gonderildi` | Alıcı |
 | `kapora_gonderildi` | `kapora_onaylandi` | Üretici |
 | `kapora_onaylandi` | `numune_gonderildi` (numune yoksa `uretimde`) | Üretici |
+| `kapora_gonderildi` | `anlasildi` ("ulaşmadı", gerekçeli) | Üretici |
 | `numune_gonderildi` | `numune_onaylandi` | Alıcı |
+| `numune_gonderildi` | `kapora_onaylandi` (düzeltme isteği, gerekçeli) | Alıcı |
 | `numune_onaylandi` | `uretimde` | Üretici |
 | `uretimde` | `teslim_edildi` | Üretici |
 | `teslim_edildi` | `tamamlandi` | Alıcı |
 
-Yan dallar: `iptal` ve `itirazda`. Toptan alımda "üretici" yerine toptancı geçer. Geçişler yalnızca sunucudaki işlevle yapılır.
+Yan dallar (ikisi de gerekçeli, ikisinden de çıkış yok; itirazı Faz 9 karara bağlar):
+
+- `iptal`: yalnızca `anlasildi` durumundan. Alıcı her zaman; üretici, alıcı hiç kapora bildirmediyse.
+- `itirazda`: `kapora_gonderildi` ile `teslim_edildi` arasındaki her durumdan iki taraf; `anlasildi` durumundan yalnızca daha önce kapora bildirildiyse.
+
+Toptan alımda "üretici" yerine toptancı geçer. Geçişler yalnızca sunucudaki işlevle yapılır.
 
 ## Veri modeli ve yetki (Faz 2)
 
@@ -120,7 +127,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; teklif veren kapansa da; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
 | `teklifler` | Veren, ilan sahibi, yönetici | Üretim talebine üretici, toptan alıma toptancı verir; bekleyeni düzenler ya da geri çeker. Kararı ilan sahibi işlevle verir |
-| `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (`service_role`); bildirimde sahibi `okundu` işaretler |
+| `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (anlaşmada Faz 7 işlevleri); bildirimde sahibi `okundu` işaretler |
 | `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar, yönetici | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
 | `islem_kaydi` | Yönetici | Yalnızca tetikleyiciler; değişmez |
@@ -129,7 +136,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 Kurallar:
 
 - Yetkisiz sütun yazılamaz: `firmalar.dogrulandi`, puan ve sayaç sütunları, `anlasmalar.durum`, `kapora_kayitlari.onaylandi` için istemciye sütun yetkisi verilmez. Rozet yalnızca yönetici başvuruyu onaylayınca tetikleyiciyle verilir.
-- Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı için de bu kalıp önerilir; sohbet açma ve bildirim yazma sunucudadır (Faz 7-8).
+- Teklifin kabulü ve reddi, yetkiyi `auth.uid()` ile kendi içinde denetleyen `security definer` işlevlerdedir ve kullanıcının oturumuyla çağrılır (Faz 6). Anlaşma geçişleri ve kapora onayı da bu kalıptadır (Faz 7); sohbet açma ve bildirim yazma sunucudadır (Faz 8).
 - `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
 - Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
@@ -179,6 +186,16 @@ Kurallar:
 - Tamamı ya da bütün parçalar için anlaşma yapılınca ilan kapanır ve yeniden açılamaz. Parça anlaşması varken "tamamı" kapsamı kabul edilemez ve yeni teklif almaz. `iptal` edilen anlaşma kapsamı yeniden açar.
 - Bekleyen ya da kabul edilmiş teklif varken o kapsamın adedi değişmez; teklif almış parça silinmez.
 - Kapora oranı kabul anında firmadan alınır; firması olmayan hesapta %30.
+
+## Sipariş (Faz 7)
+
+- Geçiş kuralının kaynağı veritabanındaki `anlasma_gecisleri()` tablosudur. Ekran `kurallar.ts` içindeki `GECISLER` kopyasını okur; yetki testi ikisini karşılaştırır. **Biri değişirse öteki de değişir.**
+- `anlasma_ilerlet(p_anlasma_id, p_yeni, p_surum, p_aciklama)` ve `kapora_gonder(p_anlasma_id, p_surum, p_gonderim_tarihi, p_dekont_yolu)` anlaşmayı kilitler, durumu değiştirir ve olayı tek işlemde yazar. `p_surum`, ekrandaki `guncellenme` değeridir. Hata kodları: `42501`, `AN001` değişmiş, `AN002` geçiş yok, `AN003` gerekçe eksik.
+- Kapora tutarı `kapora_tutari_kurus` sütunundan okunur, başka yerde hesaplanmaz: toplam (fiyat × adet + kalıp + numune) × oran.
+- Sıranın kimde olduğu `sira_kimde` sütunundadır; biten ve duran siparişte boştur.
+- İlan başlığı, açıklaması, parça ve taraf adları anlaşma açılırken kopyalanır (`anlasmalar_kopya`); ekran ilandan değil anlaşmadan okur.
+- `kapora_kayitlari` ve `itirazlar` satırı yalnızca `olay_id` doluysa siparişin parçasıdır. Doğrudan eklenen satır yok sayılır; Faz 9 itiraz listesi de buna göre süzmelidir.
+- Dekont `/anlasmalar/[id]/dekont/[kayit]` adresinden 60 saniyelik bağlantıyla açılır. Yönetici, kayda bağlı dekontu yalnızca itiraz varsa açar (depo kuralı).
 
 ## Örnek veri ve deneme hesapları
 

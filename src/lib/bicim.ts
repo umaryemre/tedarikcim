@@ -2,12 +2,23 @@ const SAYI = new Intl.NumberFormat("tr-TR");
 const TUTAR = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const TARIH = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" });
 
+const ZAMAN = new Intl.DateTimeFormat("tr-TR", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "Europe/Istanbul",
+});
+
 // İsveç biçimi YYYY-AA-GG üretir.
 const GUN = new Intl.DateTimeFormat("sv-SE", { dateStyle: "short", timeZone: "Europe/Istanbul" });
 
 /** "14 Aralık 2026" */
 export function tarihYaz(deger: string): string {
   return TARIH.format(new Date(deger));
+}
+
+/** "14 Aralık 2026 15:30" */
+export function zamanYaz(deger: string): string {
+  return ZAMAN.format(new Date(deger));
 }
 
 /** "12.500" */
