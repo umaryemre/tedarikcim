@@ -475,9 +475,25 @@ isOneToOne: false
                   ]
                 },"stok_urunleri": {
                   Row: {
-                    "aciklama": string,"ad": string,"aktif": boolean,"birim": string,"gorsel_yolu": string | null,"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"stok_adedi": number
+                    "aciklama": string,"ad": string,"aktif": boolean,"birim": string,"gorsel_yolu": string | null,"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"stok_adedi": number,"firma": {
+              "aciklama": string | null,
+"ad": string,
+"dogrulandi": boolean,
+"dogrulanma": string | null,
+"guncellenme": string,
+"id": string,
+"ilce": string | null,
+"kapora_orani": number,
+"olusturulma": string,
+"puan_ortalamasi": number,
+"puan_sayisi": number,
+"sahip_id": string,
+"sehir": string,
+"tamamlanan_is_sayisi": number,
+"yetenekler": (string)[]
+            } | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "firma"
                   Insert: {
                     "aciklama"?: string,"ad": string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"stok_adedi"?: number
                   }
@@ -531,7 +547,18 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "dogrulanmis_mi":
+            "arama_sorgusu":
+{ Args: { "p_metin": string }; Returns: unknown
+                           },
+"arama_sozcukleri":
+{ Args: { "p_metin": string }; Returns: {
+              "duz": string,"turkce": string
+            }[]
+                           },
+"arama_vektoru":
+{ Args: { "p_metin": string }; Returns: unknown
+                           },
+"dogrulanmis_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "firma":
@@ -541,9 +568,42 @@ isOneToOne: false
         to: "firmalar"
         isOneToOne: true
         isSetofReturn: true
+      } } |
+{ Args: { "": Database["public"]['Tables']["stok_urunleri"]['Row'] }; Returns: { error: true } & "the function public.firma with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
+                          SetofOptions: {
+        from: "stok_urunleri"
+        to: "firmalar"
+        isOneToOne: true
+        isSetofReturn: true
       } },
 "gonderi_ac":
 { Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorseller"?: (string)[],"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_tur": Database["public"]['Enums']["gonderi_turu"] }; Returns: string
+                           },
+"gonderi_ara":
+{ Args: { "p_metin": string }; Returns: {
+              "aciklama": string,
+"adet": number,
+"baslik": string,
+"butce_kurus": number | null,
+"durum": Database["public"]['Enums']["gonderi_durumu"],
+"gorunurluk": Database["public"]['Enums']["gorunurluk"],
+"guncellenme": string,
+"id": string,
+"kategori_id": string | null,
+"olusturulma": string,
+"sahip_id": string,
+"sehir": string,
+"son_tarih": string | null,
+"tur": Database["public"]['Enums']["gonderi_turu"]
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "gonderiler"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"gonderi_ara_kimlikler":
+{ Args: { "p_metin": string }; Returns: string[]
                            },
 "gonderi_duzenle":
 { Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_id": string,"p_kalan_gorseller"?: (string)[],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_yeni_gorseller"?: (string)[] }; Returns: (string)[]
@@ -556,6 +616,9 @@ isOneToOne: false
                            },
 "rol_var_mi":
 { Args: { "p_rol": Database["public"]['Enums']["rol"] }; Returns: boolean
+                           },
+"stok_urunu_kaydet":
+{ Args: { "p_aciklama": string,"p_ad": string,"p_birim": string,"p_gorsel_yolu"?: string,"p_id"?: string,"p_kademeler": Json,"p_kategori_id": string,"p_stok_adedi": number }; Returns: string
                            },
 "vergi_no_gecerli":
 { Args: { "p_no": string }; Returns: boolean

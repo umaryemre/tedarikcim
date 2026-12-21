@@ -31,7 +31,7 @@ Fazların genel listesi ve sırası [PLAN.md](PLAN.md) dosyasının 5. bölümü
 | [Faz 2 – Veri modeli ve yetki](faz-2.md) | Yetki testleri geçer | Tamamlandı |
 | [Faz 3 – Kimlik, profil ve doğrulama](faz-3.md) | Dört rolle giriş yapılır | Tamamlandı |
 | [Faz 4 – Akış ve ilanlar](faz-4.md) | İlan açılır, doğru kişilere görünür | Tamamlandı |
-| [Faz 5 – Arama ve toptan stok](faz-5.md) | İlan aranıp bulunur, adede göre fiyat doğru çıkar | Başlamadı |
+| [Faz 5 – Arama ve toptan stok](faz-5.md) | İlan aranıp bulunur, adede göre fiyat doğru çıkar | Tamamlandı |
 | [Faz 6 – Teklif](faz-6.md) | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir | Başlamadı |
 | [Faz 7 – Anlaşma ve sipariş](faz-7.md) | Bir sipariş baştan sona yürür | Başlamadı |
 | [Faz 8 – Mesajlaşma ve bildirim](faz-8.md) | İki hesap anlık yazışır, bildirim alır | Başlamadı |

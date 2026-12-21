@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4), arama ve stok kataloğu (Faz 5) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -150,7 +150,7 @@ Kurallar:
 
 ## Akış ve ilanlar (Faz 4)
 
-- Görünürlük yalnızca RLS'tedir; `akisSayfasi(istemci, { imlec, sahipId })` verilen istemcinin yetkisiyle okur. Faz 5 filtreleri bu sorguya eklenir.
+- Görünürlük yalnızca RLS'tedir; `akisSayfasi(istemci, { imlec, sahipId, … })` verilen istemcinin yetkisiyle okur. Arama ve filtreler de bu sorgudadır.
 - İmleç `<olusturulma>_<id>` biçimindedir (`imlecOku`, `imlecYaz`); sayfa başına 20 ilan.
 - İlan `gonderi_ac()` ve `gonderi_duzenle()` işlevleriyle parçaları ve görselleriyle tek işlemde yazılır; ikisi de kullanıcının yetkisiyle çalışır. Düzenlemede kalan parçanın kimliği korunur (Faz 6'daki parça bazlı teklif için). Tür değişmez.
 - Kapalı ilanı yalnızca sahibi ve yönetici görür. Göremeyen herkes "İlan bulunamadı" ekranını görür; ilanın varlığı belli edilmez.
@@ -158,6 +158,17 @@ Kurallar:
 - Görseller tarayıcıda uzun kenarı 1600 px olacak biçimde küçültülür, içeriği sunucuda denetlenir. Yalnızca `gorselAdresi(yol)` ile, 1 saatlik imzalı bağlantıyla açılır; `yol` RLS altında okunan satırdan gelmelidir.
 - İlan açma saatte 20 ile sınırlıdır: hem sunucu işleminde hem veritabanında (`PT429`).
 - Formda yinelenen satırın hatası `alan.sıra` anahtarındadır (`parca_ad.1`); alan bileşenine `hataAdi` ile verilir.
+
+## Arama ve stok (Faz 5)
+
+- Filtre adres çubuğundadır: `ara`, `tur`, `kategori` (slug), `dogrulanmis=1`, `imlec`. `filtreOku` ve `filtreAdresi` dışında yerde çözülmez; geçersiz değer yok sayılır.
+- Arama `gonderi_ara(p_metin)` ile yapılır: bütün sözcükler aranır, sözcük başından eşleşir, büyük/küçük harf Türkçedir (`kil`, `kıl` bulmaz; `ip65`, `IP65` bulur).
+- `gonderi_ara_kimlikler()` metin dizinini kullanabilmek için `security definer`dır ve ilanın okuma kuralını kendi içinde yineler. **`gonderiler` okuma kuralı değişirse bu işlev de değişir.** Sonuç ve sayı ayrıca RLS'ten geçer.
+- Fiyat kademesi yalnızca başladığı adedi taşır; bir sonraki kademeye kadar geçerlidir. İlk kademenin adedi **en az sipariş adedidir**, ayrı sütunu yoktur. Adet arttıkça fiyat artamaz: hem Zod'da hem veritabanında (`fiyat_kademeleri_fiyat_artamaz`).
+- Geçerli fiyat yalnızca `gecerliBirimFiyat(kademeler, adet)` ile hesaplanır.
+- Ürün `stok_urunu_kaydet()` ile kademeleriyle tek işlemde yazılır; en fazla 10 kademe. Ürün silinmez, `aktif = false` ile katalogdan kaldırılır.
+- Ürünün tek görseli herkese açık `urun-gorselleri` deposundadır; yol, sahibinin klasöründe olmalıdır.
+- Birimler `BIRIMLER` listesindedir. Para ekranda `paraYaz(kurus)` ile yazılır.
 
 ## Örnek veri ve deneme hesapları
 
@@ -175,7 +186,8 @@ Kurallar:
 | `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 4–5 |
 | `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Alıcı, toptancı / görünürlüğe göre | 4 |
 | `/gonderi/[id]/duzenle` | İlan düzenleme | İlan sahibi | 4 |
-| `/stok`, `/stok/[id]` | Toptan stok kataloğu | Herkes; düzenleme toptancı | 5 |
+| `/stok`, `/stok/[id]` | Toptan stok kataloğu ve ürün ayrıntısı | Herkes | 5 |
+| `/stok/yeni`, `/stok/[id]/duzenle` | Ürün ekleme, düzenleme | Toptancı / ürün sahibi | 5 |
 | `/gonderi/[id]/teklifler` | Karşılaştırma tablosu | Talep sahibi | 6 |
 | `/tekliflerim` | Verilen teklifler | Üretici, toptancı | 6 |
 | `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |

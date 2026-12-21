@@ -103,7 +103,7 @@ tedarikcim/
 │   │   └── faz-0.md … faz-16.md  Her faz için yapılacaklar listesi
 │   ├── oturumlar/                Geliştirme oturumlarının özetleri
 │   │   ├── README.md
-│   │   └── faz-0.md … faz-4.md
+│   │   └── faz-0.md … faz-5.md
 │   ├── TEKNOLOJILER.md           Paketler, kesin sürümler, seçim nedenleri
 │   ├── SOZLESME.md               Adlandırma, roller, tablolar, sayfa haritası
 │   └── KOD_HARITASI.md           Bugünkü dosyaların haritası
@@ -113,7 +113,7 @@ tedarikcim/
 │   ├── components/
 │   │   ├── ui/                   shadcn/ui bileşenleri
 │   │   ├── ortak/                Form alanları, rozetler, menü, boş/yükleniyor/hata halleri
-│   │   └── <modül>/              Modüle özgü formlar (kimlik, profil, dogrulama, gonderi)
+│   │   └── <modül>/              Modüle özgü formlar (kimlik, profil, dogrulama, gonderi, stok)
 │   └── lib/                      Supabase istemcileri, yetki, şemalar, sorgular, işlemler
 ├── supabase/
 │   ├── config.jsonc              Yerel Supabase ayarları

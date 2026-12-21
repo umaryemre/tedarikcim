@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { cn } from "cn";
+import { SearchX } from "lucide-react";
+import { EtkinFiltreler } from "@/components/gonderi/etkin-filtreler";
+import { FiltreCubugu } from "@/components/gonderi/filtre-cubugu";
 import { GonderiListesi, GonderiListesiIskeleti } from "@/components/gonderi/gonderi-karti";
 import { BosDurum } from "@/components/ortak/bos-durum";
+import { Sayfalar, Sekme } from "@/components/ortak/liste-gezinme";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";
 import { Button } from "@/components/ui/button";
+import { sayiYaz } from "@/lib/bicim";
 import { imlecOku } from "@/lib/dogrulama/kurallar";
+import { BOS_FILTRE, filtreAdresi, filtreOku } from "@/lib/gonderi/filtre";
 import { acilabilirTurler } from "@/lib/gonderi/kurallar";
-import { akisOku } from "@/lib/gonderi/sorgular";
+import { akisOku, kategorileriOku } from "@/lib/gonderi/sorgular";
 import { oturumOku } from "@/lib/yetki/oturum";
 
 export const metadata: Metadata = {
@@ -18,6 +23,7 @@ export const metadata: Metadata = {
 
 const YOL = "/akis";
 const BENIM = "benim";
+const BENIM_YOLU = `${YOL}?liste=${BENIM}`;
 
 export default function AkisSayfasi({ searchParams }: PageProps<"/akis">) {
   return (
@@ -34,21 +40,12 @@ export default function AkisSayfasi({ searchParams }: PageProps<"/akis">) {
 }
 
 async function Icerik({ searchParams }: Pick<PageProps<"/akis">, "searchParams">) {
-  const [oturum, { liste, imlec: hamImlec }] = await Promise.all([oturumOku(), searchParams]);
+  const [oturum, parametreler] = await Promise.all([oturumOku(), searchParams]);
   const ilanAcabilir = oturum !== null && acilabilirTurler(oturum.roller).length > 0;
-  const sahipId = ilanAcabilir && liste === BENIM ? oturum.kullaniciId : undefined;
-  const imlec = imlecOku(hamImlec);
-  const { gonderiler, sonraki } = await akisOku(imlec, sahipId);
-
-  const adres = (sonrakiImlec?: string) => {
-    const degerler = new URLSearchParams({
-      ...(sahipId ? { liste: BENIM } : {}),
-      ...(sonrakiImlec ? { imlec: sonrakiImlec } : {}),
-    }).toString();
-    return degerler ? `${YOL}?${degerler}` : YOL;
-  };
+  const imlec = imlecOku(parametreler.imlec);
+  const benim = ilanAcabilir && parametreler.liste === BENIM;
   const ilanAc = (
-    <Button asChild>
+    <Button asChild variant="outline">
       <Link href="/gonderi/yeni">İlan aç</Link>
     </Button>
   );
@@ -58,61 +55,108 @@ async function Icerik({ searchParams }: Pick<PageProps<"/akis">, "searchParams">
       {ilanAcabilir && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Liste" className="flex flex-wrap gap-2">
-            <Sekme ad="Tüm ilanlar" yol={YOL} etkin={!sahipId} />
-            <Sekme ad="İlanlarım" yol={`${YOL}?liste=${BENIM}`} etkin={Boolean(sahipId)} />
+            <Sekme ad="Tüm ilanlar" yol={YOL} etkin={!benim} />
+            <Sekme ad="İlanlarım" yol={BENIM_YOLU} etkin={benim} />
           </nav>
-          {gonderiler.length > 0 && ilanAc}
+          {ilanAc}
         </div>
       )}
-      {gonderiler.length > 0 ? (
-        <GonderiListesi gonderiler={gonderiler} />
-      ) : imlec ? (
-        <BosDurum
-          baslik="Daha eski ilan yok"
-          aciklama="Listenin sonuna geldiniz. En yeni ilanlar listenin başındadır."
-        />
-      ) : sahipId ? (
-        <BosDurum
-          baslik="Henüz ilan açmadınız"
-          aciklama="Açtığınız ilanlar, kapattıklarınızla birlikte burada durur."
-          eylem={ilanAc}
-        />
+      {benim ? (
+        <Ilanlarim imlec={imlec} sahipId={oturum.kullaniciId} />
       ) : (
-        <BosDurum
-          baslik="Henüz ilan yok"
-          aciklama="Yeni talepler ve stok ilanları yayınlandığında burada görünür."
-          eylem={ilanAcabilir && ilanAc}
-        />
-      )}
-      {(imlec || sonraki) && (
-        <nav aria-label="Sayfalar" className="flex flex-col gap-2 sm:flex-row">
-          {imlec && (
-            <Button asChild variant="outline">
-              <Link href={adres()}>En yeni ilanlar</Link>
-            </Button>
-          )}
-          {sonraki && (
-            <Button asChild variant="outline">
-              <Link href={adres(sonraki)}>Daha eski ilanlar</Link>
-            </Button>
-          )}
-        </nav>
+        <TumIlanlar imlec={imlec} parametreler={parametreler} />
       )}
     </>
   );
 }
 
-function Sekme({ ad, yol, etkin }: { ad: string; yol: string; etkin: boolean }) {
+type ImlecliListe = { imlec: ReturnType<typeof imlecOku> };
+
+const LISTE_SONU = (
+  <BosDurum
+    baslik="Daha eski ilan yok"
+    aciklama="Listenin sonuna geldiniz. En yeni ilanlar listenin başındadır."
+  />
+);
+
+async function Ilanlarim({ imlec, sahipId }: ImlecliListe & { sahipId: string }) {
+  const { gonderiler, sonraki } = await akisOku({ imlec, sahipId });
   return (
-    <Link
-      href={yol}
-      aria-current={etkin ? "page" : undefined}
-      className={cn(
-        "inline-flex min-h-11 items-center rounded-md border px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-        etkin && "border-primary text-primary underline underline-offset-4",
+    <>
+      {gonderiler.length > 0 ? (
+        <GonderiListesi gonderiler={gonderiler} />
+      ) : imlec ? (
+        LISTE_SONU
+      ) : (
+        <BosDurum
+          baslik="Henüz ilan açmadınız"
+          aciklama="Açtığınız ilanlar, kapattıklarınızla birlikte burada durur."
+        />
       )}
-    >
-      {ad}
-    </Link>
+      <Sayfalar
+        ad="ilanlar"
+        basYolu={imlec && BENIM_YOLU}
+        sonrakiYol={sonraki && `${BENIM_YOLU}&${new URLSearchParams({ imlec: sonraki })}`}
+      />
+    </>
+  );
+}
+
+async function TumIlanlar({
+  imlec,
+  parametreler,
+}: ImlecliListe & { parametreler: Record<string, unknown> }) {
+  const kategoriler = await kategorileriOku();
+  const okunan = filtreOku(parametreler);
+  const kategori = kategoriler.find(({ slug }) => slug === okunan.kategori);
+  const filtre = { ...okunan, kategori: kategori?.slug ?? "" };
+  const filtreli = filtreAdresi(filtre) !== YOL;
+  const { gonderiler, sonraki, toplam } = await akisOku({
+    imlec,
+    ara: filtre.ara,
+    tur: filtre.tur || undefined,
+    kategoriId: kategori?.id,
+    dogrulanmis: filtre.dogrulanmis,
+    say: filtreli && !imlec,
+  });
+
+  return (
+    <>
+      <FiltreCubugu
+        filtre={filtre}
+        kategoriler={kategoriler.map(({ slug, ad }) => ({ slug, ad }))}
+      />
+      <EtkinFiltreler filtre={filtre} kategoriAdi={kategori?.ad} />
+      {/* Bölge hep durur; sonuç değişince ekran okuyucu yeni sayıyı okur. */}
+      <p role="status" className="text-sm text-muted-foreground empty:sr-only">
+        {toplam === null ? null : `${sayiYaz(toplam)} ilan bulundu.`}
+      </p>
+      {gonderiler.length > 0 ? (
+        <GonderiListesi gonderiler={gonderiler} />
+      ) : imlec ? (
+        LISTE_SONU
+      ) : filtreli ? (
+        <BosDurum
+          simge={SearchX}
+          baslik="Aramanıza uyan ilan yok"
+          aciklama="Daha kısa ya da başka bir sözcük deneyin, filtrelerden birini kaldırın."
+          eylem={
+            <Button asChild variant="outline">
+              <Link href={filtreAdresi(BOS_FILTRE)}>Bütün ilanları göster</Link>
+            </Button>
+          }
+        />
+      ) : (
+        <BosDurum
+          baslik="Henüz ilan yok"
+          aciklama="Yeni talepler ve stok ilanları yayınlandığında burada görünür."
+        />
+      )}
+      <Sayfalar
+        ad="ilanlar"
+        basYolu={imlec && filtreAdresi(filtre)}
+        sonrakiYol={sonraki && filtreAdresi(filtre, sonraki)}
+      />
+    </>
   );
 }

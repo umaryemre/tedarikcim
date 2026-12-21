@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import { ImageOff, Info } from "lucide-react";
 import { DurumDugmesi } from "@/components/gonderi/durum-dugmesi";
 import { GonderiDurumuRozeti, GonderiTuruRozeti } from "@/components/gonderi/rozetler";
-import { SonucIletisi } from "@/components/gonderi/sonuc-iletisi";
+import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { Button } from "@/components/ui/button";
 import { sayiYaz, tarihYaz } from "@/lib/bicim";
@@ -160,14 +161,5 @@ function Gorseller({ gonderi }: { gonderi: GonderiAyrintisi }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function Bilgi({ ad, children }: { ad: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-sm text-muted-foreground">{ad}</dt>
-      <dd className="break-words">{children}</dd>
-    </div>
   );
 }

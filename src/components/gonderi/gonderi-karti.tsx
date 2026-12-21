@@ -61,7 +61,8 @@ export function GonderiKarti({ gonderi }: { gonderi: KartGonderisi }) {
   );
 }
 
-const IZGARA = "grid gap-4 lg:grid-cols-2";
+/** İlan ve ürün kartlarının ortak ızgarası. */
+export const IZGARA = "grid gap-4 lg:grid-cols-2";
 
 export function GonderiListesi({ gonderiler }: { gonderiler: readonly KartGonderisi[] }) {
   return (
@@ -76,10 +77,16 @@ export function GonderiListesi({ gonderiler }: { gonderiler: readonly KartGonder
 }
 
 /** Akış yüklenirken kartların yerini tutar. */
-export function GonderiListesiIskeleti({ kart = 6 }: { kart?: number }) {
+export function GonderiListesiIskeleti({
+  kart = 6,
+  etiket = "İlanlar yükleniyor…",
+}: {
+  kart?: number;
+  etiket?: string;
+}) {
   return (
     <div role="status">
-      <span className="sr-only">İlanlar yükleniyor…</span>
+      <span className="sr-only">{etiket}</span>
       <div aria-hidden className={IZGARA}>
         {Array.from({ length: kart }, (_, sira) => (
           <Card key={sira} className="py-4 shadow-none">
