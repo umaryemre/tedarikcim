@@ -25,6 +25,8 @@ const SINIRLAR = {
   sohbet: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
   // Veritabanı da saatte 10 şikâyetle sınırlar.
   sikayet: { kisi: { sinir: 10, saniye: 60 * DAKIKA }, ip: { sinir: 50, saniye: 60 * DAKIKA } },
+  // Ayrıca kullanıcı başına günlük kota vardır (src/lib/ai/kullanim.ts).
+  ai: { kisi: { sinir: 10, saniye: 10 * DAKIKA }, ip: { sinir: 60, saniye: 10 * DAKIKA } },
 } satisfies Record<string, { kisi: Sinir; ip: Sinir }>;
 
 export const HIZ_SINIRI_ILETISI = "Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.";
