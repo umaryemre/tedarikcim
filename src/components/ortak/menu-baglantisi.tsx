@@ -4,9 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 
-export function MenuBaglantisi({ yol, ad }: { yol: string; ad: string }) {
+export function MenuBaglantisi({
+  yol,
+  ad,
+  tam = false,
+}: {
+  yol: string;
+  ad: string;
+  /** Alt sayfalarda etkin görünmez. */
+  tam?: boolean;
+}) {
   const simdiki = usePathname();
-  const etkin = simdiki === yol || simdiki.startsWith(`${yol}/`);
+  const etkin = simdiki === yol || (!tam && simdiki.startsWith(`${yol}/`));
   return (
     <Link
       href={yol}
