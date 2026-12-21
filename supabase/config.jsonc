@@ -59,7 +59,7 @@
   },
 
   // Anlık mesaj fazında (Faz 8) açılacak.
-  "realtime": { "enabled": false },
+  "realtime": { "enabled": true },
 
   // Disk ve bellek tasarrufu için kapalı.
   "studio": { "enabled": false },
