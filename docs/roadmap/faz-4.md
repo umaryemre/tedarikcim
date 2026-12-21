@@ -11,21 +11,21 @@ Kullanıcıların talep ve stok ilanı açtığı, akışta gördüğü bölüm�
 ## Yapılacaklar
 
 ### Gönderi oluşturma
-- [ ] Üç tür için form: üretim talebi, toptan alım talebi, toptan stok ilanı
-- [ ] Ortak alanlar: başlık, açıklama, kategori, adet, hedef teslim tarihi, görseller
-- [ ] Görünürlük seçimi: herkes ya da yalnızca doğrulanmış üretici/toptancı
-- [ ] Üretim talebinde isteğe bağlı parça listesi (Faz 6'daki parça bazlı teklif için)
-- [ ] Gönderiyi düzenleme, kapatma ve yeniden açma (yalnızca sahibi)
+- [x] Üç tür için form: üretim talebi, toptan alım talebi, toptan stok ilanı
+- [x] Ortak alanlar: başlık, açıklama, kategori, adet, hedef teslim tarihi, görseller
+- [x] Görünürlük seçimi: herkes ya da yalnızca doğrulanmış üretici/toptancı
+- [x] Üretim talebinde isteğe bağlı parça listesi (Faz 6'daki parça bazlı teklif için)
+- [x] Gönderiyi düzenleme, kapatma ve yeniden açma (yalnızca sahibi)
 
 ### Akış
-- [ ] Gönderi kartı: tür, başlık, kategori, adet, firma, doğrulanmış rozeti, tarih
-- [ ] Yeniden eskiye sıralı akış, imleç (cursor) tabanlı sayfalama
-- [ ] Gönderi ayrıntı sayfası; kapalı gönderinin açıkça belirtilmesi
-- [ ] Oturumsuz ziyaretçiye yalnızca "herkes" görünürlüğündeki gönderiler
+- [x] Gönderi kartı: tür, başlık, kategori, adet, firma, doğrulanmış rozeti, tarih
+- [x] Yeniden eskiye sıralı akış, imleç (cursor) tabanlı sayfalama
+- [x] Gönderi ayrıntı sayfası; kapalı gönderinin açıkça belirtilmesi
+- [x] Oturumsuz ziyaretçiye yalnızca "herkes" görünürlüğündeki gönderiler
 
 ### Test ve belge
-- [ ] Görünürlük testleri: oturumsuz, doğrulanmamış, doğrulanmış, gönderi sahibi
-- [ ] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-4.md`
+- [x] Görünürlük testleri: oturumsuz, doğrulanmamış, doğrulanmış, gönderi sahibi
+- [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-4.md`
 - [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
@@ -34,11 +34,11 @@ Kullanıcıların talep ve stok ilanı açtığı, akışta gördüğü bölüm�
 
 ## Kabul ölçütleri
 
-- [ ] Üç türde de ilan açılır ve akışta görünür
-- [ ] "Yalnızca doğrulanmış" ilan, doğrulanmamış hesapta ne akışta ne de doğrudan bağlantıyla açılır
-- [ ] Başkasının ilanı düzenlenemez (istek elle gönderilse bile)
-- [ ] 1000 gönderiyle akış sayfalanır, aynı gönderi iki kez görünmez
-- [ ] Lint, test ve build yerelde hatasız geçer
+- [x] Üç türde de ilan açılır ve akışta görünür
+- [x] "Yalnızca doğrulanmış" ilan, doğrulanmamış hesapta ne akışta ne de doğrudan bağlantıyla açılır
+- [x] Başkasının ilanı düzenlenemez (istek elle gönderilse bile)
+- [x] 1000 gönderiyle akış sayfalanır, aynı gönderi iki kez görünmez
+- [x] Lint, test ve build yerelde hatasız geçer
 
 ## Kapsam dışı
 
@@ -47,19 +47,19 @@ Arama, filtre ve stok kataloğu (Faz 5), teklif verme (Faz 6), beğeni/yorum/tak
 ## Dört ilke
 
 **Güvenlik**
-- [ ] Görünürlük kuralı RLS'te uygulanır; arayüzde gizlemek yeterli sayılmaz
-- [ ] Açıklama düz metin olarak basılır, HTML yorumlanmaz
-- [ ] Görsellerde tür ve boyut sınırı; dosya adı sunucuda üretilir
-- [ ] Gönderi açmada kullanıcı başına hız sınırı
+- [x] Görünürlük kuralı RLS'te uygulanır; arayüzde gizlemek yeterli sayılmaz
+- [x] Açıklama düz metin olarak basılır, HTML yorumlanmaz
+- [x] Görsellerde tür ve boyut sınırı; dosya adı sunucuda üretilir
+- [x] Gönderi açmada kullanıcı başına hız sınırı
 
 **Performans ve hız**
-- [ ] Görseller yüklemeden önce küçültülür, `next/image` ile uygun boyutta sunulur
-- [ ] Akış, tarih ve kimlik dizini üzerinden sayfalanır
+- [x] Görseller yüklemeden önce küçültülür, `next/image` ile uygun boyutta sunulur
+- [x] Akış, tarih ve kimlik dizini üzerinden sayfalanır
 
 **Kullanıcı deneyimi**
-- [ ] Akış yüklenirken kart iskeleti; hata halinde "yeniden dene"
-- [ ] Form hatasında yazılan bilgiler kaybolmaz
+- [x] Akış yüklenirken kart iskeleti; hata halinde "yeniden dene"
+- [x] Form hatasında yazılan bilgiler kaybolmaz
 
 **Ön yüz tasarım kalitesi**
-- [ ] Üç gönderi türü aynı kart düzenini kullanır, yalnızca etiketiyle ayrışır
-- [ ] Görseli olmayan kart da aynı düzende ve bozulmadan görünür
+- [x] Üç gönderi türü aynı kart düzenini kullanır, yalnızca etiketiyle ayrışır
+- [x] Görseli olmayan kart da aynı düzende ve bozulmadan görünür

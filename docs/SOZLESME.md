@@ -2,7 +2,7 @@
 
 Bütün geliştirme oturumlarının paylaştığı kısa bağlam. Kod tabanını taramak yerine bu dosya okunur. En fazla ~200 satır tutulur.
 
-**Durum:** Veri modeli (Faz 2) ile kimlik, profil ve doğrulama ekranları (Faz 3) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
+**Durum:** Veri modeli (Faz 2) ile kimlik, profil, doğrulama (Faz 3), akış ve ilan ekranları (Faz 4) depoda ve yerelde çalışır. Bu dosya hedef yapıyı tarif eder. Bugün depoda olanlar [KOD_HARITASI.md](KOD_HARITASI.md) dosyasındadır. Tablo ve sayfalar ilgili fazda oluşturulur; sapma olursa önce bu dosya güncellenir.
 
 ## Klasör düzeni
 
@@ -68,6 +68,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `kategoriler` | Ürün kategorileri | 2 |
 | `gonderiler` | Üç türde ilan, görünürlük, adet, durum | 2 |
 | `gonderi_parcalari` | Üretim talebinin parçaları | 2 |
+| `gonderi_gorselleri` | İlan görsellerinin depo yolu ve sırası (en fazla 5) | 4 |
 | `stok_urunleri`, `fiyat_kademeleri` | Toptancı kataloğu ve adede göre fiyat | 2 |
 | `teklifler` | Fiyat, en az adet, süre, numune, kalıp maliyeti, durum | 2 |
 | `anlasmalar` | Kabul edilen teklif, taraflar, sabitlenen kapora oranı, durum | 2 |
@@ -78,7 +79,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `puanlar` | Karşılıklı değerlendirme | 2 |
 | `itirazlar` | Anlaşmazlık, yanıt, gerekçeli karar | 2 |
 | `islem_kaydi` | Yönetici ve güvenlik olaylarının değişmez kaydı | 2 |
-| `hiz_sinirlari` | Giriş, kayıt, parola ve başvuru deneme sayaçları (özetlenmiş anahtar) | 3 |
+| `hiz_sinirlari` | Giriş, kayıt, parola, başvuru ve ilan deneme sayaçları (özetlenmiş anahtar) | 3 |
 | `ai_kullanimi` | Kota ve maliyet takibi | 11 |
 
 Faz sütunu tablonun açıldığı fazdır; ekranları ilgili fazda yazılır.
@@ -116,7 +117,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | Tablo grubu | Okuma | Yazma (istemciden) |
 |---|---|---|
 | `kategoriler`, `firmalar`, `puanlar` | Herkes | Firmayı sahibi; kategoriyi yönetici; puanı tamamlanan anlaşmanın tarafı |
-| `gonderiler`, `gonderi_parcalari` | Yayındaki ve görünürlüğüne uyan; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler |
+| `gonderiler`, `gonderi_parcalari`, `gonderi_gorselleri` | Yayındaki ve görünürlüğüne uyan; sahibi hepsini | Talebi alıcı, stok ilanını toptancı açar; sahibi düzenler (yöneticinin kaldırdığını düzenleyemez) |
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
 | `teklifler` | Veren, ilan sahibi, yönetici | Üretici/toptancı verir, bekleyeni düzenler ya da geri çeker |
 | `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi), yönetici | **Yalnızca sunucu** (`service_role`); bildirimde sahibi `okundu` işaretler |
@@ -131,7 +132,7 @@ Kurallar:
 - Teklifin kabulü/reddi, anlaşma geçişleri, kapora onayı, sohbet açma ve bildirim yazma sunucu işleviyle (`service_role`) yapılır; yetkiyi işlev içinde sunucu kodu denetler (Faz 6-8).
 - `anlasma_olaylari` ve `islem_kaydi` doğrudan güncellenmez ve silinmez (`service_role` dahil). `anlasma_olaylari` yalnızca üst anlaşmanın silinmesiyle zincirleme silinir.
 - Yardımcı işlevler: `yonetici_mi()`, `rol_var_mi(rol)`, `dogrulanmis_mi()`; yalnızca oturumdaki kullanıcıyı sorgular, `security definer` ve boş `search_path`. `rls_eksik_tablolar()` yalnızca `service_role` içindir, boş dönmelidir.
-- Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
+- Dosya depoları: `vergi-levhalari` ve `dekontlar` özel, `urun-gorselleri` herkese açık okuma, `gonderi-gorselleri` özel ve istemciye tümüyle kapalı; PDF/JPG/PNG (görselde PDF yok), en fazla 5 MB. Yol: `<kullanici_id>/…`; dekontta `<kullanici_id>/<anlasma_id>/…`.
 - Kısıt adları `<tablo>_<kural>` biçimindedir; `kisitIletisi()` hata iletisinden Türkçe iletiyi üretir.
 - Kayıtta `raw_user_meta_data.roller` (dizi) ya da `rol` yalnızca `alici`, `uretici`, `toptanci` taşıyabilir; `yonetici` yalnızca sunucudan verilir.
 
@@ -147,6 +148,17 @@ Kurallar:
 - Vergi numarası (VKN ya da TCKN) sağlama basamağı hem `vergiNoGecerli()` hem veritabanında denetlenir. Vergi levhası `/dogrulama/levha/[id]` adresinden, 60 saniyelik imzalı bağlantıyla açılır.
 - Firma adı, başvuru incelenirken ve rozet alındıktan sonra kullanıcı tarafından değiştirilemez.
 
+## Akış ve ilanlar (Faz 4)
+
+- Görünürlük yalnızca RLS'tedir; `akisSayfasi(istemci, { imlec, sahipId })` verilen istemcinin yetkisiyle okur. Faz 5 filtreleri bu sorguya eklenir.
+- İmleç `<olusturulma>_<id>` biçimindedir (`imlecOku`, `imlecYaz`); sayfa başına 20 ilan.
+- İlan `gonderi_ac()` ve `gonderi_duzenle()` işlevleriyle parçaları ve görselleriyle tek işlemde yazılır; ikisi de kullanıcının yetkisiyle çalışır. Düzenlemede kalan parçanın kimliği korunur (Faz 6'daki parça bazlı teklif için). Tür değişmez.
+- Kapalı ilanı yalnızca sahibi ve yönetici görür. Göremeyen herkes "İlan bulunamadı" ekranını görür; ilanın varlığı belli edilmez.
+- İlanın firması `firma(ad, dogrulandi)` hesaplanan ilişkisiyle tek sorguda gelir; firması olmayan sahipte `null` olur.
+- Görseller tarayıcıda uzun kenarı 1600 px olacak biçimde küçültülür, içeriği sunucuda denetlenir. Yalnızca `gorselAdresi(yol)` ile, 1 saatlik imzalı bağlantıyla açılır; `yol` RLS altında okunan satırdan gelmelidir.
+- İlan açma saatte 20 ile sınırlıdır: hem sunucu işleminde hem veritabanında (`PT429`).
+- Formda yinelenen satırın hatası `alan.sıra` anahtarındadır (`parca_ad.1`); alan bileşenine `hataAdi` ile verilir.
+
 ## Örnek veri ve deneme hesapları
 
 `npm run db:sifirla` geçişleri ve `supabase/seed.sql` dosyasını yükler: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 30 talep, 60 teklif, 60 stok ürünü. Deneme hesapları yalnızca yereldir (`demo.alici`, `demo.uretici`, `demo.toptanci`, `demo.yonetici` @ornek.tedarikcim.test; parola `seed.sql` başında yazılıdır).
@@ -161,7 +173,8 @@ Kurallar:
 | `/profil` | Profil ve firma bilgileri | Oturumlu | 3 |
 | `/dogrulama` | Doğrulama başvurusu | Üretici, toptancı | 3 |
 | `/akis` | Akış, arama, filtre | Herkes (görünürlüğe göre) | 4–5 |
-| `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Oturumlu / görünürlüğe göre | 4 |
+| `/gonderi/yeni`, `/gonderi/[id]` | İlan açma ve ayrıntı | Alıcı, toptancı / görünürlüğe göre | 4 |
+| `/gonderi/[id]/duzenle` | İlan düzenleme | İlan sahibi | 4 |
 | `/stok`, `/stok/[id]` | Toptan stok kataloğu | Herkes; düzenleme toptancı | 5 |
 | `/gonderi/[id]/teklifler` | Karşılaştırma tablosu | Talep sahibi | 6 |
 | `/tekliflerim` | Verilen teklifler | Üretici, toptancı | 6 |
