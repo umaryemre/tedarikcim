@@ -29,15 +29,15 @@ describe("role göre menü", () => {
     expect(yollar("alici")).toEqual(["/akis", "/stok", "/anlasmalar", "/mesajlar", "/profil"]);
     expect(yollar("uretici")).toEqual(["/akis", "/stok", "/tekliflerim", "/anlasmalar", "/mesajlar", "/dogrulama", "/profil"]);
     expect(yollar("toptanci")).toEqual(["/akis", "/stok", "/tekliflerim", "/anlasmalar", "/mesajlar", "/dogrulama", "/profil"]);
-    expect(yollar("yonetici")).toEqual(["/akis", "/stok", "/yonetim/dogrulamalar", "/yonetim/itirazlar", "/profil"]);
+    expect(yollar("yonetici")).toEqual(["/akis", "/stok", "/yonetim", "/profil"]);
   });
 
   it("birden fazla rolde öğeler yinelenmez", () => {
     expect(yollar("alici", "uretici", "toptanci")).toEqual(["/akis", "/stok", "/tekliflerim", "/anlasmalar", "/mesajlar", "/dogrulama", "/profil"]);
   });
 
-  it("girişten sonra yönetici başvurulara, diğerleri akışa gider", () => {
-    expect(baslangicYolu(["yonetici"])).toBe("/yonetim/dogrulamalar");
+  it("girişten sonra yönetici panele, diğerleri akışa gider", () => {
+    expect(baslangicYolu(["yonetici"])).toBe("/yonetim");
     expect(baslangicYolu(["alici"])).toBe("/akis");
   });
 });
