@@ -28,7 +28,7 @@
 | Geçersiz vergi numarası | Tarayıcıda, tarayıcı denetimi atlanıp sunucuya gönderilince ve doğrudan API'de reddedildi |
 | Hız sınırı | Aynı e-postayla 11. giriş denemesi durduruldu |
 | Gizli anahtar | Derlenen istemci kodunda anahtar ya da adı yok |
-| GitHub Actions | ACTIONS_SONUCU |
+| GitHub Actions | `denetim` (56 sn) ve `yetki` (1 dk 35 sn) işleri geçti |
 
 Tarayıcı denemesinde bulunup düzeltilen hata: oturumlu ön yüklemede Supabase istemcisinin saat okuması Next.js günlüğüne hata yazıyordu; oturum okuma `connection()` ile istek anına bağlandı.
 
@@ -51,4 +51,16 @@ Tarayıcı denemesinde bulunup düzeltilen hata: oturumlu ön yüklemede Supabas
 - Örnek verideki başvuruların levha dosyası yoktur ve vergi numaraları rastgeledir; yönetici bu levhaları açınca "bulunamadı" yanıtını görür. Demo için gerçek dosya yüklenmiş bir başvuru kullanılmalı.
 - **Faz 16:** e-posta onayı, "mevcut parolayı iste" ayarı, en az 8 karakter ve iki e-posta şablonu canlı projede panelden girilmeli. Bütün girişler tek sunucu adresinden geleceği için Supabase Auth'un IP başına giriş sınırı da yükseltilmeli. IP sayacı `x-forwarded-for` başlığına dayanır; bu başlığı ezen bir barındırma (Vercel) varsayılır.
 - Yerel Supabase bu fazda çalışma ağacından başlatıldı. Birleştirmeden sonra ana klasörde `npm run db:durdur` ve `npm run db:baslat` çalıştırılmalı; e-posta şablonları o klasörden okunur.
+- **Vercel depoya bağlı görünüyor** (birleştirme isteğinde önizleme derlendi). Orada Supabase değişkenleri yoksa tanıtım sayfası açılır, giriş ve kayıt "İşlem tamamlanamadı" der. Canlıya bu fazda bağlanılmadı.
 - Oturum çerezi, Faz 8'deki anlık mesaj tarayıcı istemcisi gerektirdiği için `httpOnly` değildir.
+
+## Rapor
+
+1. Kayıt (çoklu rol), e-posta onayı, giriş, çıkış, parola sıfırlama, profil ve firma düzenleme bitti.
+2. Vergi levhalı doğrulama başvurusu, ret gerekçesi ve yöneticinin onay/ret ekranı bitti.
+3. Yeni geçiş: hız sınırı tablosu, çoklu rol kaydı, vergi numarası ve levha yolu denetimi, firma adı koruması.
+4. Lint, typecheck ve build geçti; 59 birim ve 109 yetki testi geçti; GitHub Actions'ın iki işi de geçti.
+5. Tarayıcıda 360 px ve 1280 px'te bütün akış ve dört rol denendi; başkasının levhası 404 verdi.
+6. Mevcut bir testteki geçersiz vergi numarası geçerli olanla değiştirildi; beklentiler aynı.
+7. Birleştirmeden sonra ana klasörde: `npm install`, `npm run db:durdur`, `npm run db:baslat`, `npm run db:sifirla`, `.env.local`.
+8. Eksik: örnek başvuruların levha dosyası yok. Canlı Supabase ve e-posta ayarları Faz 16'ya kaldı.
