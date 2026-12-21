@@ -106,6 +106,8 @@ Düzeltmeler:
 
 Sayfa başına 358–379 KB (sıkıştırılmış): React ve Next.js, Supabase istemcisi (70 KB, bildirim zili), Zod (31 KB, form denetimi), Radix (16 KB). İki azaltma denendi: zilin bağlantısını tarayıcı boşa çıkınca başlatmak ve onay penceresini açılınca indirmek. Siparişte yedişer ölçümde puan 93/93'e karşı 94/93, ekran başına kod farkı −15 ile +8 KB arasında çıktı. Kazanç ölçülemediği için ikisi de geri alındı.
 
+**Faz 15 karşılaştırması** (aynı betik, `LH_YAVASLATMA=devtools`, 3 ölçümün ortancası, KB): Faz 14 sonu `main` → Faz 15. Akış 380 → 384, ilan ayrıntısı 377 → 382, karşılaştırma 362 → 366, sipariş 359 → 363. Artışın çoğu her sayfaya yüklenen `global-error.tsx` kaynaklıdır (yaklaşık 2 KB; kalan 1–2 KB ortak parçadadır). İlk hali `Button asChild` üzerinden Radix Slot'u her sayfaya taşıyıp ~6 KB ekliyordu; düğme görünümü `button-variants.ts` dosyasına ayrılınca fark ~4 KB'ye indi. Performans 98–100, CLS 0.
+
 ### Sorgular, büyük veri
 
 `scripts/buyuk-veri.sql`: 10.041 ilan, 20.060 teklif, 2.001 sipariş, 5.060 ürün, 20.000 bildirim, 8.511 vektör. Süreler API dahildir, 7 tekrarın ortancasıdır.
