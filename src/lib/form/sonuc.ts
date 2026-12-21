@@ -11,12 +11,17 @@ export const GENEL_HATA = "İşlem tamamlanamadı. Biraz sonra yeniden deneyin."
 export const ALAN_HATASI = "Formda düzeltilmesi gereken alanlar var.";
 export const OTURUM_YOK = "Oturumunuz kapanmış. Yeniden giriş yapıp tekrar deneyin.";
 
-/** Zod hatasını alan başına tek iletiye indirir. */
+/**
+ * Zod hatasını alan başına tek iletiye indirir. Dizi alanında satırın iletisi
+ * ayrıca `alan.sıra` anahtarıyla da yazılır (ör. `parca_ad.1`).
+ */
 export function alanHatalari(hata: z.ZodError): AlanHatalari {
   const sonuc: AlanHatalari = {};
   for (const { path, message } of hata.issues) {
     const alan = String(path[0] ?? "");
-    if (alan && !(alan in sonuc)) sonuc[alan] = message;
+    for (const anahtar of [alan, path.join(".")]) {
+      if (alan && !(anahtar in sonuc)) sonuc[anahtar] = message;
+    }
   }
   return sonuc;
 }

@@ -251,6 +251,16 @@ begin
          f.olusturulma + interval '1 day'
   from public.firmalar f;
 
+  -- Alıcı firmaları: talep kartında ad görünsün. Başvuruları olmasın diye
+  -- başvurulardan sonra eklenir; doğrulanmamışlardır.
+  for i in 1..10 loop
+    insert into public.firmalar (sahip_id, ad, sehir) values (
+      v_alicilar[i],
+      soyadlar[(i * 6) % 25 + 1]
+        || case when i % 2 = 0 then ' Mağazacılık A.Ş.' else ' Ticaret Ltd. Şti.' end,
+      sehirler[(i * 5) % 12 + 1]);
+  end loop;
+
   -- Stok ürünleri ve fiyat kademeleri: toptancı başına 3 ürün.
   for i in 1..20 loop
     v_id := v_toptancilar[i];

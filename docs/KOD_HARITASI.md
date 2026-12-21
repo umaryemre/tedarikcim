@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 3. Kimlik, profil, firma doğrulama ve yönetici başvuru ekranları hazır; ilan ekranları henüz yoktur.
+**Son güncelleme:** Faz 4. Kimlik, profil, doğrulama, akış ve ilan ekranları hazır; arama, stok kataloğu ve teklif ekranları henüz yoktur.
 
 ## Uygulama
 
@@ -19,16 +19,20 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
 | `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
 | `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar |
+| `src/app/(uygulama)/akis/` | Akış ve "İlanlarım" (`?liste=benim`), imleçli sayfalama, hata ekranı |
+| `src/app/(uygulama)/gonderi/` | `yeni` ilan açma, `[id]` ayrıntı, `[id]/duzenle`; yetkisize "İlan bulunamadı" |
 | `src/app/yonetim/dogrulamalar/` | Yöneticinin başvuru listesi ve kararı |
-| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`; `UstMenu`, `MenuBaglantisi`; `DogrulanmisRozeti`, `BasvuruDurumuRozeti` |
+| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`; `UstMenu`, `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti` |
 | `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak; etiket, alan, yardım metni |
 | `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
+| `src/components/gonderi/` | `gonderi-karti` (kart, liste, iskelet), `gonderi-formu`, `parca-listesi`, `gorsel-alani`, `rozetler`, `durum-dugmesi`, `sonuc-iletisi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
 | `src/lib/yetki/` | `oturum.ts` (oturum ve rol), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
 | `src/lib/form/sonuc.ts` | `Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük |
 | `src/lib/kimlik/`, `src/lib/profil/` | Şemalar ve sunucu işlemleri; `profil/iller.ts` 81 il |
 | `src/lib/dogrulama/` | `kurallar.ts` (vergi no, dosya türü, imleç), şema, sorgular, işlemler |
-| `src/lib/bicim.ts` | Türkçe tarih biçimi |
+| `src/lib/gonderi/` | `akis.ts` (sayfalı akış sorgusu), `sorgular.ts`, `islemler.ts`, `sema.ts`, `kurallar.ts`, `gorseller.ts` (yükleme, imzalı adres), `gorsel-kucult.ts` (tarayıcıda) |
+| `src/lib/bicim.ts` | Türkçe tarih ve sayı biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
 | `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
 
@@ -44,6 +48,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_depolar.sql` | `vergi-levhalari`, `dekontlar`, `urun-gorselleri` ve depo kuralları |
 | `supabase/migrations/…_rls_denetimi.sql` | `rls_eksik_tablolar()` denetim işlevi |
 | `supabase/migrations/…_kimlik_akisi.sql` | Çoklu rol kaydı, `hiz_sinirlari`, `vergi_no_gecerli()`, başvuru kuralı, firma adı koruması |
+| `supabase/migrations/…_akis.sql` | `gonderi_gorselleri`, `gonderi-gorselleri` deposu, akış dizini, `gonderi_ac()`, `gonderi_duzenle()`, `firma()` ilişkisi, saatlik ilan sınırı |
 | `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |
@@ -54,7 +59,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | Dosya | Görev |
 |---|---|
 | `package.json`, `package-lock.json` | Komutlar, bağımlılıklar ve kilitli sürümler |
-| `next.config.ts` | Next.js ayarları: önbellek bileşenleri, Turbopack ile Tailwind |
+| `next.config.ts` | Next.js ayarları: önbellek bileşenleri, izinli görsel adresi, Turbopack ile Tailwind |
 | `tsconfig.json` | TypeScript ayarları; `@/*` kısayolu `src/*` klasörünü gösterir |
 | `eslint.config.mjs` | Next.js ve TypeScript lint kuralları |
 | `components.json` | shadcn ayarları (`npx shadcn@latest add` bunu okur) |

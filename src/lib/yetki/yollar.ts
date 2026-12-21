@@ -1,7 +1,7 @@
 import type { Rol } from "./oturum";
 
 /** Oturum isteyen adreslerin ön ekleri. */
-export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/yonetim"];
+export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/gonderi/yeni", "/yonetim"];
 
 /** Oturumu açık kullanıcının göremeyeceği adresler. */
 export const OTURUMSUZ_YOLLAR = ["/giris", "/kayit"];
@@ -21,14 +21,14 @@ export function guvenliYol(yol: unknown, varsayilan: string): string {
 
 /** Girişten sonra açılacak sayfa. */
 export function baslangicYolu(roller: readonly Rol[]): string {
-  return roller.includes("yonetici") ? "/yonetim/dogrulamalar" : "/profil";
+  return roller.includes("yonetici") ? "/yonetim/dogrulamalar" : "/akis";
 }
 
 export type MenuOgesi = { ad: string; yol: string };
 
 /** Role göre menü. Yalnızca var olan sayfalar yazılır; yeni sayfa fazında eklenir. */
 export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
-  const ogeler: MenuOgesi[] = [];
+  const ogeler: MenuOgesi[] = [{ ad: "Akış", yol: "/akis" }];
   if (roller.includes("yonetici")) {
     ogeler.push({ ad: "Başvurular", yol: "/yonetim/dogrulamalar" });
   }

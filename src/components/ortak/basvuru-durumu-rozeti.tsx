@@ -1,6 +1,6 @@
 import { CircleCheck, CircleX, Clock } from "lucide-react";
-import { cn } from "cn";
 import { BASVURU_DURUMU_ETIKETI } from "@/lib/etiketler";
+import { Rozet } from "./rozet";
 
 const GORUNUM = {
   beklemede: { simge: Clock, renk: "border-warning text-warning" },
@@ -9,16 +9,10 @@ const GORUNUM = {
 };
 
 export function BasvuruDurumuRozeti({ durum }: { durum: keyof typeof GORUNUM }) {
-  const { simge: Simge, renk } = GORUNUM[durum];
+  const { simge, renk } = GORUNUM[durum];
   return (
-    <span
-      className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-md border px-2 py-1 text-sm font-medium",
-        renk,
-      )}
-    >
-      <Simge aria-hidden className="size-4" />
+    <Rozet simge={simge} className={renk}>
       {BASVURU_DURUMU_ETIKETI[durum]}
-    </span>
+    </Rozet>
   );
 }
