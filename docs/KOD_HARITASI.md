@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 7. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif ve sipariş ekranları hazır; mesajlaşma ve bildirim henüz yoktur.
+**Son güncelleme:** Faz 8. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma ve bildirim ekranları hazır; puanlama, itiraz kararı ve yönetici paneli henüz yoktur.
 
 ## Uygulama
 
@@ -22,8 +22,10 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/(uygulama)/akis/` | Akış, arama ve filtre; "İlanlarım" (`?liste=benim`), imleçli sayfalama, hata ekranı |
 | `src/app/(uygulama)/gonderi/` | `yeni` ilan açma, `[id]` ayrıntı, `[id]/duzenle`; yetkisize "İlan bulunamadı" |
 | `src/app/(uygulama)/gonderi/[id]/teklifler/` | Talep sahibinin karşılaştırma ekranı (`?sirala=sure`, `fiyat`), kabul ve ret; `yeni` teklif formu |
-| `src/app/(uygulama)/tekliflerim/` | Verilen teklifler (imleçli), `[id]/duzenle` |
+| `src/app/(uygulama)/tekliflerim/` | Verilen teklifler (imleçli), bildirimden tek teklif (`?teklif=<id>`), `[id]/duzenle` |
 | `src/app/(uygulama)/anlasmalar/` | "Anlaşmalarım" (bekleyenler önde, imleçli), `[id]` sipariş ekranı; `[id]/dekont/[kayit]/route.ts` imzalı bağlantıyla dekontu açar |
+| `src/app/(uygulama)/mesajlar/` | Sohbet listesi (imleçli), `[id]` canlı sohbet; taraf olmayana "Sohbet bulunamadı" |
+| `src/app/(uygulama)/bildirimler/` | Bildirim listesi (imleçli), tümünü okundu yapma |
 | `src/app/(uygulama)/stok/` | Katalog, "Ürünlerim" (`?liste=benim`), tek toptancı (`?firma=<id>`); `yeni`, `[id]` ayrıntı, `[id]/duzenle` |
 | `src/app/yonetim/dogrulamalar/` | Yöneticinin başvuru listesi ve kararı |
 | `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `SonucIletisi`; `UstMenu`, `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti` |
@@ -33,6 +35,8 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/components/stok/` | `urun-karti`, `urun-formu`, `kademe-listesi`, `fiyat-tablosu`, `fiyat-hesaplayici` (istemci), `rozetler`, `urun-durumu-dugmesi` |
 | `src/components/teklif/` | `teklif-formu` (canlı toplam), `karsilastirma-tablosu` (tablo ve kartlar), `karar-dugmeleri`, `geri-cek-dugmesi` (istemci), `verilen-teklif-karti`, `teklif-bolumu` (ilan ayrıntısında), `teklif-degerleri`, `rozetler` |
 | `src/components/anlasma/` | `adim-cubugu` (tek adım çubuğu), `gecis-dugmesi` (onay pencereli adım), `kapora-formu` (istemci), `kapora-bolumu`, `zaman-cizelgesi`, `anlasma-karti`, `rozetler` |
+| `src/components/mesaj/` | `sohbet` (istemci: canlı kanal, gönderim, eskileri yükleme), `mesaj-balonu`, `yazma-alani`, `sohbet-dugmesi` ("Mesaj yaz"), `sohbet-satiri` |
+| `src/components/bildirim/` | `bildirim-zili` (menüdeki canlı sayaç), `bildirim-satiri`, `tumunu-okundu-dugmesi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
 | `src/lib/yetki/` | `oturum.ts` (oturum ve rol), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
 | `src/lib/form/sonuc.ts` | `Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük |
@@ -42,6 +46,8 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/stok/` | `kurallar.ts` (kademe ve geçerli fiyat, saf), `katalog.ts` (sayfalı sorgu), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/teklif/` | `kurallar.ts` (toplam maliyet, teklif verme ve kabul kuralları, sıralama; saf), `liste.ts` (verilen teklifler ve karşılaştırma sorgusu), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/anlasma/` | `kurallar.ts` (geçiş tablosu, yapılabilir eylemler, adımlar; saf), `metin.ts` (durum cümlesi, eylem ve olay metinleri), `liste.ts` (sayfalı liste ve tek sorguluk ayrıntı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
+| `src/lib/mesaj/` | `maskeleme.ts` (telefon ve IBAN gizleme, saf; örnekleri `maskeleme.ornekler.ts`), `kurallar.ts` (mesajları birleştirme, saf), `giden.ts` (gönderilmeyen mesajı sekmede saklama), `liste.ts` (sayfalı sorgular), `sorgular.ts`, `sema.ts`, `islemler.ts` |
+| `src/lib/bildirim/` | `metin.ts` (tür → metin), `liste.ts` (sayfalı liste, okunmamış sayısı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/bicim.ts` | Türkçe tarih, saat, sayı ve para biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
 | `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
@@ -62,6 +68,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_arama_stok.sql` | Türkçe arama işlevleri ve metin dizini, `gonderi_ara()`, filtre ve katalog dizinleri, fiyat kademesi kuralı, `stok_urunu_kaydet()` |
 | `supabase/migrations/…_teklif.sql` | Parça teklifi, geçerlilik, numune ücreti ve ret nedeni sütunları; teklif verme kuralı, `teklif_kabul()`, `teklif_reddet()`, `anlasilan_kapsamlar()`, teklifli ilanın korunması |
 | `supabase/migrations/…_siparis.sql` | Anlaşma anının kopyası, `kapora_tutari_kurus`, `sira_kimde`; `anlasma_gecisleri()` tablosu, `anlasma_ilerlet()`, `kapora_gonder()`; dekont okuma kuralı |
+| `supabase/migrations/…_mesaj_bildirim.sql` | `iletisim_maskele()`, `sohbet_ac()`, mesaj sınırı, sohbetin anlaşmaya bağlanması, bildirim tetikleyicileri, Realtime yayını |
 | `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |

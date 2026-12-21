@@ -34,7 +34,7 @@ Fazların genel listesi ve sırası [PLAN.md](PLAN.md) dosyasının 5. bölümü
 | [Faz 5 – Arama ve toptan stok](faz-5.md) | İlan aranıp bulunur, adede göre fiyat doğru çıkar | Tamamlandı |
 | [Faz 6 – Teklif](faz-6.md) | Bir talebe üç teklif gelir, karşılaştırılır, biri kabul edilir | Tamamlandı |
 | [Faz 7 – Anlaşma ve sipariş](faz-7.md) | Bir sipariş baştan sona yürür | Tamamlandı |
-| [Faz 8 – Mesajlaşma ve bildirim](faz-8.md) | İki hesap anlık yazışır, bildirim alır | Başlamadı |
+| [Faz 8 – Mesajlaşma ve bildirim](faz-8.md) | İki hesap anlık yazışır, bildirim alır | Tamamlandı |
 | [Faz 9 – Puanlama ve itiraz](faz-9.md) | İtiraz karara bağlanır, puan profile yansır | Başlamadı |
 | [Faz 10 – Yönetici paneli](faz-10.md) | Her yönetici kararı kayda geçer | Başlamadı |
 | [Faz 11 – AI: talep ve parça](faz-11.md) | "Elektrikli yükselen masa" talebi parçalara ayrılır | Başlamadı |
