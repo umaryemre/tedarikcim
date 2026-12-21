@@ -31,7 +31,8 @@ export function KararDugmeleri({ basvuruId, firmaAdi }: { basvuruId: string; fir
           <AlertDialogHeader>
             <AlertDialogTitle>Başvuru onaylansın mı?</AlertDialogTitle>
             <AlertDialogDescription>
-              {firmaAdi} herkese “Doğrulanmış” rozetiyle görünecek. Bu karar geri alınamaz.
+              Vergi levhasındaki ad ve numaranın başvuruyla aynı olduğunu onaylıyorsunuz. {firmaAdi}{" "}
+              herkese “Doğrulanmış” rozetiyle görünecek. Bu karar geri alınamaz.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <IslemFormu

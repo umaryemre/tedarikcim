@@ -7,7 +7,7 @@ import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { islemOturumu } from "@/lib/yetki/oturum";
 import { ortalama } from "./kurallar";
 import { PUAN_SEMALARI } from "./sema";
 
@@ -19,7 +19,7 @@ import { PUAN_SEMALARI } from "./sema";
 export async function puanVer(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let anlasmaId: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return { tamam: false, hata: OTURUM_YOK };
     const kimlik = z.uuid().safeParse(form.get("anlasma_id"));
     if (!kimlik.success) return { tamam: false, hata: "Anlaşma bulunamadı." };

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { ASKIDA_KODU } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import type { Database } from "@/lib/supabase/veritabani";
 
@@ -13,6 +14,8 @@ export type Oturum = {
   adSoyad: string;
   telefon: string | null;
   roller: Rol[];
+  /** Hesap askıdaysa ne zaman ve neden alındığı. */
+  aski: { zaman: string; gerekce: string } | null;
 };
 
 /**
@@ -34,7 +37,7 @@ export const oturumOku = cache(async (): Promise<Oturum | null> => {
 
   const { data: profil, error: profilHatasi } = await supabase
     .from("profiller")
-    .select("ad_soyad, telefon, kullanici_rolleri(rol)")
+    .select("ad_soyad, telefon, askiya_alinma, aski_gerekcesi, kullanici_rolleri(rol)")
     .eq("id", data.user.id)
     .single();
   if (profilHatasi) throw new Error("Profil okunamadı.", { cause: profilHatasi });
@@ -45,6 +48,9 @@ export const oturumOku = cache(async (): Promise<Oturum | null> => {
     adSoyad: profil.ad_soyad,
     telefon: profil.telefon,
     roller: profil.kullanici_rolleri.map(({ rol }) => rol),
+    aski: profil.askiya_alinma
+      ? { zaman: profil.askiya_alinma, gerekce: profil.aski_gerekcesi ?? "" }
+      : null,
   };
 });
 
@@ -52,6 +58,17 @@ export const oturumOku = cache(async (): Promise<Oturum | null> => {
 export async function oturumIste(donus: string): Promise<Oturum> {
   const oturum = await oturumOku();
   if (!oturum) redirect(`/giris?donus=${encodeURIComponent(donus)}`);
+  return oturum;
+}
+
+/**
+ * Yazma yapan sunucu işlemi için oturum. Askıdaki hesapta hata fırlatır; işlemin
+ * `hatayiYaz` çağrısı bunu kullanıcıya anlatan sonuca çevirir. Aynı engel
+ * veritabanındaki `askida_engelle` tetikleyicisinde de vardır.
+ */
+export async function islemOturumu(): Promise<Oturum | null> {
+  const oturum = await oturumOku();
+  if (oturum?.aski) throw Object.assign(new Error("Hesap askıda."), { code: ASKIDA_KODU });
   return oturum;
 }
 

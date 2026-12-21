@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AskiUyarisi } from "@/components/ortak/aski-uyarisi";
 import { UstMenu } from "@/components/ortak/ust-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import "./globals.css";
@@ -38,6 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+          <Suspense>
+            <AskiUyarisi />
+          </Suspense>
           {children}
         </main>
         <footer className="border-t">

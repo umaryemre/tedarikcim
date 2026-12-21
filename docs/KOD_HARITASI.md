@@ -2,7 +2,7 @@
 
 Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncellenir. Hedef yapı için [SOZLESME.md](SOZLESME.md) dosyasına bakın.
 
-**Son güncelleme:** Faz 9. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan ve itiraz ekranları hazır; yönetici panelinin kalanı henüz yoktur.
+**Son güncelleme:** Faz 10. Kimlik, profil, doğrulama, akış, arama, ilan, stok kataloğu, teklif, sipariş, mesajlaşma, bildirim, puan, itiraz ve yönetici ekranları hazır; yapay zekâ özellikleri henüz yoktur.
 
 ## Uygulama
 
@@ -28,9 +28,13 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/(uygulama)/mesajlar/` | Sohbet listesi (imleçli), `[id]` canlı sohbet; taraf olmayana "Sohbet bulunamadı" |
 | `src/app/(uygulama)/bildirimler/` | Bildirim listesi (imleçli), tümünü okundu yapma |
 | `src/app/(uygulama)/stok/` | Katalog, "Ürünlerim" (`?liste=benim`), tek toptancı (`?firma=<id>`); `yeni`, `[id]` ayrıntı, `[id]/duzenle` |
-| `src/app/yonetim/dogrulamalar/` | Yöneticinin başvuru listesi ve kararı |
+| `src/app/yonetim/` | `layout` (yönetim menüsü), `page` (bekleyen işlerin özeti), `error`; `erisim.test.tsx` her sayfanın ve işlemin yönetici olmayana kapalı olduğunu denetler |
+| `src/app/yonetim/dogrulamalar/` | Başvuru listesi; `[id]` bilgiler, levha ve karar |
+| `src/app/yonetim/ilanlar/` | İlan şikâyetleri (`?liste=incelenen`, imleçli); `[id]` ilanın şikâyetleri ve karar |
+| `src/app/yonetim/kullanicilar/` | Kullanıcı arama (`?ara=`, `?askida=1`, imleçli); `[id]` hesap askısı ve geçmişi |
+| `src/app/yonetim/islem-kaydi/` | İşlem kaydı: kişi, işlem, tarih filtresi (imleçli) |
 | `src/app/yonetim/itirazlar/` | İtiraz listesi (`?liste=kararli`, imleçli); `[id]` itirazın dosyası: açıklama, yanıt, adımlar, dekont, yazışma, karar |
-| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `SonucIletisi`; `UstMenu`, `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici` |
+| `src/components/ortak/` | `BosDurum`, `HataDurumu`, `Yukleniyor`; `SayfaBasligi`, `Bolum`, `Bilgi`; `Sekme`, `Sayfalar` (`liste-gezinme`); `SonucIletisi`; `UstMenu`, `MenuBaglantisi`; `Rozet` (ortak gövde), `DogrulanmisRozeti`, `BasvuruDurumuRozeti`; `FirmaBaglantisi`, `YalnizcaYonetici`; `AskiUyarisi` (askıdaki hesabın her sayfasında gerekçe) |
 | `src/components/ortak/islem-formu.tsx`, `alan.tsx` | Bütün formların kalıbı: gönderim, hata, odak, isteğe bağlı onay penceresi (`onay`); etiket, alan, yardım metni |
 | `src/components/{kimlik,profil,dogrulama}/` | Modül formları (istemci bileşenleri) |
 | `src/components/gonderi/` | `gonderi-karti` (kart, liste, iskelet), `gonderi-formu`, `parca-listesi`, `gorsel-alani`, `rozetler`, `durum-dugmesi`; `filtre-cubugu` (istemci), `etkin-filtreler` |
@@ -39,10 +43,12 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/components/anlasma/` | `adim-cubugu` (tek adım çubuğu), `gecis-dugmesi` (onay pencereli adım), `kapora-formu` (istemci), `kapora-bolumu`, `kosullar`, `zaman-cizelgesi`, `anlasma-karti`, `rozetler` |
 | `src/components/puan/` | `yildiz-secimi` (klavyeyle puan), `puan-formu` (istemci), `puan-bolumu` (sipariş ekranında), `puan-kaydi`, `puan-degeri` |
 | `src/components/itiraz/` | `itiraz-formu`, `yanit-formu`, `karar-formu` (istemci), `itiraz-kaydi` (tarafların ve yöneticinin gördüğü ortak görünüm), `itiraz-bolumu`, `ek-alani`, `rozetler` |
+| `src/components/yonetim/` | `yonetim-tablosu` (bütün yönetim listelerinin tablosu, gezinmesi), `yonetim-menusu`, `kayit-tablosu`, `ilan-karar-formu`, `aski-formu` (istemci), rozetler |
+| `src/components/sikayet/` | `sikayet-formu` (istemci), `sikayet-bolumu` (ilan ayrıntısının altında) |
 | `src/components/mesaj/` | `sohbet` (istemci: canlı kanal, gönderim, eskileri yükleme), `mesaj-balonu`, `yazma-alani`, `sohbet-dugmesi` ("Mesaj yaz"), `sohbet-satiri` |
 | `src/components/bildirim/` | `bildirim-zili` (menüdeki canlı sayaç), `bildirim-satiri`, `tumunu-okundu-dugmesi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
-| `src/lib/yetki/` | `oturum.ts` (oturum ve rol), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
+| `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` |
 | `src/lib/form/` | `sonuc.ts` (`Sonuc` türü, Zod hatasını alan iletisine çevirme, güvenli günlük), `dosya.ts` (özel depoya belge yükleme ve silme), `belge-yaniti.ts` (imzalı bağlantıya yönlendirme) |
 | `src/lib/kimlik/`, `src/lib/profil/` | Şemalar ve sunucu işlemleri; `profil/iller.ts` 81 il |
 | `src/lib/dogrulama/` | `kurallar.ts` (vergi no, dosya türü, imleç), şema, sorgular, işlemler |
@@ -54,6 +60,9 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/bildirim/` | `metin.ts` (tür → metin), `liste.ts` (sayfalı liste, okunmamış sayısı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/puan/` | `kurallar.ts` (ölçütler, ortalama, puan durumu; saf), `liste.ts` (sayfalı puanlar), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/itiraz/` | `kurallar.ts` (yanıt ve karar kuralları, saf), `liste.ts` (yönetici listesi, yazışma), `sorgular.ts`, `sema.ts`, `islemler.ts` |
+| `src/lib/yonetim/` | `liste.ts` (özet, şikâyet ve kullanıcı sorguları), `sorgular.ts`, `sema.ts`, `islemler.ts` (ilan kararı, hesap askısı) |
+| `src/lib/islem-kaydi/` | `metin.ts` (işlem adları, ilgili kaydın bağlantısı), `filtre.ts` (filtre ↔ adres), `liste.ts`, `sorgular.ts` |
+| `src/lib/sikayet/` | `sema.ts`, `sorgular.ts`, `islemler.ts` |
 | `src/lib/bicim.ts` | Türkçe tarih, saat, sayı, puan ve para biçimi |
 | `src/lib/etiketler.ts` | Durum ve türlerin Türkçe etiketleri, kısıt adı → Türkçe ileti (`kisitIletisi`) |
 | `src/lib/supabase/veritabani.ts` | Veritabanı türleri; `npm run db:tipler` üretir, elle düzenlenmez |
@@ -76,6 +85,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_siparis.sql` | Anlaşma anının kopyası, `kapora_tutari_kurus`, `sira_kimde`; `anlasma_gecisleri()` tablosu, `anlasma_ilerlet()`, `kapora_gonder()`; dekont okuma kuralı |
 | `supabase/migrations/…_mesaj_bildirim.sql` | `iletisim_maskele()`, `sohbet_ac()`, mesaj sınırı, sohbetin anlaşmaya bağlanması, bildirim tetikleyicileri, Realtime yayını |
 | `supabase/migrations/…_puan_itiraz.sql` | Puan ölçütleri, gizlilik ve açılma (`pg_cron`), firma ortalamaları; itiraz nedeni, ekleri, yanıtı, `itiraz_karar_ver()`; yöneticinin kayda geçen yazışma erişimi; `itiraz-ekleri` deposu |
+| `supabase/migrations/…_yonetici.sql` | `ilan_sikayetleri`; gerekçeli işlem kaydı, `ilan_kaldir()`, `sikayetleri_yersiz_bul()`, `hesap_askisi()`, askı engeli tetikleyicileri, `yonetim_ozeti()`, `kullanici_ara()`, `islem_kaydi_ara()` |
 | `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |

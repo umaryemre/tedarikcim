@@ -9,6 +9,9 @@ export type Sonuc<T = string> =
 
 export const GENEL_HATA = "İşlem tamamlanamadı. Biraz sonra yeniden deneyin.";
 export const ALAN_HATASI = "Formda düzeltilmesi gereken alanlar var.";
+export const ASKIDA = "Hesabınız askıda olduğu için bu işlemi yapamazsınız. Gerekçe sayfanın üstünde yazar; görünmüyorsa sayfayı yenileyin.";
+/** Askıdaki hesabın yazmasını reddeden veritabanı tetikleyicisinin hata kodu. */
+export const ASKIDA_KODU = "AH001";
 export const OTURUM_YOK = "Oturumunuz kapanmış. Yeniden giriş yapıp tekrar deneyin.";
 
 /**
@@ -40,9 +43,13 @@ export function formVerisi(form: FormData, coklu: readonly string[] = []) {
   return sonuc;
 }
 
-/** Beklenmeyen hatayı günlüğe yazar. Yalnızca eylem adı ve hata kodu; kişisel veri yazılmaz. */
+/**
+ * Beklenmeyen hatayı günlüğe yazar. Yalnızca eylem adı ve hata kodu; kişisel veri
+ * yazılmaz. Hesap askıdaysa nedeni kullanıcıya söylenir.
+ */
 export function hatayiYaz(eylem: string, hata: unknown): Sonuc<never> {
   const { code, status, name } = (hata ?? {}) as { code?: string; status?: number; name?: string };
+  if (code === ASKIDA_KODU) return { tamam: false, hata: ASKIDA };
   console.error(`[${eylem}] işlem başarısız`, { code, status, name });
   return { tamam: false, hata: GENEL_HATA };
 }

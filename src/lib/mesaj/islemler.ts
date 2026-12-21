@@ -7,7 +7,7 @@ import { kisitIletisi } from "@/lib/etiketler";
 import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { islemOturumu, oturumOku } from "@/lib/yetki/oturum";
 import type { MesajSayfasi } from "./kurallar";
 import { mesajSayfasi, type ListedekiMesaj } from "./liste";
 import { iletisimMaskele } from "./maskeleme";
@@ -24,7 +24,7 @@ const SOHBET_YOK: Sonuc<never> = { tamam: false, hata: "Bu sohbete yazma yetkini
 export async function sohbetAc(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let hedef: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = sohbetAcSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -55,7 +55,7 @@ export async function mesajGonder(
   ham: z.input<typeof mesajSemasi>,
 ): Promise<Sonuc<ListedekiMesaj>> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = mesajSemasi.safeParse(ham);
     if (!girdi.success) return { tamam: false, hata: girdi.error.issues[0].message };
@@ -128,7 +128,7 @@ export async function mesajlariGetir(
 /** Karşı tarafın mesajlarını ve bu sohbetin bildirimini okundu yapar. */
 export async function sohbetiOkunduYap(sohbetId: string): Promise<Sonuc<null>> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = mesajSemasi.shape.sohbet_id.safeParse(sohbetId);
     if (!girdi.success) return SOHBET_YOK;

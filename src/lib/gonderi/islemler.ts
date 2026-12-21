@@ -14,7 +14,7 @@ import {
 } from "@/lib/form/sonuc";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { islemOturumu } from "@/lib/yetki/oturum";
 import { gorselleriSil, gorselleriYukle } from "./gorseller";
 import { acilabilirTurler } from "./kurallar";
 import {
@@ -55,7 +55,7 @@ function kayitHatasi(eylem: string, hata: { code: string; message: string }): So
 export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let gonderiId: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = yeniGonderiSemasi.safeParse(formVerisi(form, COKLU_ALANLAR));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -97,7 +97,7 @@ export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Son
 export async function ilanDuzenle(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   let gonderiId: string;
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = gonderiDuzenlemeSemasi.safeParse(formVerisi(form, COKLU_ALANLAR));
     if (!girdi.success) return alanHatasi(girdi.error);
@@ -152,7 +152,7 @@ export async function ilanDuzenle(_onceki: Sonuc | null, form: FormData): Promis
 /** İlanı kapatır ya da yeniden yayına alır; geri alınabildiği için onay istenmez. */
 export async function ilanDurumuDegistir(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
   try {
-    const oturum = await oturumOku();
+    const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
     const girdi = gonderiDurumuSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);

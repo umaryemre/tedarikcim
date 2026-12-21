@@ -12,15 +12,15 @@ import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
 import { FirmaBaglantisi } from "@/components/ortak/firma-baglantisi";
 import { SonucIletisi } from "@/components/ortak/sonuc-iletisi";
 import { Yukleniyor } from "@/components/ortak/yukleniyor";
+import { SikayetBolumu } from "@/components/sikayet/sikayet-bolumu";
 import { TeklifBolumu } from "@/components/teklif/teklif-bolumu";
 import { Button } from "@/components/ui/button";
 import { sayiYaz, tarihYaz } from "@/lib/bicim";
 import { GORUNURLUK_ETIKETI } from "@/lib/etiketler";
-import type { GonderiDurumu } from "@/lib/gonderi/kurallar";
 import { gonderiOku, type GonderiAyrintisi } from "@/lib/gonderi/sorgular";
 import { anlasmaTamam } from "@/lib/teklif/kurallar";
 import { anlasilanKapsamlariOku } from "@/lib/teklif/sorgular";
-import { oturumOku } from "@/lib/yetki/oturum";
+import { oturumOku, rolVarMi } from "@/lib/yetki/oturum";
 
 type Ozellikler = PageProps<"/gonderi/[id]">;
 
@@ -48,6 +48,7 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
   if (!gonderi) notFound();
 
   const sahibi = oturum?.kullaniciId === gonderi.sahip_id;
+  const yonetici = oturum !== null && rolVarMi(oturum, "yonetici");
   const anlasildi =
     sahibi &&
     gonderi.durum === "kapandi" &&
@@ -80,7 +81,13 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         </div>
       </header>
 
-      <KapaliUyarisi durum={gonderi.durum} sahibi={sahibi} anlasildi={anlasildi} />
+      <KapaliUyarisi gonderi={gonderi} sahibi={sahibi} anlasildi={anlasildi} />
+
+      {yonetici && (
+        <Button asChild variant="outline" className="w-full sm:w-fit">
+          <Link href={`/yonetim/ilanlar/${gonderi.id}`}>İlanı denetle</Link>
+        </Button>
+      )}
 
       {sahibi && gonderi.durum !== "kaldirildi" && (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -137,17 +144,21 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
       )}
 
       {!sahibi && teklifler}
+
+      {oturum && !sahibi && !yonetici && !oturum.aski && gonderi.durum === "yayinda" && (
+        <SikayetBolumu gonderiId={gonderi.id} kullaniciId={oturum.kullaniciId} />
+      )}
     </article>
   );
 }
 
 /** Kapalı ilanı yalnızca sahibi, teklif vermiş firma ve yönetici açabilir (RLS). */
 function KapaliUyarisi({
-  durum,
+  gonderi: { durum, kaldirma_gerekcesi },
   sahibi,
   anlasildi,
 }: {
-  durum: GonderiDurumu;
+  gonderi: Pick<GonderiAyrintisi, "durum" | "kaldirma_gerekcesi">;
   sahibi: boolean;
   anlasildi: boolean;
 }) {
@@ -165,6 +176,11 @@ function KapaliUyarisi({
         {durum === "kapandi"
           ? `Akışta görünmez ve yeni teklif almaz.${sahibi ? sahibine : ""}`
           : "Akışta görünmez; düzenlenemez ve yeniden açılamaz."}
+        {kaldirma_gerekcesi && (
+          <span className="mt-1 block whitespace-pre-line wrap-anywhere">
+            <strong className="font-semibold">Gerekçe:</strong> {kaldirma_gerekcesi}
+          </span>
+        )}
       </span>
     </p>
   );

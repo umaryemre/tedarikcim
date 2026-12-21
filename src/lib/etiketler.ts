@@ -79,6 +79,20 @@ export const ITIRAZ_SONUCU_ETIKETI: Record<Turler["itiraz_sonucu"], string> = {
   tamamlandi: "Sipariş tamamlandı sayıldı",
 };
 
+export const SIKAYET_NEDENI_ETIKETI: Record<Turler["sikayet_nedeni"], string> = {
+  yaniltici: "Yanıltıcı ya da sahte bilgi",
+  yasak_urun: "Yasak ya da taklit ürün",
+  iletisim_bilgisi: "Telefon, IBAN ya da dış bağlantı içeriyor",
+  mukerrer: "Aynı ilan tekrar tekrar açılmış",
+  diger: "Diğer",
+};
+
+export const SIKAYET_DURUMU_ETIKETI: Record<Turler["sikayet_durumu"], string> = {
+  yeni: "Yeni",
+  hakli: "İlan kaldırıldı",
+  yersiz: "Yersiz bulundu",
+};
+
 /** İzinli kapora oranları (yüzde). Veritabanındaki check kısıtıyla aynıdır. */
 export const KAPORA_ORANLARI = [10, 30, 50] as const;
 
@@ -132,6 +146,9 @@ export const KISIT_ILETILERI: Record<string, string> = {
   kapora_kayitlari_tarih_aralik: "Gönderim tarihi anlaşma günü ile bugün arasında olmalıdır.",
   kapora_kayitlari_tutar_pozitif: "Kapora tutarı sıfırdan büyük olmalıdır.",
   anlasmalar_kapora_orani_gecerli: "Kapora oranı yüzde 10, 30 ya da 50 olmalıdır.",
+  ilan_sikayetleri_bekleyen_tekil: "Bu ilan için incelenmeyi bekleyen bir şikâyetiniz var.",
+  ilan_sikayetleri_aciklama_gerekli: "“Diğer” nedeninde en az 10 karakterlik açıklama yazmalısınız.",
+  ilan_sikayetleri_aciklama_uzunluk: "Açıklama en fazla 1000 karakter olabilir.",
   kullanici_rolleri_tekil: "Bu rol hesabınıza zaten ekli.",
 };
 

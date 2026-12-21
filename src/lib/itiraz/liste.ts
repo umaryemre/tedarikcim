@@ -64,7 +64,6 @@ export async function itirazListesi(
   };
 }
 
-export type ListedekiItiraz = Awaited<ReturnType<typeof itirazListesi>>["itirazlar"][number];
 
 /**
  * Yöneticinin okuduğu yazışma, eskiden yeniye. Mesajlar yöneticiye yalnızca bu
