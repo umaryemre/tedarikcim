@@ -73,6 +73,7 @@ function sutunlar(adet: number): Sutun[] {
       sayi: true,
       icerik: (teklif) => <ToplamMaliyet teklif={teklif} adet={adet} />,
     },
+    { ad: "Kapora", sayi: true, icerik: (teklif) => `%${teklif.kapora_orani}` },
     { ad: "Son geçerlilik", icerik: (teklif) => tarihYaz(teklif.gecerlilik_tarihi) },
   ];
 }
@@ -89,6 +90,7 @@ function kabulOzeti({ kapsam, hepsi }: TabloProps, teklif: GelenTeklif): KabulOz
       { ad: "Numune", deger: numuneYaz(teklif.numune, teklif.numune_ucreti_kurus) },
       { ad: "Teslim süresi", deger: `${sayiYaz(teklif.sure_gun)} gün` },
       { ad: "Toplam", deger: paraYaz(toplamMaliyet(teklif, kapsam.adet)) },
+      { ad: "Kapora oranı", deger: `%${teklif.kapora_orani}` },
     ],
     sonuclar: [
       kapanan > 0

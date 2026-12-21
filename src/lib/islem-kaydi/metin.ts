@@ -6,6 +6,7 @@ export const EYLEM_ETIKETI = {
   basvuru_onaylandi: "Başvuru onaylandı",
   basvuru_reddedildi: "Başvuru reddedildi",
   ilan_kaldirildi: "İlan yayından kaldırıldı",
+  urun_kaldirildi: "Ürün katalogdan kaldırıldı",
   sikayet_yersiz: "Şikâyet yersiz bulundu",
   itiraz_karari: "İtiraz karara bağlandı",
   yazisma_okundu: "Yazışma okundu",
@@ -40,6 +41,8 @@ export function kayitHedefi({ hedef_tablo, hedef_id, ayrinti }: Kayit): { ad: st
   switch (hedef_tablo) {
     case "gonderiler":
       return { ad: baslik ?? "İlan", yol: `/yonetim/ilanlar/${hedef_id}` };
+    case "stok_urunleri":
+      return { ad: baslik ?? "Ürün", yol: `/stok/${hedef_id}` };
     case "teklifler":
       return gonderi_id ? { ad: "Teklifin ilanı", yol: `/yonetim/ilanlar/${gonderi_id}` } : null;
     case "itirazlar":

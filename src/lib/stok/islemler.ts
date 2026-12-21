@@ -15,16 +15,15 @@ import {
 } from "@/lib/form/sonuc";
 import { gorselleriSil, gorselleriYukle } from "@/lib/gonderi/gorseller";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { HIZ_SINIRI_ILETISI, hizSiniriIcinde } from "@/lib/yetki/hiz-siniri";
+import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, rolVarMi } from "@/lib/yetki/oturum";
 import { COKLU_ALANLAR, urunDurumuSemasi, urunDuzenlemeSemasi, yeniUrunSemasi } from "./sema";
 
 const DEPO = "urun-gorselleri";
 const OTURUMSUZ: Sonuc<never> = { tamam: false, hata: OTURUM_YOK };
-const COK_DENEME: Sonuc<never> = { tamam: false, hata: HIZ_SINIRI_ILETISI };
 const YETKISIZ: Sonuc<never> = {
   tamam: false,
-  hata: "Bu ürünü düzenleyemezsiniz. Ürün size ait değil ya da silinmiş.",
+  hata: "Bu ürünü düzenleyemezsiniz. Ürün size ait değil, silinmiş ya da yönetici tarafından kaldırılmış.",
 };
 const TOPTANCI_DEGIL: Sonuc<never> = {
   tamam: false,
@@ -85,7 +84,8 @@ export async function urunEkle(_onceki: Sonuc | null, form: FormData): Promise<S
     const girdi = yeniUrunSemasi.safeParse(formVerisi(form, COKLU_ALANLAR));
     if (!girdi.success) return alanHatasi(girdi.error);
     if (!rolVarMi(oturum, "toptanci")) return TOPTANCI_DEGIL;
-    if (!(await hizSiniriIcinde("urun", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("urun", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const sonuc = await kaydet("urun-ekle", oturum.kullaniciId, girdi.data);
     if ("tamam" in sonuc) return sonuc;
@@ -116,7 +116,8 @@ export async function urunDuzenle(_onceki: Sonuc | null, form: FormData): Promis
       .maybeSingle();
     if (error) return hatayiYaz("urun-duzenle", error);
     if (!eski) return YETKISIZ;
-    if (!(await hizSiniriIcinde("urun", oturum.kullaniciId))) return COK_DENEME;
+    const bekle = await hizSiniri("urun", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const kalan = veri.kalan_gorsel.length > 0 ? eski.gorsel_yolu : null;
     const sonuc = await kaydet("urun-duzenle", oturum.kullaniciId, veri, {
@@ -141,6 +142,8 @@ export async function urunDurumuDegistir(_onceki: Sonuc | null, form: FormData):
     const girdi = urunDurumuSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { urun_id, aktif } = girdi.data;
+    const bekle = await hizSiniri("urun", oturum.kullaniciId);
+    if (bekle) return bekle;
 
     const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase

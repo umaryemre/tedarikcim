@@ -1,6 +1,6 @@
 import { ANLASMA_DURUMU_ETIKETI } from "@/lib/etiketler";
 
-/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql, …_puan_itiraz.sql ve …_yonetici.sql. */
+/** Türler ve ne zaman yazıldıkları: supabase/migrations/…_mesaj_bildirim.sql, …_puan_itiraz.sql, …_yonetici.sql ve …_denetim.sql. */
 const METINLER: Record<string, string> = {
   yeni_teklif: "Yeni teklif geldi",
   teklif_kabul: "Teklifiniz kabul edildi",
@@ -18,6 +18,7 @@ const METINLER: Record<string, string> = {
   basvuru_onaylandi: "Doğrulama başvurunuz onaylandı",
   basvuru_reddedildi: "Doğrulama başvurunuz reddedildi",
   ilan_kaldirildi: "İlanınız yönetici tarafından yayından kaldırıldı",
+  urun_kaldirildi: "Ürününüz yönetici tarafından katalogdan kaldırıldı",
   sikayet_hakli: "Şikâyet ettiğiniz ilan yayından kaldırıldı",
   sikayet_yersiz: "Şikâyetiniz incelendi, yersiz bulundu",
   hesap_askida: "Hesabınız askıya alındı",
@@ -33,7 +34,7 @@ export function bildirimMetni(tur: string): string {
   return "Bildirim";
 }
 
-const YONETICI_KARARLARI = ["basvuru_reddedildi", "ilan_kaldirildi", "sikayet_yersiz", "hesap_askida", "hesap_acildi"];
+const YONETICI_KARARLARI = ["basvuru_reddedildi", "ilan_kaldirildi", "urun_kaldirildi", "sikayet_yersiz", "hesap_askida", "hesap_acildi"];
 
 /** Ayrıntı satırının başındaki sözcük; mesajda ve teklifte kimden geldiği yazılır. */
 export function bildirimAyrintisi(tur: string, govde: string | null): string | null {
