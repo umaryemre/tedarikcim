@@ -6,7 +6,7 @@ const degerler = yerelSupabase();
 
 const sonuc = spawnSync(
   "npx",
-  ["vitest", "run", "--config", "vitest.yetki.config.mts", ...process.argv.slice(2)],
+  ["vitest", "run", "--config", process.env.VITEST_AYARI ?? "vitest.yetki.config.mts", ...process.argv.slice(2)],
   {
     stdio: "inherit",
     env: {
