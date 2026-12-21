@@ -5,7 +5,7 @@
 | **Tarih** | 21 Aralık 2026 |
 | **Model / efor** | Opus 5.5 |
 | **Dal** | `faz-4-akis` |
-| **Birleştirme isteği** | PR_ADRESI |
+| **Birleştirme isteği** | https://github.com/umaryemre/tedarikcim/pull/8 |
 
 ## Yapılanlar
 
@@ -29,7 +29,7 @@
 | Yetkisiz erişim | Doğrulanmamış üretici kısıtlı ilanı akışta, bağlantıda ve ham yanıtta göremedi |
 | Elle değiştirilen istek | Başkasının ilan kimliğiyle düzenleme ve role uymayan tür reddedildi |
 | Görsel | 4000×3000 görsel 1600×1200'e indi, dosyadaki gizli bilgi silindi; görsel olmayan dosya reddedildi |
-| GitHub Actions | ACTIONS_SONUCU |
+| GitHub Actions | `denetim` (1 dk 8 sn) ve `yetki` (1 dk 45 sn) işleri geçti |
 
 ## Bulunup düzeltilenler
 
@@ -70,6 +70,6 @@
 5. 1000 ilanda sayfalama dört kullanıcı türüyle denendi; yinelenen ya da sızan ilan yok.
 6. Tarayıcıda 360 px ve 1280 px'te denendi; elle değiştirilen istekler reddedildi.
 7. Faz 2'den kalan bir açık kapatıldı: kaldırılan ilanı sahibi yeniden yayınlayamaz.
-8. GitHub Actions: ACTIONS_SONUCU
+8. GitHub Actions: `denetim` (1 dk 8 sn) ve `yetki` (1 dk 45 sn) işleri geçti
 9. Birleştirmeden sonra ana klasörde `npm run db:sifirla` yeterli; yeni paket yok.
 10. Yapılamayan yok. Teklif verilmiş ilanın düzenlenmesi Faz 6'da karara bağlanmalı.

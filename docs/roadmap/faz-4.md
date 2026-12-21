@@ -26,7 +26,7 @@ Kullanıcıların talep ve stok ilanı açtığı, akışta gördüğü bölüm�
 ### Test ve belge
 - [x] Görünürlük testleri: oturumsuz, doğrulanmamış, doğrulanmış, gönderi sahibi
 - [x] `docs/SOZLESME.md` ve `docs/KOD_HARITASI.md` güncellemesi, `docs/oturumlar/faz-4.md`
-- [ ] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
+- [x] GitHub: düzenli commit'ler, dalın gönderilmesi, `main`'e birleştirme isteği
 
 ## Dokunulacak alanlar
 
