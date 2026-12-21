@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AnlasmaKarti } from "@/components/anlasma/anlasma-karti";
-import { IZGARA } from "@/components/gonderi/gonderi-karti";
+import { IZGARA } from "@/components/ortak/liste-karti";
 import { BosDurum } from "@/components/ortak/bos-durum";
 import { Sayfalar } from "@/components/ortak/liste-gezinme";
 import { SayfaBasligi } from "@/components/ortak/sayfa-basligi";

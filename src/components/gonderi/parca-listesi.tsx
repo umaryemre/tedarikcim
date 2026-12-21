@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { OneriRozeti } from "@/components/ai/oneri-kutusu";
+import { OneriRozeti } from "@/components/ai/oneri-rozeti";
 import { ParcaOnerisiKutusu, type OnerilenParca } from "@/components/ai/parca-onerisi";
 import { MetinAlani, UzunMetinAlani } from "@/components/ortak/alan";
 import { Button } from "@/components/ui/button";

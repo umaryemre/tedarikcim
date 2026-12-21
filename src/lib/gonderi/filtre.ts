@@ -14,14 +14,16 @@ export const BOS_FILTRE: AkisFiltresi = { ara: "", tur: "", kategori: "", dogrul
 export const EN_UZUN_ARAMA = 100;
 
 /** Görünmeyen karakterleri ve fazla boşluğu atar; harf ya da rakam yoksa boş döner. */
-export function aramaMetni(deger: string): string {
+export function metniSadelestir(deger: string, enUzun: number): string {
   const metin = deger
-    .slice(0, EN_UZUN_ARAMA)
+    .slice(0, enUzun)
     .replace(/[\p{Cc}\p{Cs}]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
   return /[\p{L}\p{N}]/u.test(metin) ? metin : "";
 }
+
+export const aramaMetni = (deger: string) => metniSadelestir(deger, EN_UZUN_ARAMA);
 
 // Bağlantı elle bozulmuş olabilir: geçersiz değer hata vermez, yok sayılır.
 const filtreSemasi = z.object({

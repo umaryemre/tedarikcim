@@ -73,4 +73,17 @@ export async function akisSayfasi(
   };
 }
 
+/** Verilen ilanların akış kartı bilgileri. Görme yetkisi olmayan ilan RLS'te elenir. */
+export async function ilanKartlari(istemci: SupabaseClient<Database>, idler: string[]) {
+  if (idler.length === 0) return [];
+  const { data, error } = await istemci
+    .from("gonderiler")
+    .select(SUTUNLAR)
+    .eq("gorseller.sira", 0)
+    .eq("durum", "yayinda")
+    .in("id", idler);
+  if (error) throw new Error("İlanlar okunamadı.", { cause: error });
+  return data;
+}
+
 export type AkisGonderisi = Awaited<ReturnType<typeof akisSayfasi>>["gonderiler"][number];

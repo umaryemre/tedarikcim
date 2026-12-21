@@ -3,22 +3,26 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { z } from "zod";
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import { akisSayfasi, type AkisSecenekleri } from "./akis";
+import { akisSayfasi, ilanKartlari, type AkisGonderisi, type AkisSecenekleri } from "./akis";
 import { gorselAdresi } from "./gorseller";
 
 /** Akış sayfası; kartlardaki kapak görselinin imzalı adresiyle birlikte. */
 export async function akisOku(secenekler: AkisSecenekleri) {
   await connection();
   const { gonderiler, ...kalan } = await akisSayfasi(await sunucuIstemcisi(), secenekler);
-  return {
-    ...kalan,
-    gonderiler: await Promise.all(
-      gonderiler.map(async ({ gorseller, ...gonderi }) => ({
-        ...gonderi,
-        kapak: await gorselAdresi(gorseller[0]?.yol),
-      })),
-    ),
-  };
+  return { ...kalan, gonderiler: await Promise.all(gonderiler.map(kapakEkle)) };
+}
+
+async function kapakEkle({ gorseller, ...gonderi }: AkisGonderisi) {
+  return { ...gonderi, kapak: await gorselAdresi(gorseller[0]?.yol) };
+}
+
+/** Kimliği verilen ilanların kartları; kullanıcının göremediği ilan sonuçta yoktur. */
+export async function gonderileriOku(idler: string[]) {
+  const ilanlar = await ilanKartlari(await sunucuIstemcisi(), idler);
+  return new Map(
+    (await Promise.all(ilanlar.map(kapakEkle))).map((gonderi) => [gonderi.id, gonderi]),
+  );
 }
 
 export type KartGonderisi = Awaited<ReturnType<typeof akisOku>>["gonderiler"][number];

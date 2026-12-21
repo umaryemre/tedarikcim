@@ -2,18 +2,10 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { CircleAlert, Sparkles } from "lucide-react";
-import { Rozet } from "@/components/ortak/rozet";
 import { Button } from "@/components/ui/button";
 import { KOTA_DOLDU } from "@/lib/ai/sema";
+import { OneriRozeti } from "./oneri-rozeti";
 import type { OneriDurumu } from "./use-oneri";
-
-export function OneriRozeti() {
-  return (
-    <Rozet simge={Sparkles} className="text-muted-foreground">
-      Öneri
-    </Rozet>
-  );
-}
 
 /**
  * Yapay zekâ önerisinin ortak kutusu: istek ve iptal düğmesi, akan satırlar, hata,

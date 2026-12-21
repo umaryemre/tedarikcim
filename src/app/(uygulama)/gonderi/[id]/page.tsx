@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ImageOff, Info } from "lucide-react";
+import { TalepOnerileri } from "@/components/ai/talep-onerileri";
 import { DurumDugmesi } from "@/components/gonderi/durum-dugmesi";
 import { GonderiDurumuRozeti, GonderiTuruRozeti } from "@/components/gonderi/rozetler";
 import { Bilgi } from "@/components/ortak/bilgi";
@@ -141,6 +142,12 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
             ))}
           </ol>
         </Bolum>
+      )}
+
+      {sahibi && gonderi.durum === "yayinda" && gonderi.tur !== "stok_ilani" && (
+        <Suspense fallback={<Yukleniyor satir={3} etiket="Firma önerileri yükleniyor…" />}>
+          <TalepOnerileri gonderi={gonderi} />
+        </Suspense>
       )}
 
       {!sahibi && teklifler}

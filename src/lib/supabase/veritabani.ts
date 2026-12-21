@@ -83,6 +83,44 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"arama_kayitlari": {
+                  Row: {
+                    "firma_id": string | null,"gonderi_id": string | null,"guncellenme": string,"id": string,"metin": string,"olusturulma": string,"parca_id": string | null,"stok_urunu_id": string | null,"tur": string,"vektor": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "firma_id"?: string | null,"gonderi_id"?: string | null,"guncellenme"?: string,"id"?: string,"metin": string,"olusturulma"?: string,"parca_id"?: string | null,"stok_urunu_id"?: string | null,"tur": string,"vektor"?: string | null
+                  }
+                  Update: {
+                    "firma_id"?: string | null,"gonderi_id"?: string | null,"guncellenme"?: string,"id"?: string,"metin"?: string,"olusturulma"?: string,"parca_id"?: string | null,"stok_urunu_id"?: string | null,"tur"?: string,"vektor"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "arama_kayitlari_firma_id_fkey"
+      columns: ["firma_id"]
+isOneToOne: false
+      referencedRelation: "firmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "arama_kayitlari_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: true
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "arama_kayitlari_parca_id_fkey"
+      columns: ["parca_id"]
+isOneToOne: true
+      referencedRelation: "gonderi_parcalari"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "arama_kayitlari_stok_urunu_id_fkey"
+      columns: ["stok_urunu_id"]
+isOneToOne: true
+      referencedRelation: "stok_urunleri"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"bildirimler": {
                   Row: {
                     "baglanti": string | null,"baslik": string,"govde": string | null,"id": string,"kullanici_id": string,"okundu": boolean,"olusturulma": string,"tur": string
@@ -678,6 +716,11 @@ isOneToOne: false
               "acik": boolean,"benim": boolean,"iletisim": number,"kalite": number,"odeme": number,"olusturulma": string,"puan": number,"puanlayan_sifati": Database["public"]['Enums']["rol"],"yorum": string,"zamaninda_teslim": number
             }[]
                            },
+"arama_kokleri":
+{ Args: { "p_metin": string }; Returns: {
+              "kok": unknown
+            }[]
+                           },
 "arama_sorgusu":
 { Args: { "p_metin": string }; Returns: unknown
                            },
@@ -697,6 +740,9 @@ isOneToOne: false
                            },
 "dogrulanmis_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"eslesme_esigi":
+{ Args: { "p_tur": string }; Returns: number
                            },
 "firma":
 { Args: { "": Database["public"]['Tables']["gonderiler"]['Row'] }; Returns: { error: true } & "the function public.firma with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
@@ -720,8 +766,18 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: true
       } },
+"firma_ara":
+{ Args: { "p_metin": string,"p_roller"?: (Database["public"]['Enums']["rol"])[],"p_sinir"?: number,"p_vektor"?: string }; Returns: {
+              "benzerlik": number,"eslesen": string,"firma_id": string,"kaynak": string,"metin_orani": number,"puan": number,"stok_urunu_id": string
+            }[]
+                           },
 "firma_istatistigini_yenile":
 { Args: { "p_sahipler": (string)[] }; Returns: undefined
+                           },
+"firma_metinleri":
+{ Args: { "p_aciklama": string,"p_yetenekler": (string)[] }; Returns: {
+              "metin": string,"tur": string
+            }[]
                            },
 "gonderi_ac":
 { Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorseller"?: (string)[],"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_tur": Database["public"]['Enums']["gonderi_turu"] }; Returns: string
@@ -810,6 +866,14 @@ isOneToOne: false
 "kapora_gonder":
 { Args: { "p_anlasma_id": string,"p_dekont_yolu"?: string,"p_gonderim_tarihi": string,"p_surum": string }; Returns: undefined
                            },
+"kayit_eslestir":
+{ Args: { "p_ben": string,"p_metin": string,"p_roller": (Database["public"]['Enums']["rol"])[],"p_sinir": number,"p_talep": boolean,"p_vektor": string }; Returns: {
+              "benzerlik": number,"kayit_id": string,"metin_orani": number,"puan": number
+            }[]
+                           },
+"kayit_onerilebilir":
+{ Args: { "p_ben": string,"p_kayit": Omit<Database["public"]['Tables']["arama_kayitlari"]['Row'], Database["public"]['Tables']["arama_kayitlari"]['ComputedFields']>,"p_roller": (Database["public"]['Enums']["rol"])[] }; Returns: boolean
+                           },
 "kullanici_ara":
 { Args: { "p_metin": string }; Returns: {
               "ad_soyad": string,
@@ -826,6 +890,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"parca_kaydini_yaz":
+{ Args: { "p_baslik": string,"p_parca": Omit<Database["public"]['Tables']["gonderi_parcalari"]['Row'], Database["public"]['Tables']["gonderi_parcalari"]['ComputedFields']> }; Returns: undefined
+                           },
 "rls_eksik_tablolar":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
@@ -844,6 +911,11 @@ isOneToOne: false
 "suresi_dolan_puanlari_ac":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"talep_onerileri":
+{ Args: { "p_gonderi_id": string,"p_sinir"?: number }; Returns: {
+              "benzerlik": number,"eslesen": string,"firma_id": string,"hazir": boolean,"kaynak": string,"metin_orani": number,"parca_id": string,"puan": number,"stok_urunu_id": string
+            }[]
+                           },
 "teklif_kabul":
 { Args: { "p_surum": string,"p_teklif_id": string }; Returns: string
                            },
@@ -855,6 +927,19 @@ isOneToOne: false
                            },
 "teklif_verdigim_ilanlar":
 { Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"uygun_talepler":
+{ Args: { "p_sinir"?: number }; Returns: {
+              "benim": string,"benzerlik": number,"gonderi_id": string,"kaynak": string,"metin_orani": number,"parca_adi": string,"parca_id": string,"puan": number
+            }[]
+                           },
+"vektor_bekleyenler":
+{ Args: { "p_sinir": number }; Returns: {
+              "id": string,"metin": string,"tur": string
+            }[]
+                           },
+"vektorleri_yaz":
+{ Args: { "p_kayitlar": Json }; Returns: number
                            },
 "vergi_no_gecerli":
 { Args: { "p_no": string }; Returns: boolean

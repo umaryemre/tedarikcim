@@ -29,6 +29,7 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 | `@supabase/ssr` | 0.12.7 | Oturumun Next.js sunucusunda çerezle okunması ve yenilenmesi |
 | `zod` | 4.6.7 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
 | `@anthropic-ai/sdk` | 1.23.0 | Claude API'nin resmî istemcisi: akış, yeniden deneme, hata türleri ve şemalı çıktı; yalnızca sunucuda |
+| `@huggingface/transformers` | 4.3.2 | Vektör modelini anahtar ve dış servis olmadan sunucuda çalıştırır; `onnxruntime-node` ile gelir |
 | `server-only` | 0.0.1 | Yönetim anahtarı kullanan dosya istemci koduna girerse derlemeyi durdurur |
 | `supabase` (komut satırı) | 3.6.0 | Yerel veritabanı, geçişler ve tür üretimi |
 | `eslint` | 10.17.0 | Kod hatalarını ve kötü kalıpları denetler |
@@ -52,6 +53,7 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 | GitHub | Kaynak kod, dallar, birleştirme istekleri | Faz 0 (kullanılıyor) | Sürüm geçmişi ve inceleme tek yerde |
 | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1–2 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
 | `pg_cron` (Postgres eklentisi, 1.6.4) | Süresi dolan puanları açan zamanlanmış iş | Faz 9 (kullanılıyor) | Supabase ile gelir; ayrı bir zamanlayıcı servis gerektirmez |
+| `embeddinggemma-300m` (Google, ONNX q4, sürümü sabit) | Türkçe metinden 768 boyutlu vektör; `pgvector` 0.8.2 ile saklanır ve aranır | Faz 12 (kullanılıyor) | Altı seçenek arasında Türkçede en iyi ayıran; metin sunucudan çıkmaz, kullanım ücreti yoktur |
 | Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 (kod hazır, anahtar bekliyor) | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
 | Vercel | Canlı yayın, alan adı, SSL | Faz 16 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
 
@@ -62,4 +64,4 @@ Henüz kurulu değildir. Sürüm sütunu, npm'de denetim günündeki güncel sü
 - **`@types/node` 24:** çalışma ortamı Node 24 olduğu için 20'den yükseltildi.
 - **shadcn/ui paket değildir:** bileşen kodu `src/components/ui/` altına kopyalanır. Yeni bileşen `npx shadcn@latest add <ad>` ile eklenir; ayarları `components.json` içindedir.
 - **Supabase'in deneysel yeni yerel yığını** (`SUPABASE_EXPERIMENTAL_STACK_ENABLED`) kullanılmadı; kararlı yığınla devam edilir.
-- **Vektör modeli:** Faz 12'de Türkçe metinlerle ölçülerek seçilecek; şu an karar verilmiş bir model yoktur.
+- **Vektör modeli:** `onnx-community/embeddinggemma-300m-ONNX`, q4. Ölçüm tablosu [DEGERLENDIRME.md](DEGERLENDIRME.md) içindedir. Claude API vektör üretmez; ayrı bir vektör servisi yeni hesap ve anahtar isterdi. Model, Gemma kullanım koşullarıyla dağıtılır. İlk kullanımda Hugging Face'ten indirilir, depoya girmez.

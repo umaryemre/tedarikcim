@@ -4,8 +4,8 @@
 -- Tekrar çalıştırılabilir: önce örnek hesapları (…@ornek.tedarikcim.test) siler,
 -- bağlı satırlar zincirleme silinir, sonra yeniden kurar.
 --
--- İçerik: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 30 talep (18 üretim,
--- 12 toptan alım), talep başına 2 teklif, toptancı başına 3 stok ürünü.
+-- İçerik: 50 üretici, 20 toptancı, 10 alıcı, 1 yönetici, 31 talep (19 üretim,
+-- 12 toptan alım), ilk 30 talebin her birine 2 teklif, toptancı başına 3 stok ürünü.
 --
 -- Deneme hesapları (yalnızca yerel; ortak parola: Deneme1234!):
 --   demo.alici@ornek.tedarikcim.test     alıcı
@@ -39,6 +39,58 @@ declare
   yetenek_kume constant text[] := array[
     'Seri üretim','Özel tasarım','Hızlı numune','İhracat deneyimi','Kalıp yapımı',
     'Özel etiket','Kalite belgeli','Kısa teslim süresi'];
+  -- Üreticinin ne ürettiği: sektör başına 5 cümle, kat_adlari sırasıyla.
+  uzmanliklar constant text[] := array[
+    'İş tulumu, iş önlüğü ve reflektörlü yelek dikiyoruz.',
+    'Penye tişört, sweatshirt ve eşofman üretiyoruz.',
+    'Süblimasyon baskılı forma, şort ve spor giyim üretiyoruz.',
+    'Organik pamuktan bebek giyimi ve zıbın dikiyoruz.',
+    'Polar mont, softshell ve yağmurluk üretiyoruz.',
+    'MDF ve suntalam masa tablası üretiyor, CNC kesim ve kenar bantlama yapıyoruz.',
+    'Masif meşe ve cevizden yemek masası ve sandalye üretiyoruz.',
+    'Ofis koltuğu için sünger, kumaş ve deri döşeme yapıyoruz.',
+    'Okul sırası, öğrenci sandalyesi ve yazı tahtası üretiyoruz.',
+    'Alüminyum çerçeveli ve rattan bahçe mobilyası üretiyoruz.',
+    'Plastik enjeksiyon kalıplama ile ayak pabucu, tapa ve kapak üretiyoruz.',
+    'Gıdaya uygun plastik saklama kabı ve kova üretiyoruz.',
+    'Oluklu mukavva koli ve baskılı karton kutu üretiyoruz.',
+    'Geri dönüşümlü bez torba, file ve alışveriş çantası üretiyoruz.',
+    'PET şişe şişirme ve streç film üretimi yapıyoruz.',
+    'Çelik profilden iskelet ve masa ayağı için lazer kesim, büküm ve kaynak yapıyoruz.',
+    'CNC torna ve freze ile alüminyum bağlantı parçası işliyoruz.',
+    'Paslanmaz çelik mutfak tezgâhı, evye ve raf üretiyoruz.',
+    'Elektrostatik toz boya ve galvaniz kaplama yapıyoruz.',
+    'Sac şekillendirme, pres baskı ve metal dolap üretimi yapıyoruz.',
+    'Kuru kayısı, incir ve kuruyemiş işleyip paketliyoruz.',
+    'Ayçiçek yağı ve zeytinyağı dolumu yapıyoruz.',
+    'Makarna, bulgur ve bakliyat üretip paketliyoruz.',
+    'Reçel, bal ve kahvaltılık sos üretiyoruz.',
+    'Fason bisküvi, çikolata ve lokum üretiyoruz.',
+    'Elektronik kart dizgisi, motor sürücü ve kumanda üretiyoruz.',
+    'LED panel ve ofis aydınlatması üretiyoruz.',
+    'Sokak armatürü ve dış mekân projektörü üretiyoruz.',
+    'Lineer motor ve elektrikli kaldırma kolonu montajı yapıyoruz.',
+    'Kablo demeti, elektrik panosu ve priz grubu üretiyoruz.',
+    'Hakiki deriden kadın çantası ve cüzdan üretiyoruz.',
+    'Çelik burunlu iş ayakkabısı ve bot üretiyoruz.',
+    'Deri kemer, saat kayışı ve anahtarlık üretiyoruz.',
+    'Deri ve nitril kaplı iş eldiveni üretiyoruz.',
+    'Spor ayakkabı, terlik ve taban üretiyoruz.',
+    'Oteller için havlu, bornoz ve paspas dokuyoruz.',
+    'Nevresim takımı, çarşaf ve yastık kılıfı dikiyoruz.',
+    'Perde, tül ve döşemelik kumaş dokuyoruz.',
+    'Pike, battaniye ve yatak örtüsü üretiyoruz.',
+    'Makine halısı, kilim ve yolluk üretiyoruz.',
+    'Sıvı sabun, şampuan ve duş jeli dolumu ve etiketlemesi yapıyoruz.',
+    'Çamaşır suyu, deterjan ve yüzey temizleyici üretiyoruz.',
+    'Cilt bakım kremi, serum ve kozmetik ürün üretiyoruz.',
+    'Kolonya, dezenfektan ve ıslak mendil üretiyoruz.',
+    'Sanayi tipi yağ çözücü ve oto bakım kimyasalı üretiyoruz.',
+    'Prefabrik cephe paneli ve sandviç panel üretiyoruz.',
+    'Seramik fayans ve porselen karo üretiyoruz.',
+    'Ahşap palet ve sevkiyat sandığı üretiyoruz.',
+    'Alçıpan, asma tavan ve bölme duvar üretiyoruz.',
+    'PVC pencere, kapı ve panjur üretiyoruz.'];
   urunler constant text[] := array[
     'Pamuklu iş tulumu','Polar mont','Penye tişört',
     'Ergonomik ofis sandalyesi','Çalışma masası 140x70','Metal arşiv dolabı',
@@ -193,7 +245,8 @@ begin
       v_id,
       soyadlar[((i - 1) * 7) % 25 + 1] || ' ' || sektor_sozcuk[v_sektor + 1] || ' San. ve Tic. Ltd. Şti.',
       v_sehir,
-      kat_adlari[v_sektor + 1] || ' alanında ' || (5 + i % 20)::text
+      uzmanliklar[v_sektor * 5 + (i - 1) / 10 + 1] || ' '
+        || kat_adlari[v_sektor + 1] || ' alanında ' || (5 + i % 20)::text
         || ' yıllık deneyimle fason ve markalı üretim yapıyoruz. Kapasitemiz ayda '
         || ((1 + i % 9) * 2500)::text || ' adede kadardır.',
       array[yetenek_kume[i % 8 + 1], yetenek_kume[(i + 3) % 8 + 1], yetenek_kume[(i + 5) % 8 + 1]],
@@ -349,5 +402,20 @@ begin
       ) on conflict do nothing;
     end loop;
   end loop;
+
+  -- Parçaları farklı atölyelerin işi olan talep: parça başına üretici önerisi için (Faz 12).
+  insert into public.gonderiler (
+    sahip_id, tur, baslik, aciklama, kategori_id, adet, sehir, son_tarih, olusturulma
+  ) values (
+    v_alicilar[1], 'uretim_talebi', 'Elektrikli yükselen masa',
+    'Ofislerimiz için 140x70 cm, tek tuşla yüksekliği ayarlanan çalışma masası istiyoruz. '
+      || 'Montaj bizde yapılacak, parçalar ayrı ayrı teslim edilebilir.',
+    v_kat[2], 250, 'İstanbul', current_date + 60, now() - interval '20 minutes'
+  ) returning id into v_gonderi;
+  insert into public.gonderi_parcalari (gonderi_id, ad, aciklama, adet, sira) values
+    (v_gonderi, 'İskelet', E'Malzeme: Çelik profil\nÜretim yöntemi: Lazer kesim ve kaynak', 250, 1),
+    (v_gonderi, 'Tabla', E'Malzeme: MDF\nÜretim yöntemi: CNC kesim ve kenar bantlama', 250, 2),
+    (v_gonderi, 'Elektronik kontrol ve motor', E'Malzeme: Motor, sürücü kartı ve kumanda\nÜretim yöntemi: Elektronik montaj', 250, 3),
+    (v_gonderi, 'Ayak pabucu', E'Malzeme: Plastik\nÜretim yöntemi: Enjeksiyon kalıplama', 1000, 4);
 end
 $seed$;

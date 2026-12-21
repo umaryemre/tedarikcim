@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { z } from "zod";
+import { vektorleriSonraTamamla } from "@/lib/ai/vektor";
 import { kisitIletisi } from "@/lib/etiketler";
 import {
   ALAN_HATASI,
@@ -72,6 +73,7 @@ async function kaydet(
     await gorselleriSil(yollar, DEPO);
     return kayitHatasi(eylem, error);
   }
+  vektorleriSonraTamamla();
   return { id: data };
 }
 
