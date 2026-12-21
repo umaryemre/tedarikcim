@@ -197,7 +197,7 @@ isOneToOne: false
                   ]
                 },"gonderiler": {
                   Row: {
-                    "aciklama": string,"adet": number,"baslik": string,"butce_kurus": number | null,"durum": Database["public"]['Enums']["gonderi_durumu"],"gorunurluk": Database["public"]['Enums']["gorunurluk"],"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"sehir": string,"son_tarih": string | null,"tur": Database["public"]['Enums']["gonderi_turu"],"firma": {
+                    "aciklama": string,"adet": number,"baslik": string,"butce_kurus": number | null,"durum": Database["public"]['Enums']["gonderi_durumu"],"gorunurluk": Database["public"]['Enums']["gorunurluk"],"guncellenme": string,"id": string,"kaldirilma": string | null,"kaldirma_gerekcesi": string | null,"kategori_id": string | null,"olusturulma": string,"sahip_askida": boolean,"sahip_id": string,"sehir": string,"son_tarih": string | null,"tur": Database["public"]['Enums']["gonderi_turu"],"firma": {
               "aciklama": string | null,
 "ad": string,
 "dogrulandi": boolean,
@@ -221,10 +221,10 @@ isOneToOne: false
                   }
                   ComputedFields: "firma"
                   Insert: {
-                    "aciklama"?: string,"adet": number,"baslik": string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"sehir": string,"son_tarih"?: string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
+                    "aciklama"?: string,"adet": number,"baslik": string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kaldirilma"?: string | null,"kaldirma_gerekcesi"?: string | null,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_askida"?: boolean,"sahip_id": string,"sehir": string,"son_tarih"?: string | null,"tur": Database["public"]['Enums']["gonderi_turu"]
                   }
                   Update: {
-                    "aciklama"?: string,"adet"?: number,"baslik"?: string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id"?: string,"sehir"?: string,"son_tarih"?: string | null,"tur"?: Database["public"]['Enums']["gonderi_turu"]
+                    "aciklama"?: string,"adet"?: number,"baslik"?: string,"butce_kurus"?: number | null,"durum"?: Database["public"]['Enums']["gonderi_durumu"],"gorunurluk"?: Database["public"]['Enums']["gorunurluk"],"guncellenme"?: string,"id"?: string,"kaldirilma"?: string | null,"kaldirma_gerekcesi"?: string | null,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_askida"?: boolean,"sahip_id"?: string,"sehir"?: string,"son_tarih"?: string | null,"tur"?: Database["public"]['Enums']["gonderi_turu"]
                   }
                   Relationships: [
                     {
@@ -255,16 +255,56 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"islem_kaydi": {
+                },"ilan_sikayetleri": {
                   Row: {
-                    "ayrinti": NonNullable<Json>,"eylem": string,"hedef_id": string | null,"hedef_tablo": string | null,"id": string,"olusturulma": string,"yapan_id": string | null
+                    "aciklama": string | null,"durum": Database["public"]['Enums']["sikayet_durumu"],"gonderi_id": string,"id": string,"karar_gerekcesi": string | null,"karar_veren_id": string | null,"karar_zamani": string | null,"neden": Database["public"]['Enums']["sikayet_nedeni"],"olusturulma": string,"sikayet_eden_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ayrinti"?: NonNullable<Json>,"eylem": string,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
+                    "aciklama"?: string | null,"durum"?: Database["public"]['Enums']["sikayet_durumu"],"gonderi_id": string,"id"?: string,"karar_gerekcesi"?: string | null,"karar_veren_id"?: string | null,"karar_zamani"?: string | null,"neden": Database["public"]['Enums']["sikayet_nedeni"],"olusturulma"?: string,"sikayet_eden_id": string
                   }
                   Update: {
-                    "ayrinti"?: NonNullable<Json>,"eylem"?: string,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
+                    "aciklama"?: string | null,"durum"?: Database["public"]['Enums']["sikayet_durumu"],"gonderi_id"?: string,"id"?: string,"karar_gerekcesi"?: string | null,"karar_veren_id"?: string | null,"karar_zamani"?: string | null,"neden"?: Database["public"]['Enums']["sikayet_nedeni"],"olusturulma"?: string,"sikayet_eden_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ilan_sikayetleri_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ilan_sikayetleri_karar_veren_id_fkey"
+      columns: ["karar_veren_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ilan_sikayetleri_sikayet_eden_id_fkey"
+      columns: ["sikayet_eden_id"]
+isOneToOne: false
+      referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"islem_kaydi": {
+                  Row: {
+                    "ayrinti": NonNullable<Json>,"eylem": string,"gerekce": string | null,"hedef_id": string | null,"hedef_tablo": string | null,"id": string,"olusturulma": string,"yapan_id": string | null,"yapan": {
+              "ad_soyad": string,
+"aski_gerekcesi": string | null,
+"askiya_alinma": string | null,
+"guncellenme": string,
+"id": string,
+"olusturulma": string,
+"telefon": string | null
+            } | null
+                  }
+                  ComputedFields: "yapan"
+                  Insert: {
+                    "ayrinti"?: NonNullable<Json>,"eylem": string,"gerekce"?: string | null,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
+                  }
+                  Update: {
+                    "ayrinti"?: NonNullable<Json>,"eylem"?: string,"gerekce"?: string | null,"hedef_id"?: string | null,"hedef_tablo"?: string | null,"id"?: string,"olusturulma"?: string,"yapan_id"?: string | null
                   }
                   Relationships: [
                     
@@ -407,14 +447,14 @@ isOneToOne: false
                   ]
                 },"profiller": {
                   Row: {
-                    "ad_soyad": string,"guncellenme": string,"id": string,"olusturulma": string,"telefon": string | null
+                    "ad_soyad": string,"aski_gerekcesi": string | null,"askiya_alinma": string | null,"guncellenme": string,"id": string,"olusturulma": string,"telefon": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "ad_soyad"?: string,"guncellenme"?: string,"id": string,"olusturulma"?: string,"telefon"?: string | null
+                    "ad_soyad"?: string,"aski_gerekcesi"?: string | null,"askiya_alinma"?: string | null,"guncellenme"?: string,"id": string,"olusturulma"?: string,"telefon"?: string | null
                   }
                   Update: {
-                    "ad_soyad"?: string,"guncellenme"?: string,"id"?: string,"olusturulma"?: string,"telefon"?: string | null
+                    "ad_soyad"?: string,"aski_gerekcesi"?: string | null,"askiya_alinma"?: string | null,"guncellenme"?: string,"id"?: string,"olusturulma"?: string,"telefon"?: string | null
                   }
                   Relationships: [
                     
@@ -491,7 +531,7 @@ isOneToOne: false
                   ]
                 },"stok_urunleri": {
                   Row: {
-                    "aciklama": string,"ad": string,"aktif": boolean,"birim": string,"gorsel_yolu": string | null,"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_id": string,"stok_adedi": number,"firma": {
+                    "aciklama": string,"ad": string,"aktif": boolean,"birim": string,"gorsel_yolu": string | null,"guncellenme": string,"id": string,"kategori_id": string | null,"olusturulma": string,"sahip_askida": boolean,"sahip_id": string,"stok_adedi": number,"firma": {
               "aciklama": string | null,
 "ad": string,
 "dogrulandi": boolean,
@@ -515,10 +555,10 @@ isOneToOne: false
                   }
                   ComputedFields: "firma"
                   Insert: {
-                    "aciklama"?: string,"ad": string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id": string,"stok_adedi"?: number
+                    "aciklama"?: string,"ad": string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_askida"?: boolean,"sahip_id": string,"stok_adedi"?: number
                   }
                   Update: {
-                    "aciklama"?: string,"ad"?: string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_id"?: string,"stok_adedi"?: number
+                    "aciklama"?: string,"ad"?: string,"aktif"?: boolean,"birim"?: string,"gorsel_yolu"?: string | null,"guncellenme"?: string,"id"?: string,"kategori_id"?: string | null,"olusturulma"?: string,"sahip_askida"?: boolean,"sahip_id"?: string,"stok_adedi"?: number
                   }
                   Relationships: [
                     {
@@ -623,6 +663,12 @@ isOneToOne: false
 "arama_vektoru":
 { Args: { "p_metin": string }; Returns: unknown
                            },
+"askida_eksik_tablolar":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"askida_mi":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "dogrulanmis_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -664,8 +710,11 @@ isOneToOne: false
 "gorunurluk": Database["public"]['Enums']["gorunurluk"],
 "guncellenme": string,
 "id": string,
+"kaldirilma": string | null,
+"kaldirma_gerekcesi": string | null,
 "kategori_id": string | null,
 "olusturulma": string,
+"sahip_askida": boolean,
 "sahip_id": string,
 "sehir": string,
 "son_tarih": string | null,
@@ -683,15 +732,38 @@ isOneToOne: false
 "gonderi_duzenle":
 { Args: { "p_aciklama": string,"p_adet": number,"p_baslik": string,"p_gorunurluk": Database["public"]['Enums']["gorunurluk"],"p_id": string,"p_kalan_gorseller"?: (string)[],"p_kategori_id": string,"p_parcalar"?: Json,"p_sehir": string,"p_son_tarih"?: string,"p_yeni_gorseller"?: (string)[] }; Returns: (string)[]
                            },
+"hesap_askisi":
+{ Args: { "p_askida": boolean,"p_gerekce": string,"p_kullanici_id": string }; Returns: undefined
+                           },
 "hiz_siniri_dene":
 { Args: { "p_anahtar": string,"p_saniye": number,"p_sinir": number }; Returns: boolean
                            },
 "ilan_anlasmasi_tamam":
 { Args: { "p_gonderi_id": string }; Returns: boolean
                            },
+"ilan_kaldir":
+{ Args: { "p_gerekce": string,"p_gonderi_id": string }; Returns: undefined
+                           },
 "iletisim_maskele":
 { Args: { "p_metin": string }; Returns: string
                            },
+"islem_kaydi_ara":
+{ Args: { "p_kisi": string }; Returns: {
+              "ayrinti": NonNullable<Json>,
+"eylem": string,
+"gerekce": string | null,
+"hedef_id": string | null,
+"hedef_tablo": string | null,
+"id": string,
+"olusturulma": string,
+"yapan_id": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "islem_kaydi"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "itiraz_ac":
 { Args: { "p_aciklama": string,"p_anlasma_id": string,"p_ek_yolu"?: string,"p_neden": Database["public"]['Enums']["itiraz_nedeni"],"p_surum": string }; Returns: undefined
                            },
@@ -712,11 +784,30 @@ isOneToOne: false
 "kapora_gonder":
 { Args: { "p_anlasma_id": string,"p_dekont_yolu"?: string,"p_gonderim_tarihi": string,"p_surum": string }; Returns: undefined
                            },
+"kullanici_ara":
+{ Args: { "p_metin": string }; Returns: {
+              "ad_soyad": string,
+"aski_gerekcesi": string | null,
+"askiya_alinma": string | null,
+"guncellenme": string,
+"id": string,
+"olusturulma": string,
+"telefon": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "profiller"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "rls_eksik_tablolar":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "rol_var_mi":
 { Args: { "p_rol": Database["public"]['Enums']["rol"] }; Returns: boolean
+                           },
+"sikayetleri_yersiz_bul":
+{ Args: { "p_gerekce": string,"p_gonderi_id": string,"p_son": string }; Returns: undefined
                            },
 "sohbet_ac":
 { Args: { "p_teklif_id": string }; Returns: string
@@ -742,12 +833,28 @@ isOneToOne: false
 "vergi_no_gecerli":
 { Args: { "p_no": string }; Returns: boolean
                            },
+"yapan":
+{ Args: { "": Database["public"]['Tables']["islem_kaydi"]['Row'] }; Returns: { error: true } & "the function public.yapan with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
+                          SetofOptions: {
+        from: "islem_kaydi"
+        to: "profiller"
+        isOneToOne: true
+        isSetofReturn: true
+      } },
+"yonetici_gerekcesi":
+{ Args: { "p_gerekce": string }; Returns: string
+                           },
 "yonetici_mi":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"yonetim_ozeti":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "acik_itiraz": number,"bekleyen_basvuru": number,"yeni_sikayet": number
+            }[]
                            }
           }
           Enums: {
-            "anlasma_durumu": "anlasildi"|"kapora_gonderildi"|"kapora_onaylandi"|"numune_gonderildi"|"numune_onaylandi"|"uretimde"|"teslim_edildi"|"tamamlandi"|"iptal"|"itirazda","basvuru_durumu": "beklemede"|"onaylandi"|"reddedildi","gonderi_durumu": "yayinda"|"kapandi"|"kaldirildi","gonderi_turu": "uretim_talebi"|"toptan_alim"|"stok_ilani","gorunurluk": "herkes"|"dogrulanmis","itiraz_durumu": "acik"|"yanitlandi"|"karara_baglandi","itiraz_nedeni": "kapora"|"gecikme"|"kalite"|"eksik_teslim"|"iletisim"|"diger","itiraz_sonucu": "surdur"|"iptal"|"tamamlandi","rol": "alici"|"uretici"|"toptanci"|"yonetici","teklif_durumu": "beklemede"|"kabul"|"ret"|"geri_cekildi"|"suresi_doldu"
+            "anlasma_durumu": "anlasildi"|"kapora_gonderildi"|"kapora_onaylandi"|"numune_gonderildi"|"numune_onaylandi"|"uretimde"|"teslim_edildi"|"tamamlandi"|"iptal"|"itirazda","basvuru_durumu": "beklemede"|"onaylandi"|"reddedildi","gonderi_durumu": "yayinda"|"kapandi"|"kaldirildi","gonderi_turu": "uretim_talebi"|"toptan_alim"|"stok_ilani","gorunurluk": "herkes"|"dogrulanmis","itiraz_durumu": "acik"|"yanitlandi"|"karara_baglandi","itiraz_nedeni": "kapora"|"gecikme"|"kalite"|"eksik_teslim"|"iletisim"|"diger","itiraz_sonucu": "surdur"|"iptal"|"tamamlandi","rol": "alici"|"uretici"|"toptanci"|"yonetici","sikayet_durumu": "yeni"|"hakli"|"yersiz","sikayet_nedeni": "yaniltici"|"yasak_urun"|"iletisim_bilgisi"|"mukerrer"|"diger","teklif_durumu": "beklemede"|"kabul"|"ret"|"geri_cekildi"|"suresi_doldu"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -863,7 +970,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "anlasma_durumu": ["anlasildi", "kapora_gonderildi", "kapora_onaylandi", "numune_gonderildi", "numune_onaylandi", "uretimde", "teslim_edildi", "tamamlandi", "iptal", "itirazda"],"basvuru_durumu": ["beklemede", "onaylandi", "reddedildi"],"gonderi_durumu": ["yayinda", "kapandi", "kaldirildi"],"gonderi_turu": ["uretim_talebi", "toptan_alim", "stok_ilani"],"gorunurluk": ["herkes", "dogrulanmis"],"itiraz_durumu": ["acik", "yanitlandi", "karara_baglandi"],"itiraz_nedeni": ["kapora", "gecikme", "kalite", "eksik_teslim", "iletisim", "diger"],"itiraz_sonucu": ["surdur", "iptal", "tamamlandi"],"rol": ["alici", "uretici", "toptanci", "yonetici"],"teklif_durumu": ["beklemede", "kabul", "ret", "geri_cekildi", "suresi_doldu"]
+            "anlasma_durumu": ["anlasildi", "kapora_gonderildi", "kapora_onaylandi", "numune_gonderildi", "numune_onaylandi", "uretimde", "teslim_edildi", "tamamlandi", "iptal", "itirazda"],"basvuru_durumu": ["beklemede", "onaylandi", "reddedildi"],"gonderi_durumu": ["yayinda", "kapandi", "kaldirildi"],"gonderi_turu": ["uretim_talebi", "toptan_alim", "stok_ilani"],"gorunurluk": ["herkes", "dogrulanmis"],"itiraz_durumu": ["acik", "yanitlandi", "karara_baglandi"],"itiraz_nedeni": ["kapora", "gecikme", "kalite", "eksik_teslim", "iletisim", "diger"],"itiraz_sonucu": ["surdur", "iptal", "tamamlandi"],"rol": ["alici", "uretici", "toptanci", "yonetici"],"sikayet_durumu": ["yeni", "hakli", "yersiz"],"sikayet_nedeni": ["yaniltici", "yasak_urun", "iletisim_bilgisi", "mukerrer", "diger"],"teklif_durumu": ["beklemede", "kabul", "ret", "geri_cekildi", "suresi_doldu"]
           }
         }
 } as const
