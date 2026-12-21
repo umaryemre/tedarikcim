@@ -1,7 +1,7 @@
 import type { Rol } from "./oturum";
 
 /** Oturum isteyen adreslerin ön ekleri. */
-export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/gonderi/yeni", "/stok/yeni", "/yonetim"];
+export const KORUNAN_YOLLAR = ["/profil", "/dogrulama", "/gonderi/yeni", "/stok/yeni", "/tekliflerim", "/yonetim"];
 
 /** Oturumu açık kullanıcının göremeyeceği adresler. */
 export const OTURUMSUZ_YOLLAR = ["/giris", "/kayit"];
@@ -32,12 +32,12 @@ export function menuOgeleri(roller: readonly Rol[]): MenuOgesi[] {
     { ad: "Akış", yol: "/akis" },
     { ad: "Stok", yol: "/stok" },
   ];
+  const teklifVerir = roller.includes("uretici") || roller.includes("toptanci");
+  if (teklifVerir) ogeler.push({ ad: "Tekliflerim", yol: "/tekliflerim" });
   if (roller.includes("yonetici")) {
     ogeler.push({ ad: "Başvurular", yol: "/yonetim/dogrulamalar" });
   }
-  if (roller.includes("uretici") || roller.includes("toptanci")) {
-    ogeler.push({ ad: "Doğrulama", yol: "/dogrulama" });
-  }
+  if (teklifVerir) ogeler.push({ ad: "Doğrulama", yol: "/dogrulama" });
   ogeler.push({ ad: "Profil", yol: "/profil" });
   return ogeler;
 }
