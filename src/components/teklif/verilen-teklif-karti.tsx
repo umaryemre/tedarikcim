@@ -55,6 +55,13 @@ export function VerilenTeklifKarti({ teklif, bugun }: { teklif: VerilenTeklif; b
           <Bilgi ad="Teslim süresi">{sayiYaz(teklif.sure_gun)} gün</Bilgi>
           <Bilgi ad="Son geçerlilik">{tarihYaz(teklif.gecerlilik_tarihi)}</Bilgi>
         </dl>
+        {teklif.anlasma && (
+          <Button asChild variant="outline" className="mt-auto w-full sm:w-fit">
+            <Link href={`/anlasmalar/${teklif.anlasma.id}`}>
+              Anlaşmayı aç<span className="sr-only">: {baslik}</span>
+            </Link>
+          </Button>
+        )}
         {teklif.durum === "beklemede" && (
           <div className="mt-auto flex flex-wrap gap-2">
             <Button asChild variant="outline">

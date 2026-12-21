@@ -191,21 +191,23 @@ async function kararVer(
 }
 
 export async function teklifKabulEt(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
-  let gonderiId: string;
+  let anlasmaId: string | null = null;
   try {
     if (!(await oturumOku())) return OTURUMSUZ;
     const girdi = kabulSemasi.safeParse(formVerisi(form));
     if (!girdi.success) return alanHatasi(girdi.error);
     const { teklif_id, surum } = girdi.data;
-    const sonuc = await kararVer("teklif-kabul", teklif_id, (istemci) =>
-      istemci.rpc("teklif_kabul", { p_teklif_id: teklif_id, p_surum: surum }),
-    );
+    const sonuc = await kararVer("teklif-kabul", teklif_id, async (istemci) => {
+      const yanit = await istemci.rpc("teklif_kabul", { p_teklif_id: teklif_id, p_surum: surum });
+      anlasmaId = yanit.data;
+      return yanit;
+    });
     if ("tamam" in sonuc) return sonuc;
-    gonderiId = sonuc.gonderiId;
+    revalidatePath("/anlasmalar");
   } catch (hata) {
     return hatayiYaz("teklif-kabul", hata);
   }
-  redirect(`/gonderi/${gonderiId}/teklifler?sonuc=kabul`);
+  redirect(`/anlasmalar/${anlasmaId}?sonuc=kabul`);
 }
 
 export async function teklifReddet(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {

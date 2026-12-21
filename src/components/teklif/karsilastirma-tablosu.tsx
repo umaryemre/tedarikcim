@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { paraYaz, sayiYaz, tarihYaz } from "@/lib/bicim";
 import {
@@ -111,6 +113,11 @@ function Karar({ teklif, ...tablo }: TabloProps & { teklif: GelenTeklif }) {
   return (
     <div className="flex flex-col items-start gap-2">
       {durum !== "beklemede" && <TeklifDurumuRozeti durum={durum} />}
+      {teklif.anlasma && (
+        <Button asChild variant="outline">
+          <Link href={`/anlasmalar/${teklif.anlasma.id}`}>Anlaşmayı aç</Link>
+        </Button>
+      )}
       {teklif.ret_nedeni && <p className="text-sm wrap-anywhere">{teklif.ret_nedeni}</p>}
       {engel === "kapsam_kapali" && (
         <p className="text-sm text-muted-foreground">

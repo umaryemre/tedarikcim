@@ -33,7 +33,6 @@ const SIRALAMA_ETIKETI: Record<Siralama, string> = {
 };
 
 const SONUC_ILETISI: Record<string, string> = {
-  kabul: "Teklif kabul edildi ve anlaşma kaydı oluştu.",
   ret: "Teklif reddedildi.",
 };
 
