@@ -15,12 +15,12 @@ Hocanın "Proje Künyesi ve Teslim Formu"ndaki A–F maddelerinin tek tek kontro
 | D-b | Yerelde hatasız çalışma | Her faz sonunda lint, typecheck, test, yetki testi, build; CI aynılarını çalıştırır | Hazır (Faz 16 sonuçları [oturum kaydında](oturumlar/faz-16.md)) | — |
 | D-c | Testler ve uç durumlar | [TEST_RAPORU.md](TEST_RAPORU.md): güvenlik, performans, uçtan uca, uç durumlar, ekran ve erişilebilirlik | Hazır; gerçek kişilerle deneme kullanıcıda | Kullanılabilirlik denemesi (TEST_RAPORU, Faz 14) |
 | E | Yayına hazır | [YAYIN.md](YAYIN.md): ortam değişkenleri, adımlar, geri dönüş; ortam denetimi, gizli anahtar taraması, yasal ve hata sayfaları | Hazır | Yasal metinlerin hukukçu okuması |
-| F | Canlıda: kendi alan adı, SSL, gerçek sunucu | [YAYIN.md](YAYIN.md) 3–6. bölümler; `vercel.json`, `npm run canli:ornek-veri`, `scripts/canli-denetim.sql`, `npm run canli:duman`, `npm run test:canli` (hepsi yerelde prova edildi) | **Canlı kurulum bekliyor** | YAYIN.md 9. bölümdeki sırayla |
+| F | Canlıda: kendi alan adı, SSL, gerçek sunucu | [YAYIN.md](YAYIN.md) 3–6. bölümler; `vercel.json`, `npm run canli:ornek-veri`, `scripts/canli-denetim.sql`, `npm run canli:duman`, `npm run test:canli` (hepsi yerelde prova edildi) | Canlıda: https://tedarikcim.vercel.app (Vercel alt alan adı, SSL açık) | Kendi alan adı alınmadı |
 
 ## Teslimden önce son kontrol (kullanıcı)
 
 1. [ ] [YAYIN.md](YAYIN.md) 4. bölümdeki canlıya geçiş listesi tamam; [TEST_RAPORU.md](TEST_RAPORU.md) "Canlı test sonuçları" tablosu dolu.
-2. [ ] README künyesi: **Canlı Sunucu (Demo) URL** ve **Teslim Tarihi** yazıldı; öğrenci bilgileri doğru.
+2. [x] README künyesi: **Canlı Sunucu (Demo) URL** ve **Teslim Tarihi** yazıldı; öğrenci bilgileri doğru.
 3. [ ] `npm run belge:baglanti -- --dis` → `0 sorun` (README'deki her bağlantı çalışır, canlı adres dahil).
 4. [ ] Canlı sitede örnek veri şeridi görünüyor; sunum hesabı ve parolası parola yöneticisinde ([SUNUM.md](SUNUM.md)).
 5. [ ] `v1.0.0` etiketi `main`'de (YAYIN.md 6. bölüm).

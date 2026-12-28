@@ -25,7 +25,7 @@ Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri Proje Künyesi ve Teslim 
 | **Öğrenci Numarası / Program** | 25018921057 / Yapay Zekâ Operatörlüğü |
 | **Dersin Adı ve Kodu** | Yapay Zekâ ve Bulut Teknolojileri / YZP203 |
 | **Danışman Öğretim Elemanı** | Öğr. Gör. Celal DEMİR |
-| **Teslim Tarihi** | [teslim günü yazılacak] |
+| **Teslim Tarihi** | 28.12.2026 |
 
 ---
 

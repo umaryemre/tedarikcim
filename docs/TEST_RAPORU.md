@@ -289,15 +289,15 @@ Adres: https://tedarikcim.vercel.app. Boş satırlar henüz yapılmadı.
 
 | # | Denetim | Tarih | Sonuç | Not |
 |---|---|---|---|---|
-| 1 | `canli-denetim.sql` (11 satır) | 28.12.2026 | 10/11 | Kalan: gerçek yönetici hesabı henüz açılmadı |
-| 2 | `npm run canli:duman -- https://tedarikcim.vercel.app` | 28.12.2026 | 19/20 | Kalan: KVKK iletişim e-postası girilmedi |
+| 1 | `canli-denetim.sql` (11 satır) | 28.12.2026 | 11/11 | 20 geçiş yüklü, 1 gerçek yönetici |
+| 2 | `npm run canli:duman -- https://tedarikcim.vercel.app` | 28.12.2026 | 20/20 | 0 hata, 0 uyarı |
 | 3 | `npm run test:canli` (masaüstü + telefon benzetimi) | 28.12.2026 | 8 geçti, 4 atlandı | Atlananlar: 2 yönetici girişi (hesap yok), telefonda çalışmayan 2 akış. Venice API talep önerisi gerçek anahtarla geldi (1.973 girdi, 181 çıktı token); parça önerisi denenmedi |
 | 4 | Gerçek telefon: Android (model, tarayıcı) | | | |
 | 5 | Gerçek telefon: iPhone (model, tarayıcı) | | | |
 | 6 | Kayıt e-postasının bağlantısı canlı adrese gidiyor | | | |
-| 7 | Lighthouse ana sayfa (performans / erişilebilirlik / en iyi uygulama / SEO) | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 0,9 sn, CLS 0 |
-| 8 | Lighthouse `/akis` | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 1,0 sn, CLS 0 |
-| 9 | Lighthouse ilan ayrıntısı | 28.12.2026 | 98 / 100 / 100 / 91 | LCP 2,3 sn, CLS 0; SEO eksiği (sayfa açıklaması) sonradan eklendi |
+| 7 | Lighthouse ana sayfa (performans / erişilebilirlik / en iyi uygulama / SEO) | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 0,9 sn, CLS 0 (yeni tasarımdan önce ölçüldü) |
+| 8 | Lighthouse `/akis` | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 1,0 sn, CLS 0 (yeni tasarımdan önce ölçüldü) |
+| 9 | Lighthouse ilan ayrıntısı | 28.12.2026 | 98 / 100 / 100 / 91 | LCP 2,3 sn, CLS 0 (yeni tasarımdan önce ölçüldü); SEO eksiği (sayfa açıklaması) sonradan eklendi |
 | 10 | Geri dönüş provası (Instant Rollback ve geri alma süresi) | | | |
 | 11 | İlk yedek alındı | 28.12.2026 | Alındı | Şema ve veri `.canli/` klasöründe; geri yükleme denenmedi |
 | 12 | `npm run belge:baglanti -- --dis` | | | |
