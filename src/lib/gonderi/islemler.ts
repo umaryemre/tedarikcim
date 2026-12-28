@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { gunYaz } from "@/lib/bicim";
 import { vektorleriSonraTamamla } from "@/lib/ai/vektor";
 import { kisitIletisi } from "@/lib/etiketler";
+import { FIRMA_GOREMEZ, firmaGorebilir } from "@/lib/firma/kurallar";
 import {
   ALAN_HATASI,
   alanHatasi,
@@ -52,7 +53,7 @@ function kayitHatasi(eylem: string, hata: { code: string; message: string }): So
 }
 
 export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {
-  let gonderiId: string;
+  let hedef: string;
   try {
     const oturum = await islemOturumu();
     if (!oturum) return OTURUMSUZ;
@@ -65,11 +66,23 @@ export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Son
     const bekle = await hizSiniri("ilan", oturum.kullaniciId);
     if (bekle) return bekle;
 
+    const supabase = await sunucuIstemcisi();
+    if (veri.firma_id) {
+      const { data: firma, error: firmaHatasi } = await supabase
+        .from("firmalar")
+        .select("dogrulandi")
+        .eq("id", veri.firma_id)
+        .maybeSingle();
+      if (firmaHatasi) return hatayiYaz("ilan-ac", firmaHatasi);
+      if (firma && !firmaGorebilir(veri.gorunurluk, firma.dogrulandi)) {
+        return alan("gorunurluk", FIRMA_GOREMEZ);
+      }
+    }
+
     const yollar = await gorselleriYukle(oturum.kullaniciId, veri.gorseller);
     if (!yollar) return GORSEL_ICERIGI;
 
     // Kullanıcının kendi oturumuyla yazılır: RLS rolü ve sahipliği yeniden denetler.
-    const supabase = await sunucuIstemcisi();
     const { data, error } = await supabase.rpc("gonderi_ac", {
       p_tur: veri.tur,
       p_baslik: veri.baslik,
@@ -86,13 +99,24 @@ export async function ilanAc(_onceki: Sonuc | null, form: FormData): Promise<Son
       await gorselleriSil(yollar);
       return kayitHatasi("ilan-ac", error);
     }
-    gonderiId = data;
+    hedef = `/gonderi/${data}?sonuc=acildi`;
     vektorleriSonraTamamla();
+    if (veri.firma_id) {
+      // Talep yayınlandı; istek gitmezse kullanıcı aynı talep için yeniden isteyebilir.
+      const { error: istekHatasi } = await supabase.rpc("teklif_iste", {
+        p_gonderi_id: data,
+        p_firma_id: veri.firma_id,
+      });
+      if (istekHatasi) hatayiYaz("teklif-iste", istekHatasi);
+      hedef = istekHatasi
+        ? `/firma/${veri.firma_id}/teklif-iste?sonuc=gitmedi`
+        : `/gonderi/${data}?sonuc=istendi`;
+    }
   } catch (hata) {
     return hatayiYaz("ilan-ac", hata);
   }
   revalidatePath("/akis");
-  redirect(`/gonderi/${gonderiId}?sonuc=acildi`);
+  redirect(hedef);
 }
 
 export async function ilanDuzenle(_onceki: Sonuc | null, form: FormData): Promise<Sonuc> {

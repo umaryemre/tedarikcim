@@ -36,7 +36,7 @@ type GonderiFormuProps = {
   /** Tarih seçicinin en erken günü (YYYY-AA-GG), sunucudan gelir. */
   bugun: string;
 } & (
-  | { gonderi?: undefined; turler: readonly GonderiTuru[]; sehir?: string; ai?: AiDurumu }
+  | { gonderi?: undefined; turler: readonly GonderiTuru[]; sehir?: string; ai?: AiDurumu; firmaId?: string }
   | { gonderi: GonderiAyrintisi }
 );
 
@@ -63,6 +63,7 @@ export function GonderiFormu(props: GonderiFormuProps) {
         <input type="hidden" name="gonderi_id" value={gonderi.id} />
       ) : (
         <Bolum baslik="İlan türü">
+          {props.firmaId && <input type="hidden" name="firma_id" value={props.firmaId} />}
           <SecenekGrubu
             ad="tur"
             etiket="Ne yapmak istiyorsunuz?"

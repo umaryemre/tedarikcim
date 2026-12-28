@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FirmaIletisim } from "@/components/firma/firma-iletisim";
+import { FirmaUrunleri } from "@/components/firma/firma-urunleri";
 import { Bilgi } from "@/components/ortak/bilgi";
 import { Bolum } from "@/components/ortak/bolum";
 import { BosDurum } from "@/components/ortak/bos-durum";
@@ -39,6 +41,9 @@ async function Icerik({ params, searchParams }: Ozellikler) {
         </SayfaBasligi>
         {firma.dogrulandi && <DogrulanmisRozeti />}
       </div>
+      <Suspense fallback={<Yukleniyor satir={1} etiket="İletişim seçenekleri yükleniyor…" />}>
+        <FirmaIletisim firma={firma} />
+      </Suspense>
       <Ozet firma={firma} />
       {(firma.aciklama || firma.yetenekler.length > 0) && (
         <Bolum baslik="Hakkında">
@@ -56,6 +61,9 @@ async function Icerik({ params, searchParams }: Ozellikler) {
           )}
         </Bolum>
       )}
+      <Suspense fallback={<Yukleniyor satir={3} etiket="Ürünler yükleniyor…" />}>
+        <FirmaUrunleri firmaId={firma.id} sahipId={firma.sahip_id} />
+      </Suspense>
       <Suspense key={String(imlec)} fallback={<Yukleniyor satir={4} etiket="Puanlar yükleniyor…" />}>
         <Yorumlar firma={firma} imlec={imlec} />
       </Suspense>

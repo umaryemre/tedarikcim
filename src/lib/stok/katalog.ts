@@ -10,6 +10,7 @@ type KatalogSecenekleri = {
   sahipId?: string;
   /** Katalogdan kaldırılanlar da istenir; RLS bunları yalnızca sahibine verir. */
   pasifler?: boolean;
+  boy?: number;
 };
 
 /**
@@ -18,7 +19,7 @@ type KatalogSecenekleri = {
  */
 export async function katalogSayfasi(
   istemci: SupabaseClient<Database>,
-  { imlec, sahipId, pasifler = false }: KatalogSecenekleri,
+  { imlec, sahipId, pasifler = false, boy = KATALOG_SAYFA_BOYU }: KatalogSecenekleri,
 ) {
   let sorgu = istemci
     .from("stok_urunleri")
@@ -29,7 +30,7 @@ export async function katalogSayfasi(
     )
     .order("olusturulma", { ascending: false })
     .order("id", { ascending: false })
-    .limit(KATALOG_SAYFA_BOYU + 1);
+    .limit(boy + 1);
   if (sahipId) sorgu = sorgu.eq("sahip_id", sahipId);
   if (!pasifler) sorgu = sorgu.eq("aktif", true);
   if (imlec) {
@@ -40,12 +41,12 @@ export async function katalogSayfasi(
   const { data, error } = await sorgu;
   if (error) throw new Error("Katalog okunamadı.", { cause: error });
 
-  const urunler = data.slice(0, KATALOG_SAYFA_BOYU);
+  const urunler = data.slice(0, boy);
   const son = urunler.at(-1);
   return {
     urunler,
     sonraki:
-      data.length > KATALOG_SAYFA_BOYU && son
+      data.length > boy && son
         ? imlecYaz({ zaman: son.olusturulma, id: son.id })
         : null,
   };

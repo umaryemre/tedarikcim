@@ -32,7 +32,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/app/(uygulama)/gonderi/[id]/teklifler/` | Talep sahibinin karşılaştırma ekranı (`?sirala=sure`, `fiyat`), kabul ve ret; `yeni` teklif formu |
 | `src/app/(uygulama)/tekliflerim/` | Verilen teklifler (imleçli), bildirimden tek teklif (`?teklif=<id>`), `[id]/duzenle` |
 | `src/app/(uygulama)/anlasmalar/` | "Anlaşmalarım" (bekleyenler önde, imleçli), `[id]` sipariş ekranı; `[id]/dekont/[kayit]/route.ts` imzalı bağlantıyla dekontu, `[id]/itiraz-eki/[kayit]/route.ts` itiraz ekini açar |
-| `src/app/(uygulama)/firma/[id]/` | Herkese açık firma sayfası: ortalamalar, tamamlanan iş, puanlar ve yorumlar (imleçli) |
+| `src/app/(uygulama)/firma/[id]/` | Herkese açık firma sayfası: ortalamalar, tamamlanan iş, puanlar ve yorumlar (imleçli), iletişim düğmeleri, ürünleri; `teklif-iste/` açık talep seçimi |
 | `src/app/(uygulama)/mesajlar/` | Sohbet listesi (imleçli), `[id]` canlı sohbet; taraf olmayana "Sohbet bulunamadı" |
 | `src/app/(uygulama)/bildirimler/` | Bildirim listesi (imleçli), tümünü okundu yapma |
 | `src/app/(uygulama)/stok/` | Katalog, "Ürünlerim" (`?liste=benim`), tek toptancı (`?firma=<id>`); `yeni`, `[id]` ayrıntı, `[id]/duzenle` |
@@ -56,6 +56,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/components/yonetim/` | `yonetim-tablosu` (bütün yönetim listelerinin tablosu, gezinmesi), `yonetim-menusu`, `kayit-tablosu`, `ilan-karar-formu`, `urun-kaldirma-formu` (ürün sayfasında), `aski-formu` (istemci), rozetler |
 | `src/components/sikayet/` | `sikayet-formu` (istemci), `sikayet-bolumu` (ilan ayrıntısının altında) |
 | `src/components/mesaj/` | `sohbet` (istemci: canlı kanal, gönderim, eskileri yükleme), `mesaj-balonu`, `yazma-alani`, `sohbet-dugmesi` ("Mesaj yaz"), `sohbet-satiri` |
+| `src/components/firma/` | `firma-iletisim` ("Teklif iste", "Mesaj gönder"), `firma-dugmeleri` (istemci formları), `firma-urunleri` (firmanın satıştaki ürünleri) |
 | `src/components/bildirim/` | `bildirim-zili` (menüdeki canlı sayaç), `bildirim-satiri`, `tumunu-okundu-dugmesi` |
 | `src/lib/supabase/` | `sunucu.ts` (RLS altında), `yonetim.ts` (RLS'yi aşar, yalnızca sunucu), `tarayici.ts`, `ortam.ts` |
 | `src/lib/yetki/` | `oturum.ts` (oturum, rol, askı; yazan işlemler için `islemOturumu`), `yollar.ts` (menü, korunan yollar, güvenli yönlendirme), `hiz-siniri.ts` (sayaç, bağlantı adresi), `bekleme.ts` (kalan süre iletisi, saf), `guvenlik-basliklari.ts` (CSP ve diğer başlıklar, saf), `kanonik.ts` (www ve http → tek adres, saf) |
@@ -67,6 +68,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/teklif/` | `kurallar.ts` (toplam maliyet, teklif verme ve kabul kuralları, sıralama; saf), `liste.ts` (verilen teklifler ve karşılaştırma sorgusu), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/anlasma/` | `kurallar.ts` (geçiş tablosu, yapılabilir eylemler, adımlar; saf), `metin.ts` (durum cümlesi, eylem ve olay metinleri), `liste.ts` (sayfalı liste ve tek sorguluk ayrıntı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/mesaj/` | `maskeleme.ts` (telefon ve IBAN gizleme, saf; örnekleri `maskeleme.ornekler.ts`), `kurallar.ts` (mesajları birleştirme, saf), `giden.ts` (gönderilmeyen mesajı sekmede saklama), `liste.ts` (sayfalı sorgular), `sorgular.ts`, `sema.ts`, `islemler.ts` |
+| `src/lib/firma/` | Firmaya ulaşma: `islemler.ts` (doğrudan sohbet, teklif isteme), `sorgular.ts`, `kurallar.ts` (saf), `sema.ts` |
 | `src/lib/bildirim/` | `metin.ts` (tür → metin), `liste.ts` (sayfalı liste, okunmamış sayısı), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/puan/` | `kurallar.ts` (ölçütler, ortalama, puan durumu; saf), `liste.ts` (sayfalı puanlar), `sorgular.ts`, `sema.ts`, `islemler.ts` |
 | `src/lib/itiraz/` | `kurallar.ts` (yanıt ve karar kuralları, saf), `liste.ts` (yönetici listesi, yazışma), `sorgular.ts`, `sema.ts`, `islemler.ts` |
@@ -106,6 +108,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `supabase/migrations/…_ai_kullanimi.sql` | `ai_kullanimi`; `ai_hakki_al()` (kotayı aşmadan hak ayırır), `ai_kullanilan_hak()` |
 | `supabase/migrations/…_eslestirme.sql` | pgvector, `arama_kayitlari` ve tetikleyicileri, HNSW dizinleri; `firma_ara()`, `talep_onerileri()`, `uygun_talepler()`, `kayit_onerilebilir()`, `eslesme_esigi()` |
 | `supabase/migrations/…_denetim.sql` | `hiz_siniri_bekle()`, `yazma_siniri()` tetikleyicileri; uzunluk ve satır sayısı sınırları, dekont denetimi, teklifli talebin korunması, `teklifler.kapora_orani`, `urun_kaldir()`, depo kuralları, saklanan sözcük vektörü |
+| `supabase/migrations/…_firmaya_ulasma.sql` | `teklif_istekleri`, `teklif_iste()`, `firma_sohbeti_ac()`, `firma_talep_turleri()`, yanıtsız mesaj sınırı |
 | `supabase/sablonlar/` | Kayıt onayı ve parola sıfırlama e-postaları |
 | `supabase/seed.sql` | Örnek veri ve deneme hesapları (tekrar çalıştırılabilir, yalnızca yerel) |
 | `tests/yetki/` | Gerçek yerel veritabanına karşı yetki testleri; `yardimci.ts` hesap ve istemci kurar |

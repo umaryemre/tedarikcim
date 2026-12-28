@@ -35,7 +35,9 @@ async function Icerik({ params }: Pick<PageProps<"/mesajlar/[id]">, "params">) {
   const konu = sohbet.parca_ad ? `${sohbet.baslik} · ${sohbet.parca_ad}` : sohbet.baslik;
   const kayit = sohbet.anlasma_id
     ? { yol: `/anlasmalar/${sohbet.anlasma_id}`, ad: "Siparişi aç" }
-    : sohbet.teklif &&
+    : sohbet.firma_id
+      ? ben === "alici" && { yol: `/firma/${sohbet.firma_id}`, ad: "Firma sayfası" }
+      : sohbet.teklif &&
       (ben === "alici"
         ? { yol: `/gonderi/${sohbet.teklif.gonderi_id}/teklifler`, ad: "Teklifleri aç" }
         : { yol: `/gonderi/${sohbet.teklif.gonderi_id}`, ad: "İlanı aç" });
@@ -58,7 +60,13 @@ async function Icerik({ params }: Pick<PageProps<"/mesajlar/[id]">, "params">) {
         sohbetId={sohbet.id}
         kullaniciId={kullaniciId}
         karsiAd={karsiAd}
-        numaraGizli={!sohbet.anlasma_id}
+        gizlemeNotu={
+          sohbet.anlasma_id
+            ? undefined
+            : sohbet.firma_id
+              ? "Burada telefon ve IBAN gizlenir. Anlaşma yapılınca siparişin sohbetinde paylaşabilirsiniz."
+              : "Anlaşma yapılana kadar telefon ve IBAN gizlenir."
+        }
         ilkSayfa={sayfa}
       />
     </div>

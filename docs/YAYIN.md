@@ -59,7 +59,7 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
    ```bash
    npx supabase login
    npx supabase link --project-ref <proje-kimliği>
-   npx supabase db push --dry-run --remote   # yüklenecek 19 geçişin listesi
+   npx supabase db push --dry-run --remote   # yüklenecek 20 geçişin listesi
    npx supabase db push --remote             # yalnızca supabase/migrations/, dosya adı sırasıyla
    ```
 3. Database → Extensions: `pg_cron` ve `vector` açık olmalıdır (geçişler açar; hata verirse panelden açıp `db push`'u yineleyin).
@@ -73,7 +73,7 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
    select id, 'yonetici' from auth.users where email = '<yönetici e-postası>';
    ```
    (Faz 16'da yerelde prova edildi.)
-8. `scripts/canli-denetim.sql` dosyasının içeriğini SQL Editor'de çalıştırın: 11 satırın hepsi `tamam` olmalıdır (RLS, askı engeli, 19 geçiş, eklentiler, `pg_cron` işi, deneme yöneticisi yok, gerçek yönetici var, yerel parola yok, örnek firmalar işaretli, özel depolar).
+8. `scripts/canli-denetim.sql` dosyasının içeriğini SQL Editor'de çalıştırın: 11 satırın hepsi `tamam` olmalıdır (RLS, askı engeli, 20 geçiş, eklentiler, `pg_cron` işi, deneme yöneticisi yok, gerçek yönetici var, yerel parola yok, örnek firmalar işaretli, özel depolar).
 
 ### 3.2 Vercel (kullanıcı yapar)
 
