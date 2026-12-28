@@ -3,6 +3,10 @@ import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 
 const BAGLANTI_SURESI = 60; // saniye; üst sınır 5 dakikadır
 
+// seed.sql başvuruları bu adla yazar ama depoya dosya yüklemez. Gerçek yüklemelerin
+// adı sunucuda üretilen UUID olduğu için bu adla çakışmaz.
+const ORNEK_LEVHA = "/ornek-vergi-levhasi.pdf";
+
 /**
  * Vergi levhasını kısa ömürlü imzalı bağlantıyla açar. Hem başvuru satırı hem
  * dosya, istek sahibinin kendi oturumuyla (RLS altında) okunur; yönetim
@@ -29,12 +33,14 @@ export async function GET(_istek: Request, { params }: RouteContext<"/dogrulama/
   const { data } = await supabase.storage
     .from("vergi-levhalari")
     .createSignedUrl(basvuru.levha_yolu, BAGLANTI_SURESI);
-  if (!data) return bulunamadi();
+  const adres =
+    data?.signedUrl ?? (basvuru.levha_yolu.endsWith(ORNEK_LEVHA) ? ORNEK_LEVHA : null);
+  if (!adres) return bulunamadi();
 
   return new Response(null, {
     status: 302,
     headers: {
-      Location: data.signedUrl,
+      Location: adres,
       "Cache-Control": "private, no-store",
       "Referrer-Policy": "no-referrer",
     },
