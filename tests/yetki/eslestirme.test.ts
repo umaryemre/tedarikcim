@@ -148,8 +148,8 @@ describe("firma_ara", () => {
   });
 
   it("eşiğin altında kalan firmayı önermez, sonuç boş döner", async () => {
-    expect((await ara(alici, { p_vektor: karisim(2, 700, 0.36) })).data).toHaveLength(1);
-    expect((await ara(alici, { p_vektor: karisim(2, 700, 0.32) })).data).toEqual([]);
+    expect((await ara(alici, { p_vektor: karisim(2, 700, 0.46) })).data).toHaveLength(1);
+    expect((await ara(alici, { p_vektor: karisim(2, 700, 0.42) })).data).toEqual([]);
   });
 
   it("vektör yokken yalnızca sözcüklerle arar", async () => {

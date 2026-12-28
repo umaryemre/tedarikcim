@@ -1,30 +1,26 @@
 import "server-only";
 import { after } from "next/server";
 import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
-import { bekleyenleriIsle, modeliYukle, vektorYaz, type Vektorlestir } from "./vektor-modeli";
+import { bekleyenleriIsle, veniceVektorlestirici, vektorYaz, type Vektorlestir } from "./vektor-modeli";
 
-/** Arama bu süreden uzun bekletilmez; model yüklenmeyi arkada sürdürür. */
+/** Arama bu süreden uzun bekletilmez. */
 const ARAMA_SURESI = 4_000;
 const TAMAMLAMA_SURESI = 40_000;
-/** Yüklenemeyen model her istekte yeniden denenmez. */
+/** Hata veren servis bekleyen kayıtlar için her istekte yeniden denenmez. */
 const YENIDEN_DENEME = 60_000;
 
-let model: Promise<Vektorlestir> | null = null;
 let tamamlama: Promise<void> | null = null;
+let sonHata = -Infinity;
 
-const kapali = () => process.env.AI_VEKTOR === "kapali";
+/** Benzerlik araması kurulu mu? Değilse arama yalnızca sözcüklerle çalışır. */
+export const benzerlikAcik = () =>
+  process.env.AI_VEKTOR !== "kapali" && Boolean(process.env.VENICE_API_KEY);
+
+const vektorlestirici = (): Vektorlestir => veniceVektorlestirici(process.env.VENICE_API_KEY!);
 
 function gunlugeYaz(is: string, hata: unknown) {
   // Aranan metin günlüğe yazılmaz.
   console.error(`[vektor-${is}]`, hata instanceof Error ? hata.message.slice(0, 200) : "bilinmeyen hata");
-}
-
-function modeliAl(): Promise<Vektorlestir> {
-  if (!model) {
-    model = modeliYukle(process.env.AI_MODEL_KLASORU || ".modeller");
-    model.catch(() => setTimeout(() => (model = null), YENIDEN_DENEME).unref());
-  }
-  return model;
 }
 
 /** Süre dolarsa null döner; iş arkada sürer. */
@@ -47,9 +43,8 @@ export async function enCok<T>(sure: number, is: Promise<T>): Promise<T | null> 
  * döner; arama o zaman yalnızca sözcüklerle sürer.
  */
 export async function aramaVektoru(metin: string): Promise<string | null> {
-  if (kapali()) return null;
-  const hesap = modeliAl()
-    .then((vektorlestir) => vektorlestir([metin], "aranan"))
+  if (!benzerlikAcik()) return null;
+  const hesap = vektorlestirici()([metin], "aranan")
     .then(([vektor]) => vektorYaz(vektor))
     .catch((hata: unknown) => {
       gunlugeYaz("arama", hata);
@@ -60,11 +55,12 @@ export async function aramaVektoru(metin: string): Promise<string | null> {
 
 /** Bekleyen vektörleri hesaplar. Hata fırlatmaz; kalanlar sonraki çağrıda işlenir. */
 export function vektorleriTamamla(): Promise<void> {
-  if (kapali()) return Promise.resolve();
+  if (!benzerlikAcik() || Date.now() - sonHata < YENIDEN_DENEME) return Promise.resolve();
   tamamlama ??= (async () => {
     try {
-      await bekleyenleriIsle(yonetimIstemcisi(), modeliAl, { sure: TAMAMLAMA_SURESI });
+      await bekleyenleriIsle(yonetimIstemcisi(), vektorlestirici(), { sure: TAMAMLAMA_SURESI });
     } catch (hata) {
+      sonHata = Date.now();
       gunlugeYaz("tamamla", hata);
     } finally {
       tamamlama = null;

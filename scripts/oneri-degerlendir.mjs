@@ -4,7 +4,7 @@
 // önce; "son" kümesi, bütün ayarlar bittikten sonra ilk kez ölçüldü.
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { modeliYukle, vektorYaz } from "../src/lib/ai/vektor-modeli.ts";
+import { veniceAnahtari, veniceVektorlestirici, vektorYaz } from "./venice-vektor.mjs";
 import { yerelSupabase } from "./yerel-supabase.mjs";
 
 const SINIR = 5;
@@ -33,7 +33,7 @@ const metni = new Map(
 );
 
 const talepler = JSON.parse(readFileSync(new URL("../tests/degerlendirme/ornek-talepler.json", import.meta.url), "utf8"));
-const vektorlestir = await modeliYukle(process.env.AI_MODEL_KLASORU || ".modeller");
+const vektorlestir = veniceVektorlestirici(veniceAnahtari());
 const vektorler = await vektorlestir(talepler.map(({ talep }) => talep), "aranan");
 
 const sureler = [];

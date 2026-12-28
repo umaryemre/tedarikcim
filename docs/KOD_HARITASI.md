@@ -73,7 +73,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/lib/yonetim/` | `liste.ts` (özet, şikâyet ve kullanıcı sorguları), `sorgular.ts`, `sema.ts`, `islemler.ts` (ilan kararı, ürün kaldırma, hesap askısı) |
 | `src/lib/islem-kaydi/` | `metin.ts` (işlem adları, ilgili kaydın bağlantısı), `filtre.ts` (filtre ↔ adres), `liste.ts`, `sorgular.ts` |
 | `src/lib/sikayet/` | `sema.ts`, `sorgular.ts`, `islemler.ts` |
-| `src/lib/ai/` | `oneri.ts` (uçların ortak gövdesi, şema denetimi ve yeniden isteme), `gorevler.ts` (iki işin talimatı, çıktı şeması ve denetimi), `metin.ts` (kişisel veri gizleme, veri alanı, dayanak denetimi, yarım JSON; saf), `forma.ts` (önerinin forma yazılışı, saf), `sema.ts` (istek, sonuç, akış olayları), `saglayici.ts` (tür), `venice.ts` (OpenAI uyumlu uç, şemanın sadeleştirilmesi), `sahte.ts` (anahtarsız deneme), `ayarlar.ts` (ortam değişkenleri), `kullanim.ts` (kota ve kullanım kaydı). Eşleştirme: `eslestirme.ts` (firma arama, talep önerileri, uygun talepler), `vektor.ts` (servis, süre sınırı, yedek davranış), `vektor-modeli.ts` (yerel model, bekleyenleri işleme), `oneri-nedeni.ts`, `firma-arama.ts` (şema, adres) |
+| `src/lib/ai/` | `oneri.ts` (uçların ortak gövdesi, şema denetimi ve yeniden isteme), `gorevler.ts` (iki işin talimatı, çıktı şeması ve denetimi), `metin.ts` (kişisel veri gizleme, veri alanı, dayanak denetimi, yarım JSON; saf), `forma.ts` (önerinin forma yazılışı, saf), `sema.ts` (istek, sonuç, akış olayları), `saglayici.ts` (tür), `venice.ts` (OpenAI uyumlu uç, şemanın sadeleştirilmesi), `sahte.ts` (anahtarsız deneme), `ayarlar.ts` (ortam değişkenleri), `kullanim.ts` (kota ve kullanım kaydı). Eşleştirme: `eslestirme.ts` (firma arama, talep önerileri, uygun talepler), `vektor.ts` (servis, süre sınırı, yedek davranış), `vektor-modeli.ts` (Venice vektör isteği, kişisel veriyi gizleme, bekleyen kayıtlar; betikler de kullanır), `oneri-nedeni.ts`, `firma-arama.ts` (şema, adres) |
 | `src/lib/ortam/denetim.ts` | Ortam değişkenlerinin tek listesi ve denetimi (eksik, yanlış biçim, yer değiştirmiş anahtar; saf) |
 | `src/lib/yazi-tipi.ts` | Sitenin tek yazı tipi (Archivo) |
 | `src/gorseller/` | Ana sayfanın fotoğrafları ve bütün fotoğrafların atıfları (`kaynaklar.json`) |
@@ -121,6 +121,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `scripts/lighthouse-olc.mjs` | Dört ekranın Lighthouse ölçümü; Lighthouse ayrıca kurulur (dosyanın başında yazar) |
 | `scripts/gizli-tara.mjs` | Depoda ve git geçmişinde gizli anahtar arar (`npm run guvenlik:gizli`; CI'da da çalışır) |
 | `scripts/yerel-supabase.mjs` | Betiklerin ortak işlevi: adresleri `supabase status` çıktısından okur |
+| `scripts/venice-vektor.mjs` | Vektör betiklerinin ortak parçası: `@/` kısayolu ve `.env.local`'dan Venice anahtarı |
 | `scripts/vektorleri-hesapla.mjs`, `scripts/oneri-degerlendir.mjs` | Bekleyen vektörleri hesaplar; aramayı değerlendirme kümesiyle ölçer |
 | `scripts/canli-ornek-veri.mjs` | `seed.sql`'den canlı örnek veri üretir (`.canli/ornek-veri.sql`): deneme yöneticisi yok, parola psql değişkeninden, firma adları "(Örnek)" |
 | `scripts/ornek-gorsel-yukle.mjs`, `supabase/ornek-gorseller/` | Örnek ilan ve ürünlerin fotoğrafları, hangi başlığa ait oldukları (`liste.json`) ve yükleyen betik (`--yerel`, `--canli`); `src/lib/yayin/ornek-gorsel.test.ts` |
@@ -183,7 +184,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `npm run test:e2e` | Uçtan uca testler; uygulamayı derleyip 3100 portunda açar (yerel Supabase açık olmalı; ilk kez `npx playwright install chromium`) |
 | `npm run olc:sorgu` | Sorgu sürelerini ölçer; önce `scripts/buyuk-veri.sql` yüklenir |
 | `npm run db:tipler` | Veritabanı türlerini yeniden üretir |
-| `npm run ai:vektor` | Bekleyen vektörleri hesaplar; ilk çalıştırmada modeli indirir (yaklaşık 215 MB, `.modeller/`) |
+| `npm run ai:vektor` | Bekleyen vektörleri Venice ile hesaplar; `VENICE_API_KEY` ister |
 | `npm run ai:olc` | Firma aramasını örnek taleplerle ölçer |
 | `npm run guvenlik:gizli` | Depoda ve geçmişte gizli anahtar taraması |
 | `npm run belge:baglanti` | Belgelerdeki depo içi bağlantılar; `-- --dis` ile dış adresler |
