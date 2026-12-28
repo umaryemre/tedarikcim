@@ -71,13 +71,14 @@ function Kapsam({
   /** Kapsamın kendi başlığı yoksa firma adları bir üst sıradan başlar. */
   baslikEtiketi?: "h3" | "h4";
 }) {
-  const { hazir = false, firmalar = [] } = kapsam ?? {};
+  const { hazir = false, acik = true, firmalar = [] } = kapsam ?? {};
   return (
     <div className="flex flex-col gap-4">
       {!hazir && (
         <p className="text-muted-foreground">
-          Benzerlik henüz hesaplanmadı; şimdilik yalnızca sözcükleri eşleşen firmalara bakıldı.
-          Biraz sonra sayfayı yenileyin.
+          {acik
+            ? "Benzerlik henüz hesaplanmadı; şimdilik yalnızca sözcükleri eşleşen firmalara bakıldı. Biraz sonra sayfayı yenileyin."
+            : "Yalnızca talebinizdeki sözcükleri kullanan firmalara bakıldı."}
         </p>
       )}
       {firmalar.length > 0 ? (

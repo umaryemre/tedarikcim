@@ -37,10 +37,17 @@ describe("TalepOnerileri", () => {
   });
 
   it("vektör hazır değilken firma yok demez, beklendiğini söyler", async () => {
-    talepOnerileri.mockResolvedValue([{ parcaId: null, hazir: false, firmalar: [] }]);
+    talepOnerileri.mockResolvedValue([{ parcaId: null, hazir: false, acik: true, firmalar: [] }]);
     const html = await ciz({ ...GONDERI, parcalar: [] });
     expect(html).toContain("Benzerlik henüz hesaplanmadı");
     expect(html).not.toContain("bulunamadı");
+  });
+
+  it("benzerlik araması kapalıyken beklemeyi önermez", async () => {
+    talepOnerileri.mockResolvedValue([{ parcaId: null, hazir: false, acik: false, firmalar: [] }]);
+    const html = await ciz({ ...GONDERI, parcalar: [] });
+    expect(html).toContain("Yalnızca talebinizdeki sözcükleri");
+    expect(html).not.toContain("yenileyin");
   });
 
   it("öneriler okunamazsa ilan sayfası bozulmaz", async () => {

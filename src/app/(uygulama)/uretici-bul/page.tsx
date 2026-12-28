@@ -87,15 +87,16 @@ async function Icerik({ searchParams }: Pick<Ozellikler, "searchParams">) {
 }
 
 async function Sonuclar({ oturum, tarif }: { oturum: Oturum; tarif: string }) {
-  const { firmalar, benzerlik, bekle } = await firmaAra(oturum, tarif);
+  const { firmalar, benzerlik, acik, bekle } = await firmaAra(oturum, tarif);
   const talepAcar = acilabilirTurler(oturum.roller).includes("uretim_talebi");
   return (
     <section aria-label="Arama sonuçları" className="flex flex-col gap-4">
       {!benzerlik && (
         <p className="flex gap-2 rounded-lg border bg-muted p-4">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
-          {bekle ?? "Benzerlik araması şu anda yanıt vermiyor; biraz sonra yeniden arayabilirsiniz."}{" "}
-          Şimdilik yalnızca yazdığınız sözcükleri kullanan firmalar gösteriliyor.
+          {acik
+            ? `${bekle ?? "Benzerlik araması şu anda yanıt vermiyor; biraz sonra yeniden arayabilirsiniz."} Şimdilik yalnızca yazdığınız sözcükleri kullanan firmalar gösteriliyor.`
+            : "Sonuçlar yazdığınız sözcüklere göre listelenir. Az sonuç çıkarsa daha genel bir sözcük deneyin."}
         </p>
       )}
       <p role="status" className="text-sm text-muted-foreground empty:sr-only">

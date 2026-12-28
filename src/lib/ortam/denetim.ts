@@ -27,13 +27,12 @@ export const ORTAM_DEGISKENLERI: readonly OrtamDegiskeni[] = [
   { ad: "NEXT_PUBLIC_SITE_URL", acik: true, zorunlu: false, aciklama: "Sitenin herkese açık adresi; paylaşım görseli ve site haritası" },
   { ad: "NEXT_PUBLIC_ILETISIM_EPOSTA", acik: true, zorunlu: false, aciklama: "Yasal metinlerdeki başvuru adresi" },
   { ad: "NEXT_PUBLIC_ORNEK_VERI", acik: true, zorunlu: false, aciklama: "\"1\": her sayfada verinin örnek olduğunu söyleyen şerit" },
-  { ad: "VENICE_API_KEY", acik: false, zorunlu: false, aciklama: "Venice API anahtarı; boşsa öneriler kapalıdır" },
+  { ad: "VENICE_API_KEY", acik: false, zorunlu: false, aciklama: "Venice API anahtarı; boşsa öneriler ve benzerlik araması kapalıdır" },
   { ad: "AI_TALEP_MODELI", acik: false, zorunlu: false, aciklama: "Talep düzenleme modeli; boşsa claude-haiku-5-5" },
   { ad: "AI_PARCA_MODELI", acik: false, zorunlu: false, aciklama: "Parça ayırma modeli; boşsa claude-sonnet-5-5" },
   { ad: "AI_GUNLUK_KOTA", acik: false, zorunlu: false, aciklama: "Kullanıcı başına günlük öneri hakkı; boşsa 20" },
   { ad: "AI_SAGLAYICI", acik: false, zorunlu: false, aciklama: "\"sahte\": internete çıkmayan deneme sağlayıcısı (yayında yok sayılır)" },
   { ad: "AI_VEKTOR", acik: false, zorunlu: false, aciklama: "\"kapali\": benzerlik araması yalnızca sözcüklerle çalışır" },
-  { ad: "AI_MODEL_KLASORU", acik: false, zorunlu: false, aciklama: "Yerel vektör modelinin klasörü; boşsa .modeller" },
 ];
 
 const YEREL_SUNUCULAR = new Set(["localhost", "127.0.0.1", "[::1]"]);

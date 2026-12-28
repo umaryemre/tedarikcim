@@ -5,7 +5,7 @@ import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import type { Oturum } from "@/lib/yetki/oturum";
 import { firmaNedeni, talepNedeni } from "./oneri-nedeni";
-import { aramaVektoru, enCok, vektorleriSonraTamamla, vektorleriTamamla } from "./vektor";
+import { aramaVektoru, benzerlikAcik, enCok, vektorleriSonraTamamla, vektorleriTamamla } from "./vektor";
 
 /** Yeni açılan ilanın vektörü için ilk görüntülemede beklenen süre. */
 const HAZIRLIK_SURESI = 2_500;
@@ -63,7 +63,7 @@ export async function firmaAra(oturum: Oturum, metin: string) {
   if (error) throw new Error("Firma aranamadı.", { cause: error });
   vektorleriSonraTamamla();
   const firmalar = await firmalariOku(supabase, data.map(({ firma_id }) => firma_id));
-  return { firmalar: onerileriKur(data, firmalar), benzerlik: vektor !== null, bekle: bekle?.hata ?? null };
+  return { firmalar: onerileriKur(data, firmalar), benzerlik: vektor !== null, acik: benzerlikAcik(), bekle: bekle?.hata ?? null };
 }
 
 export type KapsamOnerisi = {
@@ -71,6 +71,8 @@ export type KapsamOnerisi = {
   parcaId: string | null;
   /** Kapsamın vektörü hesaplandı mı? Hesaplanmadıysa yalnızca sözcükler arandı. */
   hazir: boolean;
+  /** Benzerlik araması kurulu mu? Kapalıysa beklemek sonucu değiştirmez. */
+  acik: boolean;
   firmalar: FirmaOnerisi[];
 };
 
@@ -91,6 +93,7 @@ export async function talepOnerileri(gonderiId: string): Promise<KapsamOnerisi[]
   return [...Map.groupBy(satirlar, ({ parca_id }) => parca_id)].map(([parcaId, kapsam]) => ({
     parcaId,
     hazir: kapsam[0].hazir,
+    acik: benzerlikAcik(),
     firmalar: onerileriKur(kapsam.filter(eslesti), firmalar),
   }));
 }

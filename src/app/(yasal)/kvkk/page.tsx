@@ -95,6 +95,12 @@ const bolumler: YasalBolum[] = [
           telefon, e-posta, IBAN ve vergi numarası gönderilmeden önce gizlenir. Öneri sizin onayınız olmadan kaydedilmez.
         </li>
         <li>
+          <strong className="font-semibold">Benzerlik araması:</strong> özellik açıksa firma tanıtımı ve
+          yetenekleri, ürün ve talep metinleri ile “Üretici bul” aramaları, uygun firmaları eşleştirmek
+          için aynı yapay zekâ sağlayıcısına otomatik gönderilir. Aynı bilgiler gönderilmeden önce
+          gizlenir; adınız ve hesap bilgileriniz gönderilmez.
+        </li>
+        <li>
           <strong className="font-semibold">Yetkili kurum ve kuruluşlar:</strong> yalnızca kanunun
           zorunlu kıldığı durumlarda ve istenen ölçüde.
         </li>
