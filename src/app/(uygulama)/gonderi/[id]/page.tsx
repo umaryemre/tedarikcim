@@ -46,6 +46,7 @@ export default function GonderiSayfasi({ params, searchParams }: Ozellikler) {
 
 const SONUC_ILETISI: Record<string, string> = {
   acildi: "İlanınız yayınlandı.",
+  istendi: "Talebiniz yayınlandı ve firmadan teklif istendi. Firma teklif verince bildirim alırsınız.",
   guncellendi: "Değişiklikler kaydedildi.",
 };
 

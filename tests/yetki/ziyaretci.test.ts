@@ -6,6 +6,7 @@ const KAPALI_TABLOLAR = [
   "kullanici_rolleri",
   "dogrulama_basvurulari",
   "teklifler",
+  "teklif_istekleri",
   "anlasmalar",
   "anlasma_olaylari",
   "kapora_kayitlari",

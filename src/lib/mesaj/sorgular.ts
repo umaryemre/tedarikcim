@@ -19,7 +19,7 @@ export async function sohbetOku(id: string, kullaniciId: string) {
     istemci
       .from("sohbetler")
       .select(
-        `id, baslik, parca_ad, anlasma_id, alici_id, alici_ad, saglayici_id, saglayici_ad,
+        `id, baslik, parca_ad, anlasma_id, firma_id, alici_id, alici_ad, saglayici_id, saglayici_ad,
          teklif:teklifler(gonderi_id)`,
       )
       .eq("id", id)

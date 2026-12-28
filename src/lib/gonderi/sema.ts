@@ -163,6 +163,8 @@ const SUTUN_HATASI = { path: ["parca_ad"], error: "Parça listesi eksik geldi. S
 export const yeniGonderiSemasi = z
   .object({
     ...ortakAlanlar,
+    /** Firma sayfasından gelindiyse talep yayınlanınca bu firmadan teklif istenir. */
+    firma_id: z.uuid().optional(),
     tur: z.enum(["uretim_talebi", "toptan_alim", "stok_ilani"], { error: "İlan türünü seçin." }),
     son_tarih: tarih.refine((deger) => deger === null || deger >= gunYaz(new Date()), GECMIS_TARIH),
   })

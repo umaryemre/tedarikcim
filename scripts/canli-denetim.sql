@@ -13,8 +13,8 @@ with denetim(sira, ad, tamam, ayrinti) as (
          not exists (select 1 from public.askida_eksik_tablolar()),
          coalesce((select string_agg(t::text, ', ') from public.askida_eksik_tablolar() t), '')
   union all
-  select 3, 'Geçiş sayısı depodakiyle aynı (18)',
-         (select count(*) from supabase_migrations.schema_migrations) = 19,
+  select 3, 'Geçiş sayısı depodakiyle aynı (20)',
+         (select count(*) from supabase_migrations.schema_migrations) = 20,
          (select count(*)::text || ' geçiş' from supabase_migrations.schema_migrations)
   union all
   select 4, 'pg_cron ve vector eklentileri açık',

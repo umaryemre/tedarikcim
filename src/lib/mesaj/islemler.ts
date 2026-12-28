@@ -8,7 +8,7 @@ import { alanHatasi, formVerisi, hatayiYaz, OTURUM_YOK, type Sonuc } from "@/lib
 import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
 import { hizSiniri } from "@/lib/yetki/hiz-siniri";
 import { islemOturumu, oturumOku } from "@/lib/yetki/oturum";
-import type { MesajSayfasi } from "./kurallar";
+import { EN_COK_YANITSIZ, type MesajSayfasi } from "./kurallar";
 import { mesajSayfasi, type ListedekiMesaj } from "./liste";
 import { iletisimMaskele } from "./maskeleme";
 import { mesajSayfasiSemasi, mesajSemasi, sohbetAcSemasi } from "./sema";
@@ -82,7 +82,8 @@ export async function mesajGonder(
       .single();
     if (!error) return { tamam: true, veri: data };
 
-    if (error.code === "23505") {
+    // Sınır denetimi, yinelenen kimlikten önce çalışır.
+    if (error.code === "23505" || error.code === "MS001") {
       // Önceki deneme kaydedilmiş, yanıtı tarayıcıya ulaşmamış.
       const { data: kayitli } = await supabase
         .from("mesajlar")
@@ -92,6 +93,12 @@ export async function mesajGonder(
         .eq("gonderen_id", oturum.kullaniciId)
         .maybeSingle();
       if (kayitli) return { tamam: true, veri: kayitli };
+    }
+    if (error.code === "MS001") {
+      return {
+        tamam: false,
+        hata: `Karşı taraf yanıtlayana kadar en fazla ${EN_COK_YANITSIZ} mesaj yazabilirsiniz.`,
+      };
     }
     if (error.code === "42501") return SOHBET_YOK;
     const ileti = kisitIletisi(error.message);

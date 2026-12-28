@@ -42,7 +42,7 @@ const YONETICI_OKUR = [
   "profiller",
   "teklifler",
 ];
-const KIMSE_OKUMAZ = ["ai_kullanimi", "arama_kayitlari", "bildirimler", "hiz_sinirlari", "mesajlar", "sohbetler"];
+const KIMSE_OKUMAZ = ["ai_kullanimi", "arama_kayitlari", "bildirimler", "hiz_sinirlari", "mesajlar", "sohbetler", "teklif_istekleri"];
 
 type Tablo = "gonderiler"; // Ad çalışma anında belirlenir; tür denetimi için biri seçilir.
 let tablolar: string[] = [];
@@ -89,6 +89,7 @@ beforeAll(async () => {
   await admin.from("anlasma_olaylari").insert({ anlasma_id: k.anlasmaId, yeni_durum: "anlasildi", yapan_id: k.alici.id }).throwOnError();
   await admin.from("gonderi_gorselleri").insert({ gonderi_id: k.gonderiId, yol: `${k.alici.id}/${randomUUID()}.png`, sira: 0 }).throwOnError();
   await admin.from("gonderi_parcalari").insert({ gonderi_id: k.gonderiId, ad: "Gövde", adet: 1 }).throwOnError();
+  await admin.from("teklif_istekleri").insert({ gonderi_id: k.gonderiId, firma_id: firma.id }).throwOnError();
   await admin.rpc("ai_hakki_al", { p_kullanici_id: k.alici.id, p_islem: "talep", p_model: "test", p_kota: 5 }).throwOnError();
   await admin.rpc("hiz_siniri_dene", { p_anahtar: `test:${randomUUID()}`, p_sinir: 1, p_saniye: 60 }).throwOnError();
   await admin

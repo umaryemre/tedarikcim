@@ -26,14 +26,14 @@ export function Sohbet({
   sohbetId,
   kullaniciId,
   karsiAd,
-  numaraGizli,
+  gizlemeNotu,
   ilkSayfa,
 }: {
   sohbetId: string;
   kullaniciId: string;
   karsiAd: string;
-  /** Anlaşma yapılmadıysa telefon ve IBAN gizlenir. */
-  numaraGizli: boolean;
+  /** Telefon ve IBAN gizleniyorsa nedeni. */
+  gizlemeNotu?: string;
   ilkSayfa: MesajSayfasi;
 }) {
   const [sayfa, setSayfa] = useState(ilkSayfa);
@@ -302,7 +302,7 @@ export function Sohbet({
         </p>
       )}
       <YazmaAlani
-        numaraGizli={numaraGizli}
+        gizlemeNotu={gizlemeNotu}
         gonder={(icerik) => void gonder({ id: crypto.randomUUID(), icerik })}
       />
       <div ref={son} aria-hidden />

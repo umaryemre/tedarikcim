@@ -120,6 +120,7 @@ for (const genislik of GENISLIKLER) {
           "/akis", "/akis?liste=benim", "/gonderi/yeni", `/gonderi/${gonderiId}`, `/gonderi/${ikinci}/teklifler`,
           `/gonderi/${ikinci}/duzenle`, "/anlasmalar", `/anlasmalar/${anlasmaId}`, "/mesajlar", `/mesajlar/${sohbet!.id}`,
           "/bildirimler", "/profil", "/uretici-bul", "/uretici-bul?ara=bez%20%C3%A7anta",
+          `/firma/${uretici.firmaId}`, `/firma/${uretici.firmaId}/teklif-iste`, `/gonderi/yeni?firma=${uretici.firmaId}`,
         ],
         genislik,
       );

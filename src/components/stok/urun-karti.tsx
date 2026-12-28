@@ -7,7 +7,15 @@ import type { KartUrunu } from "@/lib/stok/sorgular";
 import { KatalogDisiRozeti, StokRozeti } from "./rozetler";
 
 /** Katalogdaki ürün; düzeni ilan kartıyla aynıdır. */
-export function UrunKarti({ urun, oncelikli }: { urun: KartUrunu; oncelikli?: boolean }) {
+export function UrunKarti({
+  urun,
+  oncelikli,
+  baslikEtiketi,
+}: {
+  urun: KartUrunu;
+  oncelikli?: boolean;
+  baslikEtiketi?: "h2" | "h3";
+}) {
   const { id, ad, birim, stok_adedi, aktif, kategori, firma, gorsel, kademeler } = urun;
   const araliklar = kademeAraliklari(kademeler);
   const ilk = araliklar.at(0);
@@ -20,6 +28,7 @@ export function UrunKarti({ urun, oncelikli }: { urun: KartUrunu; oncelikli?: bo
       baslik={ad}
       yol={`/stok/${id}`}
       oncelikli={oncelikli}
+      baslikEtiketi={baslikEtiketi}
       rozetler={
         <>
           <StokRozeti stokAdedi={stok_adedi} />
@@ -50,12 +59,19 @@ export function UrunKarti({ urun, oncelikli }: { urun: KartUrunu; oncelikli?: bo
   );
 }
 
-export function UrunListesi({ urunler }: { urunler: readonly KartUrunu[] }) {
+export function UrunListesi({
+  urunler,
+  baslikEtiketi,
+}: {
+  urunler: readonly KartUrunu[];
+  /** Liste sayfanın bir bölümüyse "h3"; ilk kart da öncelikli yüklenmez. */
+  baslikEtiketi?: "h3";
+}) {
   return (
     <ul className={IZGARA}>
       {urunler.map((urun, sira) => (
         <li key={urun.id} className="min-w-0">
-          <UrunKarti urun={urun} oncelikli={sira === 0} />
+          <UrunKarti urun={urun} oncelikli={sira === 0 && !baslikEtiketi} baslikEtiketi={baslikEtiketi} />
         </li>
       ))}
     </ul>

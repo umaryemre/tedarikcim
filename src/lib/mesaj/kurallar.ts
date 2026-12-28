@@ -3,6 +3,9 @@ import type { ListedekiMesaj } from "./liste";
 /** Tek mesajın üst sınırı; veritabanındaki kısıtla aynıdır. */
 export const EN_COK_MESAJ = 2000;
 
+/** Doğrudan sohbette karşı taraf yanıtlayana kadar yazılabilecek mesaj; veritabanıyla aynıdır. */
+export const EN_COK_YANITSIZ = 5;
+
 /** Aynı anda yazılan mesajlarda sıra kimlikle belirlenir; veritabanıyla aynı düzen. */
 function sirala(a: ListedekiMesaj, b: ListedekiMesaj): number {
   return Date.parse(a.olusturulma) - Date.parse(b.olusturulma) || (a.id < b.id ? -1 : 1);

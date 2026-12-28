@@ -9,29 +9,39 @@ import { Yukleniyor } from "@/components/ortak/yukleniyor";
 import { Button } from "@/components/ui/button";
 import { aiDurumuOku } from "@/lib/ai/kullanim";
 import { gunYaz } from "@/lib/bicim";
+import { firmaTalepTurleri } from "@/lib/firma/sorgular";
 import { acilabilirTurler } from "@/lib/gonderi/kurallar";
 import { kategorileriOku } from "@/lib/gonderi/sorgular";
 import { firmaOku } from "@/lib/profil/sorgular";
+import { katalogFirmasiOku } from "@/lib/stok/sorgular";
 import { oturumIste } from "@/lib/yetki/oturum";
 
 export const metadata: Metadata = { title: "İlan aç" };
 
-export default function YeniGonderiSayfasi() {
+type Ozellikler = PageProps<"/gonderi/yeni">;
+
+export default function YeniGonderiSayfasi({ searchParams }: Ozellikler) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="İlan aç">
         Yayınlanan ilan akışta görünür. Dilediğinizde düzenleyebilir ya da kapatabilirsiniz.
       </SayfaBasligi>
       <Suspense fallback={<Yukleniyor satir={5} />}>
-        <Icerik />
+        <Icerik searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Icerik() {
-  const oturum = await oturumIste("/gonderi/yeni");
-  const turler = acilabilirTurler(oturum.roller);
+async function Icerik({ searchParams }: Pick<Ozellikler, "searchParams">) {
+  const hedef = await katalogFirmasiOku((await searchParams).firma);
+  const oturum = await oturumIste(hedef ? `/gonderi/yeni?firma=${hedef.id}` : "/gonderi/yeni");
+  const acilabilir = acilabilirTurler(oturum.roller);
+  // Teklif istenecek firma seçildiyse yalnızca onun teklif verebileceği türler sunulur.
+  const firmaTurleri = hedef ? await firmaTalepTurleri(hedef.id) : [];
+  const ortak = acilabilir.filter((tur) => firmaTurleri.includes(tur));
+  const istenen = ortak.length > 0 ? hedef : null;
+  const turler = istenen ? ortak : acilabilir;
   if (turler.length === 0) {
     return (
       <BosDurum
@@ -54,6 +64,13 @@ async function Icerik() {
   ]);
   return (
     <>
+      {istenen && (
+        <p className="rounded-lg border border-primary bg-primary-zemin p-4">
+          <strong className="font-semibold wrap-anywhere">{istenen.ad}</strong> firmasından teklif
+          isteyeceksiniz. Talep yayınlanınca firmaya bildirim gider. Talebi akışta gören başka
+          firmalar da teklif verebilir.
+        </p>
+      )}
       {!firma && (
         <p className="rounded-lg border bg-muted p-4">
           İlanınızda firma adınız görünmeyecek.{" "}
@@ -71,6 +88,7 @@ async function Icerik() {
         turler={turler}
         sehir={firma?.sehir}
         ai={ai}
+        firmaId={istenen?.id}
       />
     </>
   );

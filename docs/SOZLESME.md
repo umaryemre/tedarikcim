@@ -76,6 +76,7 @@ Bir hesap birden fazla rol taşıyabilir. `yonetici` rolü arayüzden alınamaz.
 | `kapora_kayitlari` | Gönderim kaydı, dekont, onay | 2 |
 | `sohbetler`, `mesajlar` | Teklif başına tek sohbet (kabulde anlaşmaya bağlanır), başlık ve taraf adlarının kopyası, son mesaj zamanı; mesajlar | 2, 8 |
 | `bildirimler` | Uygulama içi bildirim: tür, ilgili kaydın adı, ayrıntı, bağlantı, okundu | 2, 8 |
+| `teklif_istekleri` | Talep sahibinin firma sayfasından istediği teklif: talep, firma (çift başına tek satır) | Firmaya ulaşma |
 | `puanlar` | Karşılıklı değerlendirme: ölçütler, ortalaması, yorum, açılıp açılmadığı | 2, 9 |
 | `itirazlar` | Neden, açıklama, yanıt, ekler, karar sonucu ve gerekçesi | 2, 9 |
 | `ilan_sikayetleri` | İlan şikâyeti: neden, açıklama, durum, karar gerekçesi | 10 |
@@ -136,6 +137,7 @@ Geçişler `supabase/migrations/` altındadır; Türkçe etiketler `src/lib/etik
 | `stok_urunleri`, `fiyat_kademeleri` | Aktif olanlar herkese; sahibi hepsini | Toptancı (sahibi) |
 | `teklifler` | Veren, ilan sahibi, yönetici | Üretim talebine üretici, toptan alıma toptancı verir; bekleyeni düzenler ya da geri çeker. Kararı ilan sahibi işlevle verir |
 | `anlasmalar`, `anlasma_olaylari`, `sohbetler`, `bildirimler` | Taraflar (bildirimde sahibi); anlaşma ve olayları yönetici de | **Yalnızca sunucu** (anlaşmada Faz 7 işlevleri); bildirimde sahibi `okundu` işaretler |
+| `teklif_istekleri` | Talebin sahibi ve firmanın sahibi | **Yalnızca** `teklif_iste()` |
 | `kapora_kayitlari`, `mesajlar`, `itirazlar` | Taraflar; kapora ve itirazı yönetici de. Mesajı yönetici yalnızca itiraz işleviyle okur (Faz 9) | Alıcı kayıt girer; taraf mesaj yazar; taraf itiraz açar, karşı taraf yanıtlar, yönetici karar verir |
 | `profiller`, `kullanici_rolleri`, `dogrulama_basvurulari` | Sahibi, yönetici | Sahibi (yalnızca ad, telefon; `yonetici` dışı rol); başvuruyu yönetici karara bağlar |
 | `ilan_sikayetleri` | Şikâyet eden, yönetici | Oturumlu kullanıcı, gördüğü ve kendisinin olmayan yayındaki ilanı şikâyet eder; kararı yönetici işlevle verir |
@@ -215,6 +217,8 @@ Kurallar:
 - Canlı veri `postgres_changes` ile gelir; yayında yalnızca `mesajlar` ve `bildirimler` vardır ve her satır dinleyenin RLS kuralından geçer. Sohbet kanalı yalnızca sohbet sayfası açıkken, bildirim kanalı oturum açıkken dinlenir. **Bu iki tablonun okuma kuralı değişirse canlı yayın da değişir.**
 - Bildirimi doğuran kayıtla aynı işlemde tetikleyici yazar: `yeni_teklif`, `teklif_ret`, `teklif_kabul`, `yeni_mesaj` ve anlaşma durumunun adı (`kapora_ulasmadi`, `numune_duzeltme` ayrı). Ekran metni `bildirimMetni(tur)` ile gelir. `anlasma_olaylari` satırı, onu yapmayan tarafa kendiliğinden bildirilir; yapan taraf değilse ikisine de.
 - Okunmamış mesajlar için sohbet başına tek bildirim tutulur. Sohbet açılınca mesajlar ve bildirimi okundu olur.
+- **Firmaya ulaşma:** `firma_talep_turleri(p_firma_id)` firmanın teklif verebileceği türleri döndürür; boşsa firmaya ulaşılamaz (askıda, üretici/toptancı değil, kendi firması). `teklif_iste(p_gonderi_id, p_firma_id)` isteği yazar, firmaya `teklif_istegi` bildirimi gider (`42501`, `TI001` talep kapalı ya da tür uymuyor, `TI002` firma talebi göremez; günde 30 istek).
+- Doğrudan sohbet teklife bağlı değildir: `sohbetler.firma_id` doludur, `firma_sohbeti_ac(p_firma_id)` açar ya da var olanı döndürür. Anlaşmaya bağlanmaz, numaralar hep gizlenir. Karşı taraf yanıtlayana kadar en fazla 5 mesaj (`MS001`), günde en fazla 20 yeni firma.
 
 ## Puan ve itiraz (Faz 9)
 
@@ -331,6 +335,7 @@ Puan:
 | `/anlasmalar`, `/anlasmalar/[id]` | Siparişler ve adım çubuğu | Taraflar | 7 |
 | `/mesajlar`, `/bildirimler` | Yazışma ve bildirimler | Oturumlu | 8 |
 | `/firma/[id]` | Firma profili, puanlar | Herkes | 9 |
+| `/firma/[id]/teklif-iste` | Açık talep için firmadan teklif isteme; talep yoksa `/gonderi/yeni?firma=` | Alıcı | Firmaya ulaşma |
 | `/yonetim` | Bekleyen işlerin özeti | Yönetici | 10 |
 | `/yonetim/dogrulamalar`, `/yonetim/dogrulamalar/[id]` | Başvuru listesi; levha ve karar | Yönetici | 3, 10 |
 | `/yonetim/itirazlar`, `/yonetim/itirazlar/[id]` | İtiraz listesi; dosyası ve kararı | Yönetici | 9 |

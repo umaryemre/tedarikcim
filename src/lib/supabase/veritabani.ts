@@ -551,14 +551,14 @@ isOneToOne: false
                   ]
                 },"sohbetler": {
                   Row: {
-                    "alici_ad": string,"alici_id": string,"anlasma_id": string | null,"baslik": string,"id": string,"olusturulma": string,"parca_ad": string | null,"saglayici_ad": string,"saglayici_id": string,"son_mesaj_zamani": string | null,"teklif_id": string | null
+                    "alici_ad": string,"alici_id": string,"anlasma_id": string | null,"baslik": string,"firma_id": string | null,"id": string,"olusturulma": string,"parca_ad": string | null,"saglayici_ad": string,"saglayici_id": string,"son_mesaj_zamani": string | null,"teklif_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alici_ad"?: string,"alici_id": string,"anlasma_id"?: string | null,"baslik"?: string,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id": string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
+                    "alici_ad"?: string,"alici_id": string,"anlasma_id"?: string | null,"baslik"?: string,"firma_id"?: string | null,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id": string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
                   }
                   Update: {
-                    "alici_ad"?: string,"alici_id"?: string,"anlasma_id"?: string | null,"baslik"?: string,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id"?: string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
+                    "alici_ad"?: string,"alici_id"?: string,"anlasma_id"?: string | null,"baslik"?: string,"firma_id"?: string | null,"id"?: string,"olusturulma"?: string,"parca_ad"?: string | null,"saglayici_ad"?: string,"saglayici_id"?: string,"son_mesaj_zamani"?: string | null,"teklif_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -572,6 +572,12 @@ isOneToOne: false
       columns: ["anlasma_id"]
 isOneToOne: false
       referencedRelation: "anlasmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sohbetler_firma_id_fkey"
+      columns: ["firma_id"]
+isOneToOne: false
+      referencedRelation: "firmalar"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "sohbetler_saglayici_id_fkey"
@@ -630,6 +636,32 @@ isOneToOne: false
       columns: ["sahip_id"]
 isOneToOne: false
       referencedRelation: "profiller"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teklif_istekleri": {
+                  Row: {
+                    "firma_id": string,"gonderi_id": string,"id": string,"olusturulma": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "firma_id": string,"gonderi_id": string,"id"?: string,"olusturulma"?: string
+                  }
+                  Update: {
+                    "firma_id"?: string,"gonderi_id"?: string,"id"?: string,"olusturulma"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teklif_istekleri_firma_id_fkey"
+      columns: ["firma_id"]
+isOneToOne: false
+      referencedRelation: "firmalar"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teklif_istekleri_gonderi_id_fkey"
+      columns: ["gonderi_id"]
+isOneToOne: false
+      referencedRelation: "gonderiler"
       referencedColumns: ["id"]
     }
                   ]
@@ -779,6 +811,12 @@ isOneToOne: false
               "metin": string,"tur": string
             }[]
                            },
+"firma_sohbeti_ac":
+{ Args: { "p_firma_id": string }; Returns: string
+                           },
+"firma_talep_turleri":
+{ Args: { "p_firma_id": string }; Returns: (Database["public"]['Enums']["gonderi_turu"])[]
+                           },
 "gecerli_teklif_var":
 { Args: { "p_gonderi_id": string,"p_parca_id": string }; Returns: boolean
                            },
@@ -921,6 +959,9 @@ isOneToOne: false
 { Args: { "p_gonderi_id": string,"p_sinir"?: number }; Returns: {
               "benzerlik": number,"eslesen": string,"firma_id": string,"hazir": boolean,"kaynak": string,"metin_orani": number,"parca_id": string,"puan": number,"stok_urunu_id": string
             }[]
+                           },
+"teklif_iste":
+{ Args: { "p_firma_id": string,"p_gonderi_id": string }; Returns: undefined
                            },
 "teklif_kabul":
 { Args: { "p_surum": string,"p_teklif_id": string }; Returns: string

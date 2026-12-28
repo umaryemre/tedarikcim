@@ -10,10 +10,10 @@ import { EN_COK_MESAJ } from "@/lib/mesaj/kurallar";
 
 /** Sayfanın altına yapışır; telefonda klavye açılınca klavyenin üstünde kalır. */
 export function YazmaAlani({
-  numaraGizli,
+  gizlemeNotu,
   gonder,
 }: {
-  numaraGizli: boolean;
+  gizlemeNotu?: string;
   gonder: (icerik: string) => void;
 }) {
   const id = useId();
@@ -57,7 +57,7 @@ export function YazmaAlani({
           rows={1}
           placeholder="Mesaj yazın"
           enterKeyHint="enter"
-          aria-describedby={dolu || numaraGizli ? `${id}-not` : undefined}
+          aria-describedby={dolu || gizlemeNotu ? `${id}-not` : undefined}
           className="max-h-32 min-h-11 resize-none"
         />
         <Button type="submit" disabled={bos}>
@@ -65,11 +65,11 @@ export function YazmaAlani({
           Gönder
         </Button>
       </div>
-      {(dolu || numaraGizli) && (
+      {(dolu || gizlemeNotu) && (
         <p id={`${id}-not`} role={dolu ? "status" : undefined} className="text-sm text-muted-foreground">
           {dolu
             ? `Mesaj en fazla ${EN_COK_MESAJ} karakter olabilir.`
-            : "Anlaşma yapılana kadar telefon ve IBAN gizlenir."}
+            : gizlemeNotu}
         </p>
       )}
     </form>

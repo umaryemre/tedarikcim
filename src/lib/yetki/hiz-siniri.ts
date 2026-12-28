@@ -29,6 +29,8 @@ const SINIRLAR = {
   // Veritabanı da dakikada 30 mesajla sınırlar.
   mesaj: { kisi: { sinir: 30, saniye: DAKIKA }, ip: { sinir: 150, saniye: DAKIKA } },
   sohbet: { kisi: { sinir: 60, saniye: 60 * DAKIKA }, ip: { sinir: 300, saniye: 60 * DAKIKA } },
+  // Veritabanı da günde 30 istekle sınırlar.
+  teklif_iste: { kisi: { sinir: 30, saniye: 60 * DAKIKA }, ip: { sinir: 150, saniye: 60 * DAKIKA } },
   // Veritabanı da saatte 10 şikâyetle sınırlar.
   sikayet: { kisi: { sinir: 10, saniye: 60 * DAKIKA }, ip: { sinir: 50, saniye: 60 * DAKIKA } },
   // Ayrıca kullanıcı başına günlük kota vardır (src/lib/ai/kullanim.ts).
