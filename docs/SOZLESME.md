@@ -270,7 +270,7 @@ Puan:
 - `firma_ara(p_metin, p_vektor, …)` herkese açık firma bilgisinde arar; `talep_onerileri(p_gonderi_id)` yalnızca ilan sahibine, `uygun_talepler()` yalnızca oturumdaki üretici ya da toptancıya satır döner.
 - Bu işlevler `security definer`dır ve görünürlüğü `kayit_onerilebilir()` içinde yineler. **`gonderiler` ya da `stok_urunleri` okuma kuralı değişirse o da değişir.** Kartların bilgisi ayrıca RLS altında okunur.
 - Puan = benzerlik + 0,15 × geçen sözcük oranı. Eşiğin altındaki ve en iyi puanın 0,65 katına ulaşamayan eşleşme gösterilmez; sonuç yoksa ekranda açıkça yazar.
-- Servis kapalıysa (`VENICE_API_KEY` yok ya da `AI_VEKTOR=kapali`), 4 saniyede yanıt vermezse ya da `firma_ara` hız sınırı aşılırsa arama yalnızca sözcüklerle sürer ve ekranda söylenir. Kapalıyken “biraz sonra deneyin” denmez (`benzerlikAcik()`).
+- Servis kapalıysa (`VENICE_API_KEY` yok ya da `AI_VEKTOR=kapali`), 10 saniyede yanıt vermezse ya da `firma_ara` hız sınırı aşılırsa arama yalnızca sözcüklerle sürer ve ekranda söylenir. Kapalıyken “biraz sonra deneyin” denmez (`benzerlikAcik()`). Aranan metnin vektörü 30 gün saklanır (`unstable_cache`); geciken hesap arkada biter, aynı arama yinelenince hazırdır.
 - Önerinin nedeni `oneri-nedeni.ts` ile, eşleşen metin aynen aktarılarak yazılır; dil modeli kullanılmaz. Her öneri kartı `OneriRozeti` ve `OneriNedeni` taşır.
 
 ## Denetim (Faz 13)

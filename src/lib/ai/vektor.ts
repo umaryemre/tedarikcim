@@ -1,10 +1,21 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { after } from "next/server";
 import { yonetimIstemcisi } from "@/lib/supabase/yonetim";
-import { bekleyenleriIsle, veniceVektorlestirici, vektorYaz, type Vektorlestir } from "./vektor-modeli";
+import { kisiselVeriyiGizle } from "./metin";
+import {
+  bekleyenleriIsle,
+  VEKTOR_BOYUTU,
+  VEKTOR_MODELI,
+  veniceVektorlestirici,
+  vektorYaz,
+  type Vektorlestir,
+} from "./vektor-modeli";
 
-/** Arama bu süreden uzun bekletilmez. */
-const ARAMA_SURESI = 4_000;
+/** Arama bu süreden uzun bekletilmez. Venice yoğunken yanıtı 5-6 saniye sürebiliyor. */
+const ARAMA_SURESI = 10_000;
+/** Aynı metnin vektörü değişmez; bu süre boyunca yeniden sorulmaz (saniye). */
+const SAKLAMA_SURESI = 30 * 24 * 60 * 60;
 const TAMAMLAMA_SURESI = 40_000;
 /** Hata veren servis bekleyen kayıtlar için her istekte yeniden denenmez. */
 const YENIDEN_DENEME = 60_000;
@@ -39,17 +50,28 @@ export async function enCok<T>(sure: number, is: Promise<T>): Promise<T | null> 
 }
 
 /**
+ * Aranan metnin vektörü saklanır; hata saklanmaz. Kalıcı olması için "use cache" değil
+ * `unstable_cache` kullanılır: ilki sunucusuz ortamda örneğin belleğinde kalır.
+ */
+const saklananVektor = unstable_cache(
+  async (metin: string) => vektorYaz((await vektorlestirici()([metin], "aranan"))[0]),
+  ["arama-vektoru", VEKTOR_MODELI, String(VEKTOR_BOYUTU)],
+  { revalidate: SAKLAMA_SURESI },
+);
+
+/**
  * Arama metninin vektörü. Servis kapalıysa, hata verirse ya da gecikirse null
- * döner; arama o zaman yalnızca sözcüklerle sürer.
+ * döner; arama o zaman yalnızca sözcüklerle sürer. Geciken hesap arkada bitirilip
+ * saklanır; aynı arama yinelenince hazırdır.
  */
 export async function aramaVektoru(metin: string): Promise<string | null> {
   if (!benzerlikAcik()) return null;
-  const hesap = vektorlestirici()([metin], "aranan")
-    .then(([vektor]) => vektorYaz(vektor))
-    .catch((hata: unknown) => {
-      gunlugeYaz("arama", hata);
-      return null;
-    });
+  // Kişisel veri saklama anahtarına da girmez.
+  const hesap = saklananVektor(kisiselVeriyiGizle(metin)).catch((hata: unknown) => {
+    gunlugeYaz("arama", hata);
+    return null;
+  });
+  after(() => hesap);
   return enCok(ARAMA_SURESI, hesap);
 }
 
