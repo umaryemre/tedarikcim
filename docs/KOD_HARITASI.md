@@ -25,7 +25,7 @@ Depoda **bugün bulunan** dosyaların kısa haritası. Her faz sonunda güncelle
 | `src/proxy.ts` | www ve http isteğini tek adrese yönlendirir; oturum çerezini yeniler, oturumsuzu girişe gönderir (sunucu işlemi isteğini yönlendirmez); `proxy.test.ts` |
 | `src/app/(kimlik)/` | `giris`, `kayit`, `parola-sifirla`, `parola-sifirla/yeni`, `onay` |
 | `src/app/(uygulama)/profil/` | Kişisel bilgiler, hesap türü, firma |
-| `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar |
+| `src/app/(uygulama)/dogrulama/` | Başvuru ve durumu; `levha/[id]/route.ts` imzalı bağlantıyla dosyayı açar; örnek veride `public/ornek-vergi-levhasi.pdf` |
 | `src/app/(uygulama)/akis/` | Akış, arama ve filtre; "İlanlarım" (`?liste=benim`), "Size uygun" (`?liste=uygun`), imleçli sayfalama, hata ekranı |
 | `src/app/(uygulama)/uretici-bul/` | "Bunu üreten ya da benzerini satan var mı?" araması (`?ara=`), hata ekranı |
 | `src/app/(uygulama)/gonderi/` | `yeni` ilan açma, `[id]` ayrıntı, `[id]/duzenle`; yetkisize "İlan bulunamadı" |
