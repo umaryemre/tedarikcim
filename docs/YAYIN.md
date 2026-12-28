@@ -59,12 +59,12 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
    ```bash
    npx supabase login
    npx supabase link --project-ref <proje-kimliği>
-   npx supabase db push --dry-run   # yüklenecek 18 geçişin listesi
-   npx supabase db push             # yalnızca supabase/migrations/, dosya adı sırasıyla
+   npx supabase db push --dry-run --remote   # yüklenecek 18 geçişin listesi
+   npx supabase db push --remote             # yalnızca supabase/migrations/, dosya adı sırasıyla
    ```
 3. Database → Extensions: `pg_cron` ve `vector` açık olmalıdır (geçişler açar; hata verirse panelden açıp `db push`'u yineleyin).
 4. Authentication → URL Configuration: **Site URL** `https://<alan-adı>`, **Redirect URLs** `https://<alan-adı>/**`. Kayıt onayı ve parola sıfırlama e-postalarındaki bağlantılar bu adrese gider; `localhost` kalırsa e-postadaki bağlantı çalışmaz.
-5. Authentication → Emails: "Confirm email" açık; şablonlara `supabase/sablonlar/` içindeki iki dosyanın içeriğini ve `supabase/config.jsonc` içindeki konu satırlarını girin. Gerçek e-posta için SMTP sağlayıcısı tanımlayın (Authentication → SMTP Settings); Supabase'in yerleşik gönderimi saatte birkaç e-postayla sınırlıdır.
+5. Authentication → Emails: "Confirm email" açık; şablonlara `supabase/sablonlar/` içindeki iki dosyanın içeriğini ve `supabase/config.jsonc` içindeki konu satırlarını girin. Gerçek e-posta için SMTP sağlayıcısı tanımlayın (Authentication → SMTP Settings); Supabase'in yerleşik gönderimi **yalnızca proje ekibinin adreslerine** gider, saatte 2 iletiyle sınırlıdır ve SMTP olmadan şablonlar değiştirilemez: SMTP yokken dışarıdan kayıt olan kişi hesabını onaylayamaz, deneme için örnek hesaplar kullanılır.
 6. Authentication → Policies: parola en az 8 karakter (yerelle aynı); "Leaked password protection" açılabilir.
    **Rate Limits (Faz 13, G11):** bütün girişler Supabase Auth'a Vercel sunucusunun adresinden gider; Auth'un IP başına sınırı herkes için ortak dolabilir. Authentication → Rate Limits'te giriş ve kayıt sınırlarını ölçülü yükseltin (ör. 5 dakikada 30 → 150). Kişi ve istemci IP'si başına asıl sınırı uygulama kendisi tutar (`src/lib/yetki/hiz-siniri.ts`). Supabase istemci adresini iletmeyi destekliyorsa belgesinden doğrulayıp açın.
 7. **Yönetici hesabı** (deneme yöneticisi canlıda yoktur): gerçek bir e-postayla sitede kayıt olun, **en az 16 karakterlik, parola yöneticisinde üretilmiş** bir parola kullanın, e-postayı onaylayın. Sonra SQL Editor'de:
@@ -80,7 +80,7 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
 1. GitHub deposunu Vercel'e bağlayın (Add New → Project → `umaryemre/tedarikcim`); "Framework Preset: Next.js", Node sürümü `.nvmrc` ile aynı (24).
 2. Settings → Git: **Production Branch** `main`. `main`'e her birleştirme otomatik yayına çıkar; birleştirme isteklerinin önizlemesi açık kalabilir (1. bölümdeki önizleme kuralıyla).
 3. Settings → Functions → **Function Region**: depodaki `vercel.json` bunu `fra1` olarak verir; panelde aynı göründüğünü doğrulayın.
-4. Settings → Environment Variables → **Production**: 1. bölümdeki canlı değerler; `NEXT_PUBLIC_ORNEK_VERI=1`, `AI_VEKTOR=kapali`.
+4. Settings → Environment Variables → **Production**: 1. bölümdeki canlı değerler; `NEXT_PUBLIC_` ile başlayanlar **Config**, anahtarlar **Secret** türünde (Vercel tersini kabul etmez); `NEXT_PUBLIC_ORNEK_VERI=1`, `AI_VEKTOR=kapali`.
 5. Settings → Domains: alan adını ekleyin; Vercel'in verdiği DNS kayıtlarını (çıplak alan için `A`, `www` için `CNAME`) alan adı sağlayıcısına girin. **İki adresi de** ekleyin ve birini (ör. `www`) diğerine "Redirect" (308) olarak ayarlayın. SSL sertifikasını Vercel kendisi alır; Domains sayfasında "Valid Configuration" görünene kadar bekleyin (DNS'e bağlı olarak birkaç dakika–birkaç saat).
 6. `NEXT_PUBLIC_SITE_URL` seçilen tek adresle aynı olmalıdır; değiştirdiyseniz yeniden dağıtın. Uygulama da `www`/çıplak ikizinden ve `http`'den gelen isteği bu adrese 308 ile yönlendirir (`src/lib/yetki/kanonik.ts`); Vercel ayarı unutulsa bile tek adres korunur.
 7. İlk dağıtımın Logs ekranında ortam denetiminin `✗` satırı yazmadığını görün.
@@ -90,10 +90,11 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
 Canlıda tanıtım için örnek firma, talep ve teklif yüklenir. Yerel `seed.sql`'den üç farkla üretilir: **deneme yöneticisi yoktur**, **parola dosyada yazmaz** (çalıştırırken verilir; en az 12 karakter, yerel deneme parolası reddedilir) ve **bütün firma adları "(Örnek)" ile biter**. Hesaplar `…@ornek.tedarikcim.test` adresindedir; bu adrese e-posta gitmez, hesaplar onaylı açılır.
 
 ```bash
-npm run canli:ornek-veri       # .canli/ornek-veri.sql (depoya girmez)
-# Bağlantı adresi: Supabase → Connect → "Session pooler" (parolası 3.1/1'deki)
-psql "$CANLI_VERITABANI" -v ON_ERROR_STOP=1 -v ornek_parola="$ORNEK_PAROLA" -f .canli/ornek-veri.sql
+npx supabase login && npx supabase link --project-ref <proje-kimliği>   # 3.1'de yapıldıysa gerekmez
+npm run canli:ornek-yukle      # parolayı ekranda göstermeden sorar, canlıya yükler
 ```
+
+Önce yerelde denemek için `npm run canli:ornek-yukle -- --yerel` (sonra `npm run db:sifirla`). `npm run canli:ornek-veri` yalnızca psql ile kullanılacak dosyayı yazar.
 
 - Dosya Supabase SQL Editor'de **çalışmaz** (psql değişkeni ister); yanlışlıkla çalıştırılırsa ilk satırda hata verip durur.
 - Tekrar çalıştırılabilir: yalnızca örnek alan adındaki hesapları ve onlara bağlı kayıtları silip yeniden kurar; gerçek hesaplara dokunmaz.

@@ -24,6 +24,7 @@
     "test:canli": "playwright test -c playwright.canli.config.ts",
     "canli:duman": "node scripts/canli-duman.mjs",
     "canli:ornek-veri": "node scripts/canli-ornek-veri.mjs",
+    "canli:ornek-yukle": "bash scripts/canli-ornek-yukle.sh",
     "belge:baglanti": "node scripts/baglanti-denetle.mjs"
   },
   "dependencies": {
