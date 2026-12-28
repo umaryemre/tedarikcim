@@ -59,7 +59,7 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
    ```bash
    npx supabase login
    npx supabase link --project-ref <proje-kimliği>
-   npx supabase db push --dry-run --remote   # yüklenecek 18 geçişin listesi
+   npx supabase db push --dry-run --remote   # yüklenecek 19 geçişin listesi
    npx supabase db push --remote             # yalnızca supabase/migrations/, dosya adı sırasıyla
    ```
 3. Database → Extensions: `pg_cron` ve `vector` açık olmalıdır (geçişler açar; hata verirse panelden açıp `db push`'u yineleyin).
@@ -73,7 +73,7 @@ npm run test:e2e                 # temel akışlar üretim derlemesinde
    select id, 'yonetici' from auth.users where email = '<yönetici e-postası>';
    ```
    (Faz 16'da yerelde prova edildi.)
-8. `scripts/canli-denetim.sql` dosyasının içeriğini SQL Editor'de çalıştırın: 11 satırın hepsi `tamam` olmalıdır (RLS, askı engeli, 18 geçiş, eklentiler, `pg_cron` işi, deneme yöneticisi yok, gerçek yönetici var, yerel parola yok, örnek firmalar işaretli, özel depolar).
+8. `scripts/canli-denetim.sql` dosyasının içeriğini SQL Editor'de çalıştırın: 11 satırın hepsi `tamam` olmalıdır (RLS, askı engeli, 19 geçiş, eklentiler, `pg_cron` işi, deneme yöneticisi yok, gerçek yönetici var, yerel parola yok, örnek firmalar işaretli, özel depolar).
 
 ### 3.2 Vercel (kullanıcı yapar)
 
@@ -119,6 +119,8 @@ Anahtar yoksa yapay zekâ önerisi "şu anda kapalı" görünür, ilan elle aç�
 1. venice.ai/settings/api: yalnızca bu proje için **Inference Only** türünde bir anahtar üretin (adı ör. `tedarikcim-canli`). Hesapta bakiye olmalıdır.
 2. Anahtarı oluştururken **harcama sınırı** verin (ör. ayda 10 USD). USD harcamasını tamamen kapatmayın; sınır sıfır olur ve istekler 402 döner. Uygulama ayrıca kullanıcı başına günde 20 öneriyle sınırlar (`AI_GUNLUK_KOTA`).
 3. Vercel'de `VENICE_API_KEY` (Production) ve isteğe bağlı model kimlikleri (`AI_TALEP_MODELI`, `AI_PARCA_MODELI`; ör. `claude-sonnet-5-5`); yeniden dağıtın.
+
+**Benzerlik araması aynı anahtarla çalışır.** Geçiş `20261228000019` uygulanmış, Vercel'de `AI_VEKTOR` silinmiş (ya da boş) olmalıdır. Vektörler ilk aramalarda kendiliğinden hesaplanır; "Üretici bul"da birkaç arama yeter.
 
 ## 4. Canlıya geçiş denetim listesi
 

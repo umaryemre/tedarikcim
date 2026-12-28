@@ -8,10 +8,6 @@ on:
 permissions:
   contents: read
 
-env:
-  # onnxruntime-node kurulurken ekran kartı dosyalarını indirmesin; model işlemcide çalışır.
-  ONNXRUNTIME_NODE_INSTALL: skip
-
 concurrency:
   group: denetim-${{ github.ref }}
   cancel-in-progress: true
