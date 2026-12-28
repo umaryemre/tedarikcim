@@ -255,7 +255,8 @@ Puan:
 - **Metinden çıkarılan değer, metne dayandığı denetlenmeden kullanıcıya gösterilmez** (`metindeGeciyor`, `alintiVar`); dayanmıyorsa boş bırakılır.
 - Yapay zekâ veritabanına öneri yazmaz. Öneri forma aktarılır, kayıt kullanıcının "İlanı yayınla" demesiyle `gonderi_ac()` üzerinden yapılır. Parçanın malzemesi ve üretim yöntemi `gonderi_parcalari.aciklama` içinde `Malzeme:` ve `Üretim yöntemi:` satırlarıdır.
 - Günlük hak `AI_GUNLUK_KOTA` (varsayılan 20), Türkiye saatiyle gece yarısı yenilenir. İptal ve token harcayan hata sayılır; servise hiç ulaşamayan istek sayılmaz.
-- `ANTHROPIC_API_KEY` yoksa özellik kapalı görünür, form elle çalışır. `AI_SAGLAYICI=sahte` internete çıkmayan deneme sağlayıcısını açar; yayında yok sayılır.
+- Sağlayıcı Venice API'dir (`api.venice.ai/api/v1`, OpenAI uyumlu). Yarıda kesilen akışta token sayısı gelmez; kabaca hesaplanıp yazılır.
+- `VENICE_API_KEY` yoksa özellik kapalı görünür, form elle çalışır. `AI_SAGLAYICI=sahte` internete çıkmayan deneme sağlayıcısını açar; yayında yok sayılır.
 
 ## Benzerlik araması ve eşleştirme (Faz 12)
 

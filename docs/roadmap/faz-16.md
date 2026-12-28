@@ -60,7 +60,7 @@ Gerçek ödeme altyapısı, mobil uygulama mağazaları, reklam ve pazarlama, s�
 **Güvenlik**
 - [ ] Canlı anahtarlar yalnızca Vercel ve Supabase panellerinde tutulur; yerelde kullanılmaz
 - [ ] Yönetici hesabı güçlü parolayla açılır; deneme yöneticisi canlıda bulunmaz
-- [ ] Claude API'de aylık harcama sınırı tanımlanır
+- [ ] Venice API anahtarında aylık harcama sınırı tanımlanır
 
 **Performans ve hız**
 - [ ] Sunucu işlevleri ile veritabanı aynı bölgede çalışır

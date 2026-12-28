@@ -18,7 +18,7 @@ Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri Proje Künyesi ve Teslim 
 |---|---|
 | **Projenin Adı** | Tedarikçim |
 | **Projenin Konusu ve Amacı** | Alıcıları üretici ve toptancılarla buluşturan, talep açma, teklif karşılaştırma ve sipariş takibi sağlayan yapay zekâ destekli B2B web platformu. |
-| **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Claude API |
+| **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Venice API |
 | **Canlı Sunucu (Demo) URL** | [yayında eklenecek] |
 | **GitHub Kaynak Kod Linki** | https://github.com/umaryemre/tedarikcim |
 | **Öğrencinin Adı Soyadı** | Yunus Emre Umar |
@@ -66,7 +66,7 @@ npm run db:tipler    # Veritabanı türlerini src/lib/supabase/veritabani.ts iç
 
 İlk başlatma birkaç GB imaj indirir ve bağlantı hızına göre uzun sürebilir. API `http://127.0.0.1:54321`, yerel e-posta kutusu `http://127.0.0.1:54324` adresindedir.
 
-Uygulama çalışırken üç ortam değişkeni ister; adları `.env.example` dosyasındadır, değerler `.env.local` dosyasına yazılır ve depoya girmez. Derleme (`npm run build`) değişken gerektirmez. Yapay zekâ önerisi için isteğe bağlı `ANTHROPIC_API_KEY` eklenir; yoksa özellik kapalı görünür ve ilan elle açılır. Uygulama açılırken eksik ya da yanlış değişkeni adıyla günlüğe yazar. Canlıya alma adımları, canlı ve yerel değerlerin ayrımı ve geri dönüş yolu [docs/YAYIN.md](docs/YAYIN.md) dosyasındadır.
+Uygulama çalışırken üç ortam değişkeni ister; adları `.env.example` dosyasındadır, değerler `.env.local` dosyasına yazılır ve depoya girmez. Derleme (`npm run build`) değişken gerektirmez. Yapay zekâ önerisi için isteğe bağlı `VENICE_API_KEY` eklenir; yoksa özellik kapalı görünür ve ilan elle açılır. Uygulama açılırken eksik ya da yanlış değişkeni adıyla günlüğe yazar. Canlıya alma adımları, canlı ve yerel değerlerin ayrımı ve geri dönüş yolu [docs/YAYIN.md](docs/YAYIN.md) dosyasındadır.
 
 Kayıt ve parola e-postaları yerelde dışarı gitmez, `http://127.0.0.1:54324` adresinde okunur. Dört rolün deneme hesapları ve ortak parolaları `supabase/seed.sql` başında yazılıdır. `supabase/config.jsonc` değişince `npm run db:durdur` ve `npm run db:baslat` çalıştırılır.
 

@@ -28,7 +28,7 @@ Sürümler `package-lock.json` ile sabitlenmiş, yani gerçekte kurulan sürüml
 | `@supabase/supabase-js` | 2.120.0 | Veritabanı, kimlik ve dosya için tek istemci; yetki testleri ve uygulama kullanır |
 | `@supabase/ssr` | 0.12.7 | Oturumun Next.js sunucusunda çerezle okunması ve yenilenmesi |
 | `zod` | 4.6.7 | Her form ve sunucu işleminde aynı şemayla girdi kontrolü |
-| `@anthropic-ai/sdk` | 1.23.0 | Claude API'nin resmî istemcisi: akış, yeniden deneme, hata türleri ve şemalı çıktı; yalnızca sunucuda |
+| `openai` | 7.82.1 | Venice API'nin önerdiği OpenAI uyumlu istemci (adresi Venice'e çevrilir): akış, yeniden deneme, hata türleri; yalnızca sunucuda |
 | `@huggingface/transformers` | 4.3.2 | Vektör modelini anahtar ve dış servis olmadan sunucuda çalıştırır; `onnxruntime-node` ile gelir |
 | `server-only` | 0.0.1 | Yönetim anahtarı kullanan dosya istemci koduna girerse derlemeyi durdurur |
 | `supabase` (komut satırı) | 3.6.0 | Yerel veritabanı, geçişler ve tür üretimi |
@@ -52,7 +52,7 @@ Planlanan paketlerin hepsi kuruldu (son olarak Playwright, Faz 14).
 | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Veritabanı, kimlik, dosya, anlık mesaj, vektör araması | Faz 1–2 | Beş işi tek hizmette toplar; satır düzeyi güvenlik (RLS) sunar |
 | `pg_cron` (Postgres eklentisi, 1.6.4) | Süresi dolan puanları açan zamanlanmış iş | Faz 9 (kullanılıyor) | Supabase ile gelir; ayrı bir zamanlayıcı servis gerektirmez |
 | `embeddinggemma-300m` (Google, ONNX q4, sürümü sabit) | Türkçe metinden 768 boyutlu vektör; `pgvector` 0.8.2 ile saklanır ve aranır | Faz 12 (kullanılıyor) | Altı seçenek arasında Türkçede en iyi ayıran; metin sunucudan çıkmaz, kullanım ücreti yoktur |
-| Claude API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 (kod hazır, anahtar bekliyor) | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
+| Venice API | Talep düzenleme (`claude-haiku-5-5`), parça ayırma (`claude-sonnet-5-5`) | Faz 11 (kod hazır, anahtar bekliyor) | Basit işte ucuz, zor işte güçlü model; model adı `.env` içinden değişir |
 | Vercel | Canlı yayın, alan adı, SSL | Faz 16 | Next.js'i ek ayar olmadan yayınlar, sertifikayı otomatik yeniler |
 
 ## Sürüm kararları
@@ -64,4 +64,5 @@ Planlanan paketlerin hepsi kuruldu (son olarak Playwright, Faz 14).
 - **Lighthouse 13.9.1 projeye eklenmedi:** yalnızca ölçüm yapılırken `npm install --no-save` ile kurulur; bağımlılık listesini ve CI süresini büyütmez.
 - **shadcn/ui paket değildir:** bileşen kodu `src/components/ui/` altına kopyalanır. Yeni bileşen `npx shadcn@latest add <ad>` ile eklenir; ayarları `components.json` içindedir.
 - **Supabase'in deneysel yeni yerel yığını** (`SUPABASE_EXPERIMENTAL_STACK_ENABLED`) kullanılmadı; kararlı yığınla devam edilir.
-- **Vektör modeli:** `onnx-community/embeddinggemma-300m-ONNX`, q4. Ölçüm tablosu [DEGERLENDIRME.md](DEGERLENDIRME.md) içindedir. Claude API vektör üretmez; ayrı bir vektör servisi yeni hesap ve anahtar isterdi. Model, Gemma kullanım koşullarıyla dağıtılır. İlk kullanımda Hugging Face'ten indirilir, depoya girmez.
+- **Venice API (28 Aralık 2026):** Faz 11'deki `@anthropic-ai/sdk` yerine geçti; kullanıcı kararı. Aynı Claude modelleri Venice üzerinden çağrılır, model kimlikleri değişmedi. Venice bu modelleri "anonymized" sunar: istek hesap bilgisi olmadan Anthropic'e iletilir. Metnin hiç saklanmaması istenirse `AI_*_MODELI` ile "private" sınıfında, şemalı çıktı ve `reasoning_effort` destekleyen bir model seçilir.
+- **Vektör modeli:** `onnx-community/embeddinggemma-300m-ONNX`, q4. Ölçüm tablosu [DEGERLENDIRME.md](DEGERLENDIRME.md) içindedir. Yerel model anahtar istemez ve metni dışarı göndermez. Model, Gemma kullanım koşullarıyla dağıtılır. İlk kullanımda Hugging Face'ten indirilir, depoya girmez.

@@ -37,7 +37,7 @@ Hız ve az kod için seçildi. Kesin sürüm numaraları Faz 0'da `npm view` ile
 | Veritabanı, kimlik, dosya, anlık mesaj | Supabase (PostgreSQL, Auth, Storage, Realtime, pgvector) | Beş ayrı işi hazır verir, satır düzeyi güvenlik (RLS) sunar |
 | Arayüz | Tailwind + shadcn/ui | Tasarım emeği gerektirmeden düzgün görünüm |
 | Doğrulama | Zod | Her form ve sunucu işleminde girdi kontrolü |
-| AI | Claude API (ucuz işler `claude-haiku-5-5`, parça ayırma `claude-sonnet-5-5`), model adı `.env` içinde | Maliyet kontrolü |
+| AI | Venice API üzerinden Claude modelleri (ucuz işler `claude-haiku-5-5`, parça ayırma `claude-sonnet-5-5`), model adı `.env` içinde | Maliyet kontrolü |
 | Test | Vitest (iş mantığı) + Playwright (uçtan uca, az sayıda) | Sadece kritik akışlar |
 | Yayın | Vercel + Supabase, kendi alan adı | SSL otomatik, formun F maddesi |
 
@@ -159,7 +159,7 @@ Her faz: ayrı oturum, ayrı dosya, ayrı git dalı ve birleştirme isteği. Faz
 | GitHub deposu | Faz 0 | Hazır |
 | Kapak bilgileri | Faz 0 | Hazır; teslim tarihi teslim günü yazılır |
 | Supabase ve Vercel hesabı (ücretsiz katman yeter) | Faz 16 | Bekliyor; o zamana kadar yerel Supabase kullanılır |
-| Claude API anahtarı | Faz 16 | Bekliyor; o zamana kadar sahte sağlayıcı kullanılır |
+| Venice API anahtarı | Faz 16 | Bekliyor; o zamana kadar sahte sağlayıcı kullanılır |
 | Alan adı | Faz 16 | Bekliyor |
 
 ## 8. Riskler
