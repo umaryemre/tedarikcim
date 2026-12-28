@@ -29,6 +29,8 @@ Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri Proje Künyesi ve Teslim 
 
 ---
 
+> 📖 **Siteyi nasıl kullanacağınızı mı arıyorsunuz?** → [**Kullanma Kılavuzu**](KULLANMA_KILAVUZU.md)
+
 ## Proje Özeti
 
 Tedarikçim; alıcı, üretici, toptancı ve yönetici rollerinin bulunduğu bir B2B platformudur. Alıcı bir üretim ya da toptan alım talebi açar; üreticiler ve toptancılar bu talebe birim fiyat, en az adet, teslim süresi, numune ve kalıp maliyeti içeren teklifler verir. Alıcı teklifleri bir tabloda karşılaştırıp birini kabul ettiğinde anlaşma oluşur ve sipariş; kapora, numune, üretim ve teslim adımlarından geçerek izlenir. Platform para tutmaz; kapora doğrudan üreticiye gönderilir, sisteme yalnızca kaydı ve dekontu girilir. Firmalar vergi numarası ve vergi levhasıyla doğrulanır, anlaşmazlıkları yönetici çözer. Bir yapay zekâ yardımcısı serbest metinle yazılmış talebi teknik bir forma çevirir, ürünü parçalara ayırır ve sistemde uygun üretici arar.
@@ -101,6 +103,7 @@ Depoda bugün bulunan dosya ve klasörler:
 ```
 tedarikcim/
 ├── README.md                     Proje dosyası: künye, kurulum, yapı (bu dosya)
+├── KULLANMA_KILAVUZU.md          Siteyi kullanma adımları: alıcı, üretici, toptancı, yönetici
 ├── PROJE_MAKALESI.md             Proje makalesi: problem, mimari, hedef kitle, kazanımlar
 ├── CLAUDE.md                     Yapay zekâ oturumları için kısa kural özeti
 ├── .cursor/
@@ -124,7 +127,8 @@ tedarikcim/
 │   ├── TEST_RAPORU.md            Güvenlik, performans, uçtan uca ve canlı test sonuçları
 │   ├── YAYIN.md                  Canlıya alma, denetim listesi, yedek ve geri dönüş
 │   ├── TESLIM.md                 Formun A–F maddelerinin kontrolü
-│   └── SUNUM.md                  Canlı sitede tanıtım akışı
+│   ├── SUNUM.md                  Canlı sitede tanıtım akışı
+│   └── gorseller/                Kullanma kılavuzunun ekran görüntüleri
 ├── src/
 │   ├── proxy.ts                  Oturum yenileme ve girişe yönlendirme
 │   ├── app/                      Next.js App Router: kimlik, uygulama ve yönetim sayfaları
@@ -165,6 +169,7 @@ tedarikcim/
 | Belge | Yol | İçerik | Formdaki karşılığı | Durum |
 |---|---|---|---|---|
 | Proje dosyası | [README.md](README.md) | Künye, özet, kurulum, klasör yapısı, belge listesi | Kapak sayfası, A | Hazır |
+| Kullanma kılavuzu | [KULLANMA_KILAVUZU.md](KULLANMA_KILAVUZU.md) | Rol rol, ekran görüntülü kullanım adımları | — | Hazır |
 | Proje makalesi | [PROJE_MAKALESI.md](PROJE_MAKALESI.md) | Problem tanımı, çözüm mimarisi, hedef kitle, kazanımlar | B | Hazır |
 | Ana plan | [docs/roadmap/PLAN.md](docs/roadmap/PLAN.md) | Kapsam, teknoloji, çalışma düzeni, fazlar, form eşleşmesi | A, C-a | Hazır |
 | Faz yol haritası | [docs/roadmap/](docs/roadmap/) | Her faz için amaç, yapılacaklar, kabul ölçütleri, dört ilke | C-a, C-c, C-d | Hazır |
