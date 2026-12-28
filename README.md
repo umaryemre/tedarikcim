@@ -19,7 +19,7 @@ Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri Proje Künyesi ve Teslim 
 | **Projenin Adı** | Tedarikçim |
 | **Projenin Konusu ve Amacı** | Alıcıları üretici ve toptancılarla buluşturan, talep açma, teklif karşılaştırma ve sipariş takibi sağlayan yapay zekâ destekli B2B web platformu. |
 | **Kullanılan Temel Teknolojiler** | Next.js, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Venice API |
-| **Canlı Sunucu (Demo) URL** | [yayında eklenecek] |
+| **Canlı Sunucu (Demo) URL** | https://tedarikcim.vercel.app |
 | **GitHub Kaynak Kod Linki** | https://github.com/umaryemre/tedarikcim |
 | **Öğrencinin Adı Soyadı** | Yunus Emre Umar |
 | **Öğrenci Numarası / Program** | 25018921057 / Yapay Zekâ Operatörlüğü |

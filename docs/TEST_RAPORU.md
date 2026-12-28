@@ -283,19 +283,21 @@ Canlı hesap, alan adı ve canlı anahtar bu oturumda yoktu; canlıda çalışac
 | Örnek veri şeridi | 360 ve 1280 px, `/`, `/akis`, `/kvkk` | Yatay taşma 0; 360 px'te 3 satır (77 px), 1280 px'te tek satır |
 | Belge bağlantıları | `npm run belge:baglanti` | Depo içi bağlantıların hepsi var (CI'a eklendi) |
 
-## Canlı test sonuçları (kullanıcı doldurur)
+## Canlı test sonuçları
+
+Adres: https://tedarikcim.vercel.app. Boş satırlar henüz yapılmadı.
 
 | # | Denetim | Tarih | Sonuç | Not |
 |---|---|---|---|---|
-| 1 | `canli-denetim.sql` (11 satır) | | | |
-| 2 | `npm run canli:duman -- https://<alan-adı>` | | | |
-| 3 | `npm run test:canli` (masaüstü + telefon benzetimi) | | | |
+| 1 | `canli-denetim.sql` (11 satır) | 28.12.2026 | 10/11 | Kalan: gerçek yönetici hesabı henüz açılmadı |
+| 2 | `npm run canli:duman -- https://tedarikcim.vercel.app` | 28.12.2026 | 19/20 | Kalan: KVKK iletişim e-postası girilmedi |
+| 3 | `npm run test:canli` (masaüstü + telefon benzetimi) | 28.12.2026 | 8 geçti, 4 atlandı | Atlananlar: 2 yönetici girişi (hesap yok), telefonda çalışmayan 2 akış. Venice API talep önerisi gerçek anahtarla geldi (1.973 girdi, 181 çıktı token); parça önerisi denenmedi |
 | 4 | Gerçek telefon: Android (model, tarayıcı) | | | |
 | 5 | Gerçek telefon: iPhone (model, tarayıcı) | | | |
 | 6 | Kayıt e-postasının bağlantısı canlı adrese gidiyor | | | |
-| 7 | Lighthouse ana sayfa (performans / erişilebilirlik / en iyi uygulama / SEO) | | | |
-| 8 | Lighthouse `/akis` | | | |
-| 9 | Lighthouse ilan ayrıntısı | | | |
+| 7 | Lighthouse ana sayfa (performans / erişilebilirlik / en iyi uygulama / SEO) | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 0,9 sn, CLS 0 |
+| 8 | Lighthouse `/akis` | 28.12.2026 | 100 / 100 / 100 / 100 | LCP 1,0 sn, CLS 0 |
+| 9 | Lighthouse ilan ayrıntısı | 28.12.2026 | 98 / 100 / 100 / 91 | LCP 2,3 sn, CLS 0; SEO eksiği (sayfa açıklaması) sonradan eklendi |
 | 10 | Geri dönüş provası (Instant Rollback ve geri alma süresi) | | | |
-| 11 | İlk yedek alındı | | | |
+| 11 | İlk yedek alındı | 28.12.2026 | Alındı | Şema ve veri `.canli/` klasöründe; geri yükleme denenmedi |
 | 12 | `npm run belge:baglanti -- --dis` | | | |
