@@ -11,6 +11,7 @@ import { readFileSync } from "node:fs";
 
 const KURALLAR = [
   ["Supabase gizli anahtarı", /sb_secret_[A-Za-z0-9_-]{20,}/],
+  ["Venice API anahtarı", /VENICE[_-](?:INFERENCE|ADMIN)[_-]KEY[_-][A-Za-z0-9_-]{16,}/],
   ["Anthropic API anahtarı", /sk-ant-[A-Za-z0-9_-]{20,}/],
   ["OpenAI biçimli anahtar", /\bsk-(?:proj-)?[A-Za-z0-9]{32,}/],
   ["Özel anahtar dosyası", /-----BEGIN (?:RSA |EC |OPENSSH |)PRIVATE KEY-----/],
@@ -19,7 +20,7 @@ const KURALLAR = [
   ["Vercel belirteci", /\bVERCEL_TOKEN\s*=\s*\S{10,}/],
   // Supabase'in eski JWT anahtarı "service_role" içerir; yerel deneme anahtarı aşağıda ayrılır.
   ["Supabase service_role JWT", /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{20,}/],
-  ["Dolu ortam satırı", /^(?:SUPABASE_SECRET_KEY|ANTHROPIC_API_KEY)=\S+/m],
+  ["Dolu ortam satırı", /^(?:SUPABASE_SECRET_KEY|VENICE_API_KEY|ANTHROPIC_API_KEY)=\S+/m],
 ];
 
 /** Yerel Supabase CLI'ın herkese açık deneme JWT'si (iss: supabase-demo) gizli sayılmaz. */

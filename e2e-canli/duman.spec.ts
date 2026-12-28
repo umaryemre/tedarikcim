@@ -62,7 +62,7 @@ test.describe("akış", () => {
     await sayfa.getByRole("radio", { name: /Üretim talebi/ }).check();
     const kapali = sayfa.getByText("Yapay zekâ önerisi şu anda kapalı").first();
     if (await kapali.isVisible()) {
-      test.info().annotations.push({ type: "yapay zekâ", description: "kapalı (ANTHROPIC_API_KEY yok)" });
+      test.info().annotations.push({ type: "yapay zekâ", description: "kapalı (VENICE_API_KEY yok)" });
       await sayfa.context().close();
       return;
     }

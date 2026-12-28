@@ -13,9 +13,9 @@ const sonuc = spawnSync("npx", ["playwright", "test", ...process.argv.slice(2)],
     NEXT_PUBLIC_SUPABASE_URL: degerler.API_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: degerler.PUBLISHABLE_KEY,
     SUPABASE_SECRET_KEY: degerler.SECRET_KEY,
-    // Arama internete çıkmaz, yalnızca sözcüklerle çalışır. Claude anahtarı verilmez: öneri kapalıdır.
+    // Arama internete çıkmaz, yalnızca sözcüklerle çalışır. Venice anahtarı verilmez: öneri kapalıdır.
     AI_VEKTOR: "kapali",
-    ANTHROPIC_API_KEY: "",
+    VENICE_API_KEY: "",
     E2E_SUPABASE_URL: degerler.API_URL,
     E2E_SECRET_KEY: degerler.SECRET_KEY,
     E2E_POSTA_URL: degerler.MAILPIT_URL ?? degerler.INBUCKET_URL ?? "http://127.0.0.1:54324",

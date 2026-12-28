@@ -1,7 +1,7 @@
 import "server-only";
-import { claudeSaglayicisi } from "./claude";
 import { sahteSaglayici } from "./sahte";
 import type { Saglayici } from "./saglayici";
+import { veniceSaglayicisi } from "./venice";
 
 const VARSAYILAN_KOTA = 20;
 
@@ -10,8 +10,8 @@ export function saglayici(): Saglayici | null {
   if (process.env.AI_SAGLAYICI === "sahte" && process.env.NODE_ENV !== "production") {
     return sahteSaglayici();
   }
-  const anahtar = process.env.ANTHROPIC_API_KEY;
-  return anahtar ? claudeSaglayicisi(anahtar) : null;
+  const anahtar = process.env.VENICE_API_KEY;
+  return anahtar ? veniceSaglayicisi(anahtar) : null;
 }
 
 export function modelAdi(islem: "talep" | "parca"): string {

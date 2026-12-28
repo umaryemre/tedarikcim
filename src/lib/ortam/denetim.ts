@@ -27,7 +27,7 @@ export const ORTAM_DEGISKENLERI: readonly OrtamDegiskeni[] = [
   { ad: "NEXT_PUBLIC_SITE_URL", acik: true, zorunlu: false, aciklama: "Sitenin herkese açık adresi; paylaşım görseli ve site haritası" },
   { ad: "NEXT_PUBLIC_ILETISIM_EPOSTA", acik: true, zorunlu: false, aciklama: "Yasal metinlerdeki başvuru adresi" },
   { ad: "NEXT_PUBLIC_ORNEK_VERI", acik: true, zorunlu: false, aciklama: "\"1\": her sayfada verinin örnek olduğunu söyleyen şerit" },
-  { ad: "ANTHROPIC_API_KEY", acik: false, zorunlu: false, aciklama: "Claude API anahtarı; boşsa öneriler kapalıdır" },
+  { ad: "VENICE_API_KEY", acik: false, zorunlu: false, aciklama: "Venice API anahtarı; boşsa öneriler kapalıdır" },
   { ad: "AI_TALEP_MODELI", acik: false, zorunlu: false, aciklama: "Talep düzenleme modeli; boşsa claude-haiku-5-5" },
   { ad: "AI_PARCA_MODELI", acik: false, zorunlu: false, aciklama: "Parça ayırma modeli; boşsa claude-sonnet-5-5" },
   { ad: "AI_GUNLUK_KOTA", acik: false, zorunlu: false, aciklama: "Kullanıcı başına günlük öneri hakkı; boşsa 20" },
@@ -39,7 +39,7 @@ export const ORTAM_DEGISKENLERI: readonly OrtamDegiskeni[] = [
 const YEREL_SUNUCULAR = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const adres = z.url({ protocol: /^https?$/ });
-const model = z.string().regex(/^claude-[a-z0-9.-]+$/);
+const model = z.string().regex(/^[a-z0-9][a-z0-9.-]*$/i);
 const kota = z.coerce.number().int().min(0).max(1000);
 
 function yerelMi(deger: string): boolean {
@@ -101,7 +101,7 @@ export function ortamiDenetle(ortam: Ortam, uretim: boolean): OrtamSorunu[] {
   for (const ad of ["AI_TALEP_MODELI", "AI_PARCA_MODELI"]) {
     const secilen = deger(ad);
     if (secilen && !model.safeParse(secilen).success) {
-      ekle(ad, "uyari", "bir Claude model kimliğine benzemiyor (ör. claude-sonnet-5-5).");
+      ekle(ad, "uyari", "bir Venice model kimliğine benzemiyor (ör. claude-sonnet-5-5).");
     }
   }
   const gunluk = deger("AI_GUNLUK_KOTA");
@@ -112,7 +112,7 @@ export function ortamiDenetle(ortam: Ortam, uretim: boolean): OrtamSorunu[] {
   if (saglayici && saglayici !== "sahte") {
     ekle("AI_SAGLAYICI", "uyari", `yalnızca "sahte" ya da boş olabilir.`);
   } else if (saglayici === "sahte" && uretim) {
-    ekle("AI_SAGLAYICI", "uyari", `"sahte" yayında yok sayılır; öneriler için ANTHROPIC_API_KEY gerekir.`);
+    ekle("AI_SAGLAYICI", "uyari", `"sahte" yayında yok sayılır; öneriler için VENICE_API_KEY gerekir.`);
   }
   const ornek = deger("NEXT_PUBLIC_ORNEK_VERI");
   if (ornek && ornek !== "1") ekle("NEXT_PUBLIC_ORNEK_VERI", "uyari", `yalnızca "1" ya da boş olabilir; örnek veri şeridi görünmez.`);

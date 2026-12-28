@@ -18,5 +18,5 @@ export type ModelIstegi = {
   kullanim: Kullanim;
 };
 
-/** Metin üreten servis. Gerçeği `claude.ts`, anahtarsız deneme için olanı `sahte.ts`. */
+/** Metin üreten servis. Gerçeği `venice.ts`, anahtarsız deneme için olanı `sahte.ts`. */
 export type Saglayici = (istek: ModelIstegi) => Promise<{ metin: string; reddedildi: boolean }>;

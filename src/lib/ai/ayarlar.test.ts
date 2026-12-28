@@ -5,15 +5,15 @@ vi.mock("server-only", () => ({}));
 afterEach(() => vi.unstubAllEnvs());
 
 it("anahtar yoksa özellik kapalıdır, anahtarla açılır", () => {
-  vi.stubEnv("ANTHROPIC_API_KEY", "");
+  vi.stubEnv("VENICE_API_KEY", "");
   vi.stubEnv("AI_SAGLAYICI", "");
   expect(saglayici()).toBeNull();
-  vi.stubEnv("ANTHROPIC_API_KEY", "test");
+  vi.stubEnv("VENICE_API_KEY", "test");
   expect(saglayici()).not.toBeNull();
 });
 
 it("sahte sağlayıcı yayında açılmaz", () => {
-  vi.stubEnv("ANTHROPIC_API_KEY", "");
+  vi.stubEnv("VENICE_API_KEY", "");
   vi.stubEnv("AI_SAGLAYICI", "sahte");
   expect(saglayici()).not.toBeNull();
   vi.stubEnv("NODE_ENV", "production");

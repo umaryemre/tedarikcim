@@ -244,7 +244,7 @@ test("yavaş bağlantıda sayfaların kullanılabilir olma süresi", async ({ he
 });
 
 test.describe("dış servisler erişilemezken", () => {
-  test("Claude anahtarı yokken öneri kapalı görünür, ilan elle açılır", async ({ hesap, oturum }) => {
+  test("Venice anahtarı yokken öneri kapalı görünür, ilan elle açılır", async ({ hesap, oturum }) => {
     const alici = await hesap(["alici"]);
     const a = await oturum(alici, "/gonderi/yeni");
     await a.getByRole("radio", { name: /Üretim talebi/ }).check();
