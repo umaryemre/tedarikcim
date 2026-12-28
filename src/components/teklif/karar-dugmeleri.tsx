@@ -56,7 +56,7 @@ export function KararDugmeleri({
                 {firmaAdi} ile anlaşma kaydı oluşur. Bu karar geri alınamaz.
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <dl className="flex flex-col gap-2 rounded-lg border p-4">
+            <dl className="flex flex-col gap-2 rounded-lg border bg-card p-4">
               {ozet.satirlar.map(({ ad, deger }) => (
                 <div key={ad} className="flex flex-wrap justify-between gap-x-4 last:font-semibold">
                   <dt className="text-muted-foreground">{ad}</dt>

@@ -14,7 +14,7 @@ type Ozellikler = PageProps<"/stok/[id]/duzenle">;
 
 export default function UrunDuzenleSayfasi({ params }: Ozellikler) {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="Ürünü düzenle">Değişiklikler kaydedince hemen görünür.</SayfaBasligi>
       <Suspense fallback={<Yukleniyor satir={5} />}>
         <Icerik params={params} />

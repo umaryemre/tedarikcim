@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Profil" };
 
 export default function ProfilSayfasi() {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="Profil" />
       <Suspense fallback={<Yukleniyor satir={6} />}>
         <Icerik />

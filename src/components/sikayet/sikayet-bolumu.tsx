@@ -17,7 +17,7 @@ export async function SikayetBolumu({
     );
   }
   return (
-    <details className="rounded-lg border px-4">
+    <details className="rounded-lg border bg-card px-4">
       <summary className="flex min-h-11 cursor-pointer items-center rounded-md text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">
         Bu ilanı şikâyet et
       </summary>

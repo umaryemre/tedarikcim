@@ -15,7 +15,7 @@ type Ozellikler = PageProps<"/gonderi/[id]/duzenle">;
 
 export default function GonderiDuzenleSayfasi({ params }: Ozellikler) {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="İlanı düzenle">
         Değişiklikler kaydedince hemen görünür. İlanın türü değiştirilemez.
       </SayfaBasligi>

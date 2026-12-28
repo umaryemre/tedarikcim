@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cn } from "cn";
 import { ImageOff, Info } from "lucide-react";
 import { TalepOnerileri } from "@/components/ai/talep-onerileri";
 import { DurumDugmesi } from "@/components/gonderi/durum-dugmesi";
@@ -61,18 +62,18 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
     anlasmaTamam(await anlasilanKapsamlariOku(id), gonderi.parcalar);
   const ileti = sahibi && typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
 
-  // Sahibi gelen teklifleri üstte, firma teklif düğmesini ilanı okuduktan sonra görür.
+  // Sahibi gelen teklifleri bilgilerin yanında, firma teklif düğmesini ilanı okuduktan sonra görür.
   const teklifler = <TeklifBolumu gonderi={gonderi} oturum={oturum} />;
 
   return (
-    <article className="flex max-w-3xl flex-col gap-6">
+    <article className="flex flex-col gap-6">
       {ileti && <SonucIletisi>{ileti}</SonucIletisi>}
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           <GonderiTuruRozeti tur={gonderi.tur} />
           <GonderiDurumuRozeti durum={gonderi.durum} />
         </div>
-        <h1 className="text-2xl font-semibold text-balance wrap-anywhere">{gonderi.baslik}</h1>
+        <h1 className="text-3xl font-bold text-balance wrap-anywhere">{gonderi.baslik}</h1>
         <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <span className="wrap-anywhere">
             {gonderi.firma ? (
@@ -89,77 +90,96 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
 
       <KapaliUyarisi gonderi={gonderi} sahibi={sahibi} anlasildi={anlasildi} />
 
-      {yonetici && (
-        <Button asChild variant="outline" className="w-full sm:w-fit">
-          <Link href={`/yonetim/ilanlar/${gonderi.id}`}>İlanı denetle</Link>
-        </Button>
-      )}
+      {/* Telefonda sıra: fotoğraf, bilgiler, açıklama, teklif. Geniş ekranda bilgiler ve teklif sağdadır. */}
+      <div className="grid gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:items-start">
+        {gonderi.gorseller.length > 0 && (
+          <div className="min-w-0 lg:col-span-2">
+            <Gorseller gonderi={gonderi} />
+          </div>
+        )}
 
-      {sahibi && gonderi.durum !== "kaldirildi" && (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <Button asChild variant="outline">
-            <Link href={`/gonderi/${gonderi.id}/duzenle`}>Düzenle</Link>
-          </Button>
-          {!anlasildi && (
-            <DurumDugmesi gonderiId={gonderi.id} yayinda={gonderi.durum === "yayinda"} />
+        <div className="flex min-w-0 flex-col gap-6 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+          <Bolum baslik="İlan bilgileri">
+            <dl className="grid grid-cols-2 gap-4">
+              <div className="col-span-2 border-b pb-4">
+                <dt className="text-sm text-muted-foreground">Adet</dt>
+                <dd className="text-3xl font-bold tabular-nums">{sayiYaz(gonderi.adet)}</dd>
+              </div>
+              <Bilgi ad="Kategori">{gonderi.kategori?.ad ?? "Kategorisiz"}</Bilgi>
+              <Bilgi ad="Şehir">{gonderi.sehir}</Bilgi>
+              <Bilgi ad="Hedef teslim tarihi">
+                {gonderi.son_tarih ? tarihYaz(gonderi.son_tarih) : "Belirtilmemiş"}
+              </Bilgi>
+              <Bilgi ad="Yayın tarihi">{tarihYaz(gonderi.olusturulma)}</Bilgi>
+              <Bilgi ad="Görünürlük">{GORUNURLUK_ETIKETI[gonderi.gorunurluk]}</Bilgi>
+            </dl>
+          </Bolum>
+
+          {sahibi && teklifler}
+
+          {yonetici && (
+            <Button asChild variant="outline" className="w-full">
+              <Link href={`/yonetim/ilanlar/${gonderi.id}`}>İlanı denetle</Link>
+            </Button>
+          )}
+
+          {sahibi && gonderi.durum !== "kaldirildi" && (
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <Button asChild variant="outline">
+                <Link href={`/gonderi/${gonderi.id}/duzenle`}>Düzenle</Link>
+              </Button>
+              {!anlasildi && (
+                <DurumDugmesi gonderiId={gonderi.id} yayinda={gonderi.durum === "yayinda"} />
+              )}
+            </div>
           )}
         </div>
-      )}
 
-      {sahibi && teklifler}
+        <div
+          className={cn(
+            "flex min-w-0 flex-col gap-6 lg:col-span-2 lg:col-start-1",
+            gonderi.gorseller.length > 0 ? "lg:row-start-2" : "lg:row-start-1",
+          )}
+        >
+          <Bolum baslik="Açıklama">
+            <p className="whitespace-pre-line wrap-anywhere">
+              {gonderi.aciklama || "Açıklama yazılmamış."}
+            </p>
+          </Bolum>
 
-      {gonderi.gorseller.length > 0 && <Gorseller gonderi={gonderi} />}
+          {gonderi.parcalar.length > 0 && (
+            <Bolum baslik="Parça listesi">
+              <ol className="flex flex-col divide-y">
+                {gonderi.parcalar.map((parca) => (
+                  <li key={parca.id} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0">
+                    <div className="flex justify-between gap-4">
+                      <h3 className="min-w-0 font-semibold wrap-anywhere">{parca.ad}</h3>
+                      <p className="shrink-0 font-semibold tabular-nums">{sayiYaz(parca.adet)} adet</p>
+                    </div>
+                    {parca.aciklama && (
+                      <p className="whitespace-pre-line text-muted-foreground wrap-anywhere">
+                        {parca.aciklama}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </Bolum>
+          )}
 
-      <Bolum baslik="İlan bilgileri">
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <Bilgi ad="Adet">{sayiYaz(gonderi.adet)}</Bilgi>
-          <Bilgi ad="Kategori">{gonderi.kategori?.ad ?? "Kategorisiz"}</Bilgi>
-          <Bilgi ad="Şehir">{gonderi.sehir}</Bilgi>
-          <Bilgi ad="Hedef teslim tarihi">
-            {gonderi.son_tarih ? tarihYaz(gonderi.son_tarih) : "Belirtilmemiş"}
-          </Bilgi>
-          <Bilgi ad="Yayın tarihi">{tarihYaz(gonderi.olusturulma)}</Bilgi>
-          <Bilgi ad="Görünürlük">{GORUNURLUK_ETIKETI[gonderi.gorunurluk]}</Bilgi>
-        </dl>
-      </Bolum>
+          {sahibi && gonderi.durum === "yayinda" && gonderi.tur !== "stok_ilani" && (
+            <Suspense fallback={<Yukleniyor satir={3} etiket="Firma önerileri yükleniyor…" />}>
+              <TalepOnerileri gonderi={gonderi} />
+            </Suspense>
+          )}
 
-      <Bolum baslik="Açıklama">
-        <p className="whitespace-pre-line wrap-anywhere">
-          {gonderi.aciklama || "Açıklama yazılmamış."}
-        </p>
-      </Bolum>
+          {!sahibi && teklifler}
 
-      {gonderi.parcalar.length > 0 && (
-        <Bolum baslik="Parça listesi">
-          <ol className="flex flex-col divide-y">
-            {gonderi.parcalar.map((parca) => (
-              <li key={parca.id} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0">
-                <div className="flex justify-between gap-4">
-                  <h3 className="min-w-0 font-semibold wrap-anywhere">{parca.ad}</h3>
-                  <p className="shrink-0 tabular-nums">{sayiYaz(parca.adet)} adet</p>
-                </div>
-                {parca.aciklama && (
-                  <p className="whitespace-pre-line text-muted-foreground wrap-anywhere">
-                    {parca.aciklama}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Bolum>
-      )}
-
-      {sahibi && gonderi.durum === "yayinda" && gonderi.tur !== "stok_ilani" && (
-        <Suspense fallback={<Yukleniyor satir={3} etiket="Firma önerileri yükleniyor…" />}>
-          <TalepOnerileri gonderi={gonderi} />
-        </Suspense>
-      )}
-
-      {!sahibi && teklifler}
-
-      {oturum && !sahibi && !yonetici && !oturum.aski && gonderi.durum === "yayinda" && (
-        <SikayetBolumu gonderiId={gonderi.id} kullaniciId={oturum.kullaniciId} />
-      )}
+          {oturum && !sahibi && !yonetici && !oturum.aski && gonderi.durum === "yayinda" && (
+            <SikayetBolumu gonderiId={gonderi.id} kullaniciId={oturum.kullaniciId} />
+          )}
+        </div>
+      </div>
     </article>
   );
 }
@@ -179,7 +199,7 @@ function KapaliUyarisi({
     ? " Anlaşma yapıldığı için yeniden açılamaz."
     : " Dilediğinizde yeniden açabilirsiniz.";
   return (
-    <p className="flex gap-2 rounded-lg border bg-muted p-4">
+    <p className="flex gap-2 rounded-lg border border-warning bg-warning-zemin p-4">
       <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
       <span>
         <strong className="font-semibold">
@@ -200,11 +220,11 @@ function KapaliUyarisi({
 
 function Gorseller({ gonderi }: { gonderi: GonderiAyrintisi }) {
   return (
-    <ul aria-label="Görseller" className="grid grid-cols-2 gap-4">
+    <ul aria-label="Görseller" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {gonderi.gorseller.map(({ id, adres }, sira) => (
         <li
           key={id}
-          className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg border bg-muted first:col-span-2 first:aspect-video"
+          className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-secondary first:col-span-full first:aspect-3/2 first:rounded-xl"
         >
           {adres ? (
             <Image
@@ -212,8 +232,8 @@ function Gorseller({ gonderi }: { gonderi: GonderiAyrintisi }) {
               alt={`${gonderi.baslik}, görsel ${sira + 1}`}
               fill
               preload={sira === 0}
-              sizes={sira === 0 ? "(min-width: 768px) 768px, 100vw" : "(min-width: 768px) 376px, 50vw"}
-              className="object-contain"
+              sizes={sira === 0 ? "(min-width: 1152px) 728px, (min-width: 1024px) 66vw, 100vw" : "(min-width: 640px) 25vw, 50vw"}
+              className="object-cover"
             />
           ) : (
             <ImageOff aria-label={`Görsel ${sira + 1} yüklenemedi`} className="size-8 text-muted-foreground" />

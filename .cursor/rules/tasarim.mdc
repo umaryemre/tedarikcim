@@ -10,25 +10,28 @@ Hedef gösterişli değil; sade, tutarlı ve okunaklı bir iş aracıdır.
 
 ## Renk
 - Tek palet vardır ve `src/app/globals.css` içindeki değişkenlerle tanımlanır. Bileşende doğrudan renk kodu yazılmaz.
-- Bir ana renk, gri tonları ve üç anlam rengi (başarı, uyarı, hata) kullanılır.
-- Ana renk yalnızca birincil eylem ve etkin durum içindir.
+- Palet: petrol (`primary`), safran (`vurgu`), serin nötrler ve üç anlam rengi (başarı, uyarı, hata). Rozet ve ileti zemini `-zemin` ekli değişkenden gelir (`success-zemin`).
+- Petrol; birincil eylem, bağlantı ve etkin durum içindir. Safran açık zeminde metin rengi olmaz; yalnızca çizgi, zemin ve işaret olarak kullanılır.
+- Üst menü, ana sayfa girişi, tablo başlığı ve alt alan `koyu-zemin` sınıfını taşır; bu sınıf değişkenleri değiştirdiği için içindeki bileşenlere ayrı renk yazılmaz.
 - Anlam yalnızca renkle verilmez; yanında simge ya da metin bulunur.
 
 ## Yazı
-- Tek yazı tipi ailesi kullanılır (Geist; Türkçe karakterler için `latin-ext` alt kümesi yüklenir).
+- Tek yazı tipi ailesi kullanılır (Archivo, `src/lib/yazi-tipi.ts`; Türkçe karakterler için `latin-ext` alt kümesi yüklenir).
 - Sayfa başına tek `h1`; başlık düzeyi atlanmaz.
-- Ölçek: sayfa başlığı `text-2xl`, bölüm `text-lg`, gövde `text-base`, yardımcı metin `text-sm`. Daha küçük metin kullanılmaz.
+- Ölçek: sayfa başlığı `text-3xl`, bölüm `text-xl` (kart içinde `text-lg`), öne çıkan sayı `text-xl` ve üstü, gövde `text-base`, yardımcı metin `text-sm`. Daha küçük metin kullanılmaz.
 - Tablolarda sayılar sağa hizalanır ve `tabular-nums` kullanılır.
 
 ## Boşluk ve düzen
 - Boşluklar Tailwind ölçeğinden seçilir (4'ün katları); `p-[13px]` gibi keyfi değer yazılmaz.
 - Sayfa genişliği, kenar boşluğu ve başlık alanı ortak düzen bileşeninden gelir.
+- Sayfa zemini açık gridir; içerik beyaz (`bg-card`) kart ya da kutu içinde durur.
 - Kart, form ve liste içi boşluklar her ekranda aynıdır.
 
 ## Bileşenler
 - Önce shadcn/ui bileşeni kullanılır; aynı işi yapan ikinci bir bileşen yazılmaz.
 - shadcn bileşenleri `src/components/ui/` altındadır; projeye özgü bileşenler onları sarar.
 - Ekran başına tek birincil düğme; diğerleri ikincil ya da metin düğmesidir.
+- İlan ve ürün fotoğrafı kartta ve ayrıntıda 3:2 oranında, kırpılarak (`object-cover`) gösterilir; fotoğraf yoksa aynı alanda simge durur.
 - Durum rozeti, doğrulanmış rozeti ve adım çubuğu tek birer bileşendir.
 - Simgeler tek kütüphaneden gelir. Süs amaçlı geçiş, gölge ve animasyon eklenmez.
 

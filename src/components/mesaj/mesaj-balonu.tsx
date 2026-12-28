@@ -24,7 +24,7 @@ export function MesajBalonu({
       <div
         className={cn(
           "flex max-w-xl min-w-0 flex-col gap-1 rounded-lg border px-4 py-2",
-          benim ? "border-primary bg-accent" : "bg-background",
+          benim ? "border-primary bg-primary-zemin" : "bg-card",
         )}
       >
         <p className="flex flex-wrap gap-x-2 text-sm">

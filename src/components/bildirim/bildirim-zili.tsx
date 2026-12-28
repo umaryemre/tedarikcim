@@ -83,8 +83,8 @@ export function BildirimZili({ kullaniciId, ilkSayi }: { kullaniciId: string; il
       href="/bildirimler"
       aria-current={etkin ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-        etkin && "text-primary underline underline-offset-4",
+        "inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        etkin && "text-foreground underline decoration-primary decoration-2 underline-offset-8",
       )}
     >
       <Bell aria-hidden className="size-4" />

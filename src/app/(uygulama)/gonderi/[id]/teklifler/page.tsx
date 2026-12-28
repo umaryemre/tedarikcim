@@ -103,7 +103,7 @@ async function Icerik({ params, searchParams }: Ozellikler) {
           </nav>
           {gruplar.map(({ kapsam, teklifler }) => (
             <section key={kapsam.parcaId ?? "tamami"} className="flex flex-col gap-4">
-              <h2 className="text-lg font-semibold wrap-anywhere">
+              <h2 className="text-xl font-bold wrap-anywhere">
                 {kapsam.parcaId === null ? kapsam.ad : `Parça: ${kapsam.ad}`}{" "}
                 <span className="font-normal text-muted-foreground">
                   {sayiYaz(kapsam.adet)} adet, {sayiYaz(teklifler.length)} teklif

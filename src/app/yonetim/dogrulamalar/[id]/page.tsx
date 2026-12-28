@@ -43,7 +43,7 @@ async function Icerik({ params, searchParams }: Ozellikler) {
 
   const ileti = typeof sonuc === "string" ? SONUC_ILETISI[sonuc] : undefined;
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       {ileti && <SonucIletisi>{ileti}</SonucIletisi>}
       <div className="flex flex-col items-start gap-3">
         <SayfaBasligi baslik={firma.ad}>

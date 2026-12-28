@@ -175,7 +175,7 @@ function SiradakiAdim({ anlasma, ben, eylemler }: AnlasmaVeTaraf & { eylemler: E
       <p className="font-semibold">{durumCumlesi({ ...anlasma, ben })}</p>
       {/* İtirazın açıklaması kendi bölümündedir. */}
       {son?.aciklama && anlasma.durum !== "itirazda" && (
-        <div className="rounded-lg border p-4">
+        <div className="rounded-lg border bg-card p-4">
           <p className="text-sm text-muted-foreground">
             {aciklamaBasligi(
               son.yapan_id === anlasma.alici_id

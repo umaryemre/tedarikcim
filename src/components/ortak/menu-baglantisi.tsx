@@ -40,8 +40,8 @@ export function MenuBaglantisi({
       href={yol}
       aria-current={etkin ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        etkin && "text-primary underline underline-offset-4",
+        "relative inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        etkin && "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-t-sm after:bg-primary",
       )}
     >
       {ad}

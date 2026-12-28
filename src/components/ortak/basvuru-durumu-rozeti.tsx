@@ -3,9 +3,9 @@ import { BASVURU_DURUMU_ETIKETI } from "@/lib/etiketler";
 import { Rozet } from "./rozet";
 
 const GORUNUM = {
-  beklemede: { simge: Clock, renk: "border-warning text-warning" },
-  onaylandi: { simge: CircleCheck, renk: "border-success text-success" },
-  reddedildi: { simge: CircleX, renk: "border-destructive text-destructive" },
+  beklemede: { simge: Clock, renk: "bg-warning-zemin text-warning" },
+  onaylandi: { simge: CircleCheck, renk: "bg-success-zemin text-success" },
+  reddedildi: { simge: CircleX, renk: "bg-destructive-zemin text-destructive" },
 };
 
 export function BasvuruDurumuRozeti({ durum }: { durum: keyof typeof GORUNUM }) {

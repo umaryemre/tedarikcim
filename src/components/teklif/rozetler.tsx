@@ -5,10 +5,10 @@ import type { TeklifDurumu } from "@/lib/teklif/kurallar";
 
 const GORUNUM = {
   beklemede: { simge: Clock, renk: undefined },
-  kabul: { simge: CircleCheck, renk: "border-success text-success" },
-  ret: { simge: CircleX, renk: "border-destructive text-destructive" },
+  kabul: { simge: CircleCheck, renk: "bg-success-zemin text-success" },
+  ret: { simge: CircleX, renk: "bg-destructive-zemin text-destructive" },
   geri_cekildi: { simge: Ban, renk: "text-muted-foreground" },
-  suresi_doldu: { simge: Hourglass, renk: "border-warning text-warning" },
+  suresi_doldu: { simge: Hourglass, renk: "bg-warning-zemin text-warning" },
 };
 
 /** `durum`, `gecerliDurum()` sonucudur: süresi geçen teklif "Beklemede" görünmez. */

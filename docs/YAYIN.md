@@ -101,6 +101,17 @@ npm run canli:ornek-yukle      # parolayı ekranda göstermeden sorar, canlıya 
 - Örnek hesap parolasını (`ORNEK_PAROLA`) parola yöneticisinde saklayın; sunumda gösterilecek tek parola budur. Hesaplar: `demo.alici@…`, `demo.uretici@…`, `demo.toptanci@…` (alan adı yukarıda).
 - Yükledikten sonra `scripts/canli-denetim.sql`'i yineleyin.
 
+**Örnek fotoğraflar.** Örnek veri ilk kez ya da yeniden yüklenince ilanlar ve ürünler fotoğrafsız kurulur; hemen ardından çalıştırın:
+
+```bash
+npm run ornek:gorsel -- --canli    # bağlı canlı proje; yerelde: --yerel
+```
+
+- Yerelde `npm run db:sifirla` sonrasında da `npm run ornek:gorsel -- --yerel` gerekir (depodaki dosyalar da sıfırlanır).
+- Gizli anahtar istemez, ekrana yazmaz: `supabase login` ve `link` yapılmışsa Supabase komut satırından okur. Okuyamazsa `CANLI_SUPABASE_URL` ve `CANLI_GIZLI_ANAHTAR` değişkenlerini o terminalde `read -s` ile verin.
+- Kayıtlar kimlikle değil, örnek hesap ve başlıkla eşleşir. Tekrar çalıştırılabilir: yerinde duran fotoğrafa ve kullanıcının kendi yüklediğine dokunmaz.
+- Fotoğraflar `supabase/ornek-gorseller/`, kaynak ve lisansları [GORSELLER.md](GORSELLER.md) ile sitedeki `/gorsel-kaynaklari` sayfasındadır. `seed.sql`'e yeni ürün ya da ilan eklenirse `liste.json`'a da eklenir; birim testi eksik olanı söyler.
+
 ### 3.4 Venice API (isteğe bağlı, kullanıcı yapar)
 
 Anahtar yoksa yapay zekâ önerisi "şu anda kapalı" görünür, ilan elle açılır; bu bir hata değildir. Açmak için:

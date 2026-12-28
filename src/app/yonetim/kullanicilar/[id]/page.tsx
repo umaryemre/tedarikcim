@@ -83,7 +83,7 @@ async function Icerik({ params, searchParams }: Ozellikler) {
       </Bolum>
 
       <section aria-labelledby="hesap-gecmisi" className="flex flex-col gap-4">
-        <h2 id="hesap-gecmisi" className="text-lg font-semibold">
+        <h2 id="hesap-gecmisi" className="text-xl font-bold">
           Hesabın geçmişi
         </h2>
         {kayitlar.length > 0 ? (

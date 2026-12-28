@@ -1,0 +1,506 @@
+[
+  {
+    "dosya": "is-tulumu.jpg",
+    "konu": "İş tulumu",
+    "eser": "Boilersuit2",
+    "sahip": "User Stuz on en.wikipedia",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Boilersuit2.jpg"
+  },
+  {
+    "dosya": "mese-masa.jpg",
+    "konu": "Ahşap yemek masası",
+    "eser": "2008-04-13 Expandable table compact",
+    "sahip": "Ildar Sagdejev ( Specious )",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:2008-04-13_Expandable_table_compact.jpg"
+  },
+  {
+    "dosya": "saklama-kabi.jpg",
+    "konu": "Plastik saklama kabı",
+    "eser": "Jaren 60 2007-119-048 (15020697413)",
+    "sahip": "Studio Alijn",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Jaren_60_2007-119-048_(15020697413).jpg"
+  },
+  {
+    "dosya": "cnc-parca.jpg",
+    "konu": "CNC ile işlenmiş metal parça",
+    "eser": "Kupplungsnabe mit Innenverzahnung01",
+    "sahip": "Dirk Gräfe",
+    "lisans": "CC BY-SA 2.0 de",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Kupplungsnabe_mit_Innenverzahnung01.JPG"
+  },
+  {
+    "dosya": "kuru-kayisi.jpg",
+    "konu": "Kuru kayısı",
+    "eser": "Kuqa white apricots",
+    "sahip": "Fumikas Sagisavas",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Kuqa_white_apricots.jpg"
+  },
+  {
+    "dosya": "sokak-armaturu.jpg",
+    "konu": "Sokak aydınlatma armatürü",
+    "eser": "Moscow, Bolotnaya Embankment footbridge, lanterns, Oct 2026 07",
+    "sahip": "Retired electrician",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Moscow,_Bolotnaya_Embankment_footbridge,_lanterns,_Oct_2026_07.jpg"
+  },
+  {
+    "dosya": "deri-canta.jpg",
+    "konu": "Deri kadın çantası",
+    "eser": "Leather handbag by Les cuirs d'Agathe (DSC07738)",
+    "sahip": "Trougnouf (Benoit Brummer) , Les cuirs d'Agathe",
+    "lisans": "CC BY 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg"
+  },
+  {
+    "dosya": "havlu-seti.jpg",
+    "konu": "Havlu",
+    "eser": "Towels-2822910 960 720",
+    "sahip": "Johan Jim",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Towels-2822910_960_720.jpg"
+  },
+  {
+    "dosya": "otel-havlusu.jpg",
+    "konu": "Katlanmış havlular",
+    "eser": "Zusammengelegte Handtücher",
+    "sahip": "User:Mattes",
+    "lisans": "Kamu malı",
+    "lisansAdresi": null,
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg"
+  },
+  {
+    "dosya": "sivi-sabun.jpg",
+    "konu": "Pompalı sıvı sabun şişesi",
+    "eser": "Soap dispenser 2017 C1",
+    "sahip": "Fructibus",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Soap_dispenser_2017_C1.jpg"
+  },
+  {
+    "dosya": "el-sabunu.jpg",
+    "konu": "Sıvı el sabunu",
+    "eser": "Pexels-pixabay-433624",
+    "sahip": "congerdesign",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Pexels-pixabay-433624.jpg"
+  },
+  {
+    "dosya": "cephe-paneli.jpg",
+    "konu": "Sandviç cephe panelleri",
+    "eser": "7-hadveli-cati-sandvic-paneli",
+    "sahip": "360dsgn",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:7-hadveli-cati-sandvic-paneli.jpg"
+  },
+  {
+    "dosya": "forma-sort.jpg",
+    "konu": "Spor forması",
+    "eser": "Equipación oficial de porteros del Murales F.C",
+    "sahip": "Murales FC",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Equipaci%C3%B3n_oficial_de_porteros_del_Murales_F.C.jpg"
+  },
+  {
+    "dosya": "okul-sirasi.jpg",
+    "konu": "Okul sıraları ve sandalyeler",
+    "eser": "34 кабинет",
+    "sahip": "eropdfklcvnm",
+    "lisans": "Kamu malı",
+    "lisansAdresi": null,
+    "sayfa": "https://commons.wikimedia.org/wiki/File:34_%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82.jpg"
+  },
+  {
+    "dosya": "bez-torba.jpg",
+    "konu": "Bez torba",
+    "eser": "Totebag",
+    "sahip": "Duphyc",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Totebag.jpg"
+  },
+  {
+    "dosya": "celik-mutfak.jpg",
+    "konu": "Paslanmaz çelik mutfak",
+    "eser": "Kitchen at CIA Copia",
+    "sahip": "Shrinks99",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Kitchen_at_CIA_Copia.jpg"
+  },
+  {
+    "dosya": "bebek-zibin.jpg",
+    "konu": "Bebek zıbını",
+    "eser": "Baby Onesie (49876451731)",
+    "sahip": "Ajay Suresh from New York, NY, USA",
+    "lisans": "CC BY 2.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Baby_Onesie_(49876451731).jpg"
+  },
+  {
+    "dosya": "bahce-mobilyasi.jpg",
+    "konu": "Metal bahçe mobilyası",
+    "eser": "Garden furniture at Nuthurst West Sussex England",
+    "sahip": "Acabashi",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Garden_furniture_at_Nuthurst_West_Sussex_England.jpg"
+  },
+  {
+    "dosya": "ahsap-palet.jpg",
+    "konu": "Ahşap paletler",
+    "eser": "Wooden-pallets stacked 8",
+    "sahip": "W.carter",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Wooden-pallets_stacked_8.jpg"
+  },
+  {
+    "dosya": "led-aydinlatma.jpg",
+    "konu": "LED tavan aydınlatması",
+    "eser": "3000K LED T-Bar Ceiling Light",
+    "sahip": "Rintojiang",
+    "lisans": "CC BY 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:3000K_LED_T-Bar_Ceiling_Light.JPG"
+  },
+  {
+    "dosya": "led-panel.jpg",
+    "konu": "60x60 LED tavan paneli",
+    "eser": "LED T-bar ceiling light",
+    "sahip": "Rintojiang",
+    "lisans": "CC BY 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:LED_T-bar_ceiling_light.JPG"
+  },
+  {
+    "dosya": "aycicek-yagi.jpg",
+    "konu": "Şişede ayçiçek yağı",
+    "eser": "2022 sunflower oil - manufacturing dates 01",
+    "sahip": "Retired electrician",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:2022_sunflower_oil_-_manufacturing_dates_01.jpg"
+  },
+  {
+    "dosya": "makarna.jpg",
+    "konu": "Makarna",
+    "eser": "Fusilli bulk",
+    "sahip": "Popo le Chien",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Fusilli_bulk.jpg"
+  },
+  {
+    "dosya": "insaat-demiri.jpg",
+    "konu": "Nervürlü inşaat demiri",
+    "eser": "A bunch of rebar",
+    "sahip": "W.carter",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar.jpg"
+  },
+  {
+    "dosya": "koli-bandi.jpg",
+    "konu": "Koli bandı",
+    "eser": "Packtape",
+    "sahip": "Esquilo",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Packtape.jpg"
+  },
+  {
+    "dosya": "strec-film.jpg",
+    "konu": "Streç filmle sarılı paletler",
+    "eser": "Warehouse goods",
+    "sahip": "ProjectManhattan",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Warehouse_goods.jpg"
+  },
+  {
+    "dosya": "camasir-suyu.jpg",
+    "konu": "Bidonda çamaşır suyu",
+    "eser": "Eau-de-Javel-deutsch-3",
+    "sahip": "Chianti",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Eau-de-Javel-deutsch-3.jpg"
+  },
+  {
+    "dosya": "penye-tisort.jpg",
+    "konu": "Baskısız tişörtler",
+    "eser": "T-SHIRTS",
+    "sahip": "NNU-11-Zaclee",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:T-SHIRTS.jpg"
+  },
+  {
+    "dosya": "is-ayakkabisi.jpg",
+    "konu": "Çelik burunlu iş ayakkabısı",
+    "eser": "S3 safety footwear",
+    "sahip": "Francis Flinch",
+    "lisans": "CC BY 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:S3_safety_footwear.jpg"
+  },
+  {
+    "dosya": "seramik-fayans.jpg",
+    "konu": "Seramik duvar karosu",
+    "eser": "Azabujuban station Oedo platform wall tiles",
+    "sahip": "Tyuvc",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Azabujuban_station_Oedo_platform_wall_tiles.jpg"
+  },
+  {
+    "dosya": "ofis-sandalyesi.jpg",
+    "konu": "Ofis sandalyesi",
+    "eser": "Sæde",
+    "sahip": "Cobracs999",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:S%C3%A6de.jpg"
+  },
+  {
+    "dosya": "ofis-sandalyeleri.jpg",
+    "konu": "Döner ofis sandalyesi",
+    "eser": "Židle na kolečkách",
+    "sahip": "Dezidor",
+    "lisans": "CC BY 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:%C5%BDidle_na_kole%C4%8Dk%C3%A1ch.jpg"
+  },
+  {
+    "dosya": "galvaniz-sac.jpg",
+    "konu": "Sac ruloları",
+    "eser": "PuralCoils",
+    "sahip": "Jukka Male",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:PuralCoils.jpg"
+  },
+  {
+    "dosya": "yukselen-masa.jpg",
+    "konu": "Yüksekliği ayarlanan çalışma masası",
+    "eser": "Height adjustable workstation",
+    "sahip": "U3145851",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Height_adjustable_workstation.jpg"
+  },
+  {
+    "dosya": "koli.jpg",
+    "konu": "Oluklu mukavva koli",
+    "eser": "Cardbord box 001",
+    "sahip": "Renmontom",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Cardbord_box_001.jpg"
+  },
+  {
+    "dosya": "nevresim.jpg",
+    "konu": "Nevresim takımı",
+    "eser": "Bed in Seattle hotel",
+    "sahip": "Liz Lawley",
+    "lisans": "CC BY-SA 2.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Bed_in_Seattle_hotel.jpg"
+  },
+  {
+    "dosya": "is-eldiveni.jpg",
+    "konu": "İş eldiveni",
+    "eser": "Chainsaw gloves",
+    "sahip": "Andy Dingley",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Chainsaw_gloves.JPG"
+  },
+  {
+    "dosya": "arsiv-dolabi.jpg",
+    "konu": "Metal dosya dolabı",
+    "eser": "Filing Cabinets",
+    "sahip": "MarkBuckawicki",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Filing_Cabinets.jpg"
+  },
+  {
+    "dosya": "kablo.jpg",
+    "konu": "3x2,5 mm bakır kablo",
+    "eser": "Electric guide 3×2.5 mm",
+    "sahip": "Petar Milošević",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Electric_guide_3%C3%972.5_mm.jpg"
+  },
+  {
+    "dosya": "polar-mont.jpg",
+    "konu": "Polar mont",
+    "eser": "Fleecejacke 3",
+    "sahip": "Ryj",
+    "lisans": "Kamu malı",
+    "lisansAdresi": null,
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Fleecejacke_3.jpg"
+  },
+  {
+    "dosya": "calisma-masasi.jpg",
+    "konu": "Çalışma masası",
+    "eser": "Laptop on desk book stacks (Unsplash)",
+    "sahip": "freddie marriage fredmarriage",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg"
+  },
+  {
+    "dosya": "bulgur.jpg",
+    "konu": "Bulgur",
+    "eser": "Bulgur",
+    "sahip": "Myself",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Bulgur.jpg"
+  },
+  {
+    "dosya": "deri-kemer.jpg",
+    "konu": "Deri kemer",
+    "eser": "Germany Belt-and-Buckle-02",
+    "sahip": "CEphoto, Uwe Aranas",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Germany_Belt-and-Buckle-02.jpg"
+  },
+  {
+    "dosya": "yuzey-temizleyici.jpg",
+    "konu": "Yüzey temizleyici",
+    "eser": "Spray cleaner",
+    "sahip": "BEtech4856",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Spray_cleaner.jpg"
+  },
+  {
+    "dosya": "cimento.jpg",
+    "konu": "Çimento torbaları",
+    "eser": "Stockage de ciments",
+    "sahip": "Oussama zrafi",
+    "lisans": "CC BY-SA 3.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Stockage_de_ciments.JPG"
+  },
+  {
+    "dosya": "pike.jpg",
+    "konu": "Pamuklu battaniye",
+    "eser": "Cotton blankets",
+    "sahip": "Libazsourcing",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Cotton_blankets.jpg"
+  },
+  {
+    "dosya": "pet-sise.jpg",
+    "konu": "Etiketsiz PET şişe",
+    "eser": "Blue Waters bottle no label",
+    "sahip": "999real",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Blue_Waters_bottle_no_label.jpg"
+  },
+  {
+    "dosya": "sensorlu-armatur.jpg",
+    "konu": "Hareket sensörlü lamba",
+    "eser": "Motion sensor light",
+    "sahip": "Santeri Viinamäki",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Motion_sensor_light.jpg"
+  },
+  {
+    "dosya": "civata-seti.jpg",
+    "konu": "Cıvata ve somun takımı",
+    "eser": "Aneka Macam Mur dan Baut",
+    "sahip": "Herusutimbul",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Aneka_Macam_Mur_dan_Baut.jpg"
+  },
+  {
+    "dosya": "paslanmaz-boru.jpg",
+    "konu": "Kaynaklı paslanmaz boru",
+    "eser": "Stainless pipe weld joints",
+    "sahip": "Flattrackers and Caferacers Parts and bikebuilds",
+    "lisans": "CC BY-SA 2.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Stainless_pipe_weld_joints.jpg"
+  },
+  {
+    "dosya": "atolye.jpg",
+    "konu": "Raflarda iplik makaraları",
+    "eser": "Colorful thread spools (Unsplash)",
+    "sahip": "Annie Spratt anniespratt",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Colorful_thread_spools_(Unsplash).jpg"
+  },
+  {
+    "dosya": "metal.jpg",
+    "konu": "Torna tezgâhı",
+    "eser": "Metal lathe. School workshop",
+    "sahip": "Oleg Bor",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Metal_lathe._School_workshop.jpg"
+  },
+  {
+    "dosya": "palet.jpg",
+    "konu": "Ahşap paletler",
+    "eser": "Wooden-pallets stacked 6",
+    "sahip": "W.carter",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Wooden-pallets_stacked_6.jpg"
+  },
+  {
+    "dosya": "alici.jpg",
+    "konu": "Mağazada askıdaki giysiler",
+    "eser": "Hangers in a clothes store (Unsplash)",
+    "sahip": "Artificial Photography artificialphotography",
+    "lisans": "CC0",
+    "lisansAdresi": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Hangers_in_a_clothes_store_(Unsplash).jpg"
+  },
+  {
+    "dosya": "toptanci.jpg",
+    "konu": "Raflı depo",
+    "eser": "Palletstellingen in een warehouse met framebescherming",
+    "sahip": "Holland Storage Solutions",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Palletstellingen_in_een_warehouse_met_framebescherming.jpg"
+  },
+  {
+    "dosya": "uretici.jpg",
+    "konu": "CNC freze tezgâhı",
+    "eser": "Makino-S33-MachiningCenter-example",
+    "sahip": "Glenn McKechnie",
+    "lisans": "CC BY-SA 2.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Makino-S33-MachiningCenter-example.jpg"
+  }
+]

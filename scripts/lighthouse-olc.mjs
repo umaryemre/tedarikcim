@@ -1,4 +1,4 @@
-// Akış, ilan ayrıntısı, karşılaştırma ve sipariş ekranını Lighthouse ile telefon
+// Ana sayfa, akış, ilan ayrıntısı, karşılaştırma ve sipariş ekranını Lighthouse ile telefon
 // ayarında ölçer. Yalnızca yerel ortam içindir; örnek veri yüklü olmalıdır.
 //
 //   npm install --no-save lighthouse@13.9.1
@@ -53,6 +53,7 @@ if (!anlasma.data) {
 }
 
 const sayfalar = [
+  ["Ana sayfa", "/"],
   ["Akış", "/akis"],
   ["İlan ayrıntısı", `/gonderi/${talep.id}`],
   ["Karşılaştırma", `/gonderi/${talep.id}/teklifler`],

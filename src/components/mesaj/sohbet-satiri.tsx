@@ -18,12 +18,12 @@ export function SohbetSatiri({
   return (
     <Link
       href={`/mesajlar/${sohbet.id}`}
-      className="flex flex-col gap-1 rounded-lg border p-4 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex flex-col gap-1 rounded-lg border bg-card p-4 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold wrap-anywhere">{karsiAd}</span>
         {sohbet.okunmamis > 0 && (
-          <Rozet simge={MessageCircle} className="border-primary text-primary">
+          <Rozet simge={MessageCircle} className="bg-primary-zemin text-primary">
             {`${sayacYaz(sohbet.okunmamis)} okunmamış`}
           </Rozet>
         )}

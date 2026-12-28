@@ -47,9 +47,9 @@ async function Icerik() {
         <li key={yol}>
           <Link
             href={yol}
-            className="flex h-full flex-col gap-2 rounded-lg border p-4 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-full flex-col gap-2 rounded-lg border bg-card p-4 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex items-center gap-2 text-2xl font-semibold tabular-nums">
+            <span className="flex items-center gap-2 text-3xl font-bold tabular-nums">
               <Simge aria-hidden className={sayi > 0 ? "size-6 text-warning" : "size-6 text-muted-foreground"} />
               {sayiYaz(sayi)}
             </span>
