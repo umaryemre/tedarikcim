@@ -62,14 +62,17 @@ export async function dumanDenetle(adres, { yerel = false, getir = fetch } = {})
       "http adresi https'e yönleniyor",
       http.hata ?? `HTTP ${http.status} → ${hedef || "yok"}`,
     );
-    const ikiz = taban.host.startsWith("www.") ? taban.host.slice(4) : `www.${taban.host}`;
-    const www = await iste(`https://${ikiz}/`);
-    const wwwHedef = www.headers?.get("location") ?? "";
-    kayit(
-      [301, 307, 308].includes(www.status) && wwwHedef.startsWith(koken) ? "gecti" : "hata",
-      `${ikiz} tek adrese yönleniyor`,
-      www.hata ?? `HTTP ${www.status} → ${wwwHedef || "yok"}`,
-    );
+    // Ücretsiz vercel.app alt adresinin www ikizi yoktur.
+    if (!taban.host.endsWith(".vercel.app")) {
+      const ikiz = taban.host.startsWith("www.") ? taban.host.slice(4) : `www.${taban.host}`;
+      const www = await iste(`https://${ikiz}/`);
+      const wwwHedef = www.headers?.get("location") ?? "";
+      kayit(
+        [301, 307, 308].includes(www.status) && wwwHedef.startsWith(koken) ? "gecti" : "hata",
+        `${ikiz} tek adrese yönleniyor`,
+        www.hata ?? `HTTP ${www.status} → ${wwwHedef || "yok"}`,
+      );
+    }
   }
 
   // 3. Açık sayfalar
@@ -100,7 +103,7 @@ export async function dumanDenetle(adres, { yerel = false, getir = fetch } = {})
     kayit("hata", "Paylaşım görseli bu adresten yükleniyor", "og:image yok");
   }
   // Next.js yazı tipini Link başlığıyla ve sayfa içinde önceden yükletir.
-  const yaziTipi = /\/_next\/static\/media\/[^"'\\\s>;]+\.woff2/.exec(`${ana.headers.get("link") ?? ""} ${html}`)?.[0];
+  const yaziTipi = /\/_next\/static\/(?:immutable\/)?media\/[^"'\\\s>;]+\.woff2/.exec(`${ana.headers.get("link") ?? ""} ${html}`)?.[0];
   if (yaziTipi) {
     const dosya = await iste(new URL(yaziTipi, koken).href);
     kayit(dosya.status === 200 ? "gecti" : "hata", "Yazı tipi dosyası yükleniyor", dosya.hata ?? `HTTP ${dosya.status}`);
