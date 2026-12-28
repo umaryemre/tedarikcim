@@ -1,6 +1,6 @@
 # Tedarikçim
 
-Alıcıyı üretici ve toptancıyla buluşturan Türkçe B2B platform. Next.js (App Router) + TypeScript + Tailwind; Supabase ve Claude API sonraki fazlarda eklenir.
+Alıcıyı üretici ve toptancıyla buluşturan Türkçe B2B platform. Next.js (App Router) + TypeScript + Tailwind; veritabanı Supabase, yapay zekâ önerileri Venice API.
 
 ## Önce oku
 

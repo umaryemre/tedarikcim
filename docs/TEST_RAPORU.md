@@ -166,12 +166,12 @@ Canlı projede, Faz 16'da yapılmalı:
 | Yarıda kesilen gönderim (dekontlu kapora) | "Sunucuya ulaşılamadı…" iletisi; düğme açık; yeniden gönderince kaydolur | İlk denemede hata ekranı (B1) → düzeltildi | Geçti |
 | Çevrimdışı gönderim | Aynı ileti; yazılanlar durur; bağlantı gelince gönderilir | İlk denemede hata ekranı (B1) → düzeltildi | Geçti |
 | Yavaş bağlantı | Ölçüm aşağıda; 20 sn altında kullanılabilir | 0,6–1,3 sn | Geçti |
-| Claude anahtarı yok | İlan formunda "Yapay zekâ önerisi şu anda kapalı…"; öneri ucu 4xx döner, model çağrılmaz | Aynı | Geçti |
+| Yapay zekâ anahtarı yok | İlan formunda "Yapay zekâ önerisi şu anda kapalı…"; öneri ucu 4xx döner, model çağrılmaz | Aynı | Geçti |
 | Supabase canlı bağlantısı kurulamaz | Sohbette "Canlı bağlantı kurulamadı…" uyarısı; mesaj yine gönderilir | Aynı | Geçti |
 | Klavye (3 test) | Yalnızca Tab, yazma ve Enter ile giriş; karşılaştırmada kabul düğmesine ulaşma, odak çerçevesi; Escape pencereyi kapatır ve odak düğmeye döner; seçenek grubu ok tuşuyla değişir; telefonda menü etkin sayfayı gösterir | Menü maddesi ilk denemede kaldı (B3) → düzeltildi | Geçti |
 | Ekran gezintisi (`ekranlar`, 15 test) | Dört rol ve ziyaretçi, 47 adres, üç genişlik | Sorun yok | Geçti |
 
-Claude API'nin hata, zaman aşımı ve iptal durumları uçtan uca değil, birim testlerinde taklit sağlayıcıyla denenir (`src/lib/ai/oneri.test.ts`); gerçek çağrı yapılmaz.
+Yapay zekâ servisinin (28 Aralık 2026'dan beri Venice API) hata, zaman aşımı ve iptal durumları uçtan uca değil, birim testlerinde taklit sağlayıcıyla denenir (`src/lib/ai/oneri.test.ts`); gerçek çağrı yapılmaz.
 
 ### Supabase sunucudan erişilemezken
 

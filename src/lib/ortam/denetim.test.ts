@@ -57,7 +57,7 @@ describe("ortamiDenetle", () => {
     expect(
       adlar({
         ...TAM,
-        AI_TALEP_MODELI: "gpt-4",
+        AI_TALEP_MODELI: "model adı",
         AI_PARCA_MODELI: "claude-sonnet-5-5",
         AI_GUNLUK_KOTA: "yirmi",
         AI_SAGLAYICI: "gercek",

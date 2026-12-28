@@ -30,7 +30,7 @@ alwaysApply: true
 ## Gizli anahtarlar
 - Anahtarlar yalnızca `.env*` dosyalarındadır ve depoya girmez. `.env.example` yalnızca değişken adlarını taşır.
 - `NEXT_PUBLIC_` öneki yalnızca tarayıcının görmesinde sakınca olmayan değerlere verilir.
-- Supabase yönetici anahtarı ve Claude API anahtarı yalnızca sunucuda çalışan dosyalarda okunur.
+- Supabase yönetici anahtarı ve Venice API anahtarı yalnızca sunucuda çalışan dosyalarda okunur.
 - Hata mesajına ve günlüğe anahtar, parola, vergi numarası ya da IBAN yazılmaz.
 
 ## Hız sınırı

@@ -40,7 +40,7 @@ Platformda dört rol vardır: **alıcı** (ürettirmek ya da toptan almak isteye
 | Veritabanı, kimlik, dosya, anlık mesaj | Supabase: PostgreSQL (pgvector ile), Auth, Storage, Realtime |
 | Arayüz | Tailwind CSS ve shadcn/ui bileşenleri |
 | Girdi doğrulama | Zod |
-| Yapay zekâ | Claude API |
+| Yapay zekâ | Venice API (Claude modelleri) |
 | Test | Vitest (iş mantığı) ve Playwright (uçtan uca) |
 | Yayın | Vercel ve Supabase |
 
@@ -56,7 +56,7 @@ flowchart LR
     N --> D[Supabase Storage<br/>vergi levhası, dekont]
     S --> R[Supabase Realtime<br/>mesaj ve bildirim]
     R --> K
-    N --> AI[AI katmanı<br/>Claude API]
+    N --> AI[AI katmanı<br/>Venice API]
     AI -->|yalnızca öneri| N
     S -->|metin ve vektör araması| N
 ```
@@ -65,7 +65,7 @@ flowchart LR
 
 Uygulama dört katmanda denenir:
 
-- **Birim testleri (Vitest, yaklaşık 500 test):** fiyat ve kapora hesabı, sipariş durum geçişleri, telefon ve IBAN maskeleme, vergi numarası, yapay zekâ çıktısının denetimi gibi iş kuralları. Claude API bu testlerde taklit edilir; gerçek çağrı yapılmaz.
+- **Birim testleri (Vitest, yaklaşık 500 test):** fiyat ve kapora hesabı, sipariş durum geçişleri, telefon ve IBAN maskeleme, vergi numarası, yapay zekâ çıktısının denetimi gibi iş kuralları. Venice API bu testlerde taklit edilir; gerçek çağrı yapılmaz.
 - **Yetki testleri (327 test):** gerçek yerel veritabanında her tablo dört rol ve ziyaretçiyle denenir; kimse başkasının kaydına erişemez.
 - **Uçtan uca testler (Playwright, 37 test):** dört temel akış gerçek tarayıcıda baştan sona yürütülür: kayıt, e-posta onayı, doğrulama başvurusu ve yönetici onayı; talep, üç firmadan aynı anda teklif, karşılaştırma ve kabul; kapora, numune, üretim, teslim ve puanlama; itiraz ve yönetici kararı. Aynı takım uç durumları da zorlar: düğmeye çift basma, iki sekmede aynı işlem, yarıda kesilen ya da çevrimdışı gönderim, süresi dolmuş oturum, çok uzun ve emojili metin, sıfır ve aşırı büyük sayı, yavaş bağlantı, yapay zekâ anahtarının ve Supabase'in canlı bağlantısının olmaması. Her ekran 360, 768 ve 1280 piksel genişlikte taşma, başlık düzeni, yazı boyutu ve erişilebilirlik (WCAG 2.1 AA) açısından otomatik denetlenir; her testin sonunda tarayıcı konsolunda hata olmadığı doğrulanır.
 - **Ölçüm:** Lighthouse ile sayfa hızı ve 10.000 ilanlık veride sorgu süreleri.

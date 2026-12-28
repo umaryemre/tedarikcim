@@ -21,7 +21,7 @@ Ortam değişkenlerinde 1 eksik ya da yanlış değer var; uygulama veritabanın
 | `NEXT_PUBLIC_SITE_URL` | boş (localhost:3000) | `https://<alan-adı>` | Alan adı; `www` ile ya da onsuz, hangisi seçildiyse |
 | `NEXT_PUBLIC_ILETISIM_EPOSTA` | boş | KVKK başvuru adresi | Kullanıcı belirler |
 | `NEXT_PUBLIC_ORNEK_VERI` | boş | `1` (tanıtım sürümü) | Her sayfada "Tanıtım sürümü… örnek veridir" şeridi |
-| `ANTHROPIC_API_KEY` | boş (öneriler kapalı) | isteğe bağlı | console.anthropic.com |
+| `VENICE_API_KEY` | boş (öneriler kapalı) | isteğe bağlı | venice.ai/settings/api |
 | `AI_TALEP_MODELI`, `AI_PARCA_MODELI` | boş | boş ya da model kimliği | Varsayılan `claude-haiku-5-5`, `claude-sonnet-5-5` |
 | `AI_GUNLUK_KOTA` | boş (20) | 20 ya da bütçeye göre | — |
 | `AI_SAGLAYICI` | `sahte` olabilir | **boş** (yayında yok sayılır) | — |
@@ -100,13 +100,13 @@ psql "$CANLI_VERITABANI" -v ON_ERROR_STOP=1 -v ornek_parola="$ORNEK_PAROLA" -f .
 - Örnek hesap parolasını (`ORNEK_PAROLA`) parola yöneticisinde saklayın; sunumda gösterilecek tek parola budur. Hesaplar: `demo.alici@…`, `demo.uretici@…`, `demo.toptanci@…` (alan adı yukarıda).
 - Yükledikten sonra `scripts/canli-denetim.sql`'i yineleyin.
 
-### 3.4 Claude API (isteğe bağlı, kullanıcı yapar)
+### 3.4 Venice API (isteğe bağlı, kullanıcı yapar)
 
 Anahtar yoksa yapay zekâ önerisi "şu anda kapalı" görünür, ilan elle açılır; bu bir hata değildir. Açmak için:
 
-1. console.anthropic.com → API Keys: yalnızca bu proje için bir anahtar üretin (adı ör. `tedarikcim-canli`).
-2. **Settings → Limits: aylık harcama sınırı** tanımlayın (ör. 10 USD) ve uyarı e-postasını açın. Uygulama ayrıca kullanıcı başına günde 20 öneriyle sınırlar (`AI_GUNLUK_KOTA`).
-3. Vercel'de `ANTHROPIC_API_KEY` (Production) ve isteğe bağlı model kimlikleri (`AI_TALEP_MODELI`, `AI_PARCA_MODELI`; ör. `claude-sonnet-5-5`); yeniden dağıtın.
+1. venice.ai/settings/api: yalnızca bu proje için **Inference Only** türünde bir anahtar üretin (adı ör. `tedarikcim-canli`). Hesapta bakiye olmalıdır.
+2. Anahtarı oluştururken **harcama sınırı** verin (ör. ayda 10 USD). USD harcamasını tamamen kapatmayın; sınır sıfır olur ve istekler 402 döner. Uygulama ayrıca kullanıcı başına günde 20 öneriyle sınırlar (`AI_GUNLUK_KOTA`).
+3. Vercel'de `VENICE_API_KEY` (Production) ve isteğe bağlı model kimlikleri (`AI_TALEP_MODELI`, `AI_PARCA_MODELI`; ör. `claude-sonnet-5-5`); yeniden dağıtın.
 
 ## 4. Canlıya geçiş denetim listesi
 
@@ -154,7 +154,7 @@ npx supabase db dump --linked --data-only -f .canli/yedek-veri-$(date +%Y%m%d).s
 - Canlıya geçiş yüklemeden önce yedek alınır (yukarıda).
 - Veri silen ya da sütun kaldıran değişiklik iki adımda yapılır: önce kod eski sütunu kullanmayı bırakır ve yayına alınır, sonra sütun kaldırılır. Böylece kod geri alınınca veritabanı uyumlu kalır.
 
-**Gizli anahtar sızarsa:** Supabase → Project Settings → API Keys'te anahtarı iptal edip yenisini üretin; Vercel'de güncelleyip yeniden dağıtın. Anthropic anahtarı için console.anthropic.com'da aynısı. Anahtar git geçmişine girdiyse geçmişi yeniden yazmak yetmez; anahtar mutlaka yenilenir.
+**Gizli anahtar sızarsa:** Supabase → Project Settings → API Keys'te anahtarı iptal edip yenisini üretin; Vercel'de güncelleyip yeniden dağıtın. Venice anahtarı için venice.ai/settings/api'de aynısı. Anahtar git geçmişine girdiyse geçmişi yeniden yazmak yetmez; anahtar mutlaka yenilenir.
 
 ## 6. Sürüm etiketi
 
@@ -180,7 +180,7 @@ git push origin v1.0.0
 - **Benzerlik araması canlıda kapalı (`AI_VEKTOR=kapali`).** Yerel vektör modeli yaklaşık 215 MB indirir ve `onnxruntime-node` ister; sunucusuz işlevin boyut ve süre sınırına takılır. Arama ve eşleştirme sözcüklerle çalışır (`src/lib/ai/vektor.ts`). Teslim için gerekmez; istenirse ileride ayrı bir sunucuda `npm run ai:vektor` ile hesaplanır.
 - **`pg_cron`:** süresi dolan puanları açan iş canlıda çalışmazsa tek taraflı puan gizli kalır; `canli-denetim.sql` 5. ve 6. satırları denetler.
 - **Supabase ücretsiz planı** bir hafta etkinlik olmazsa projeyi duraklatır; sunumdan bir gün önce siteyi açıp `canli-denetim.sql` çalıştırın, duraklatıldıysa panelden "Restore" edin.
-- Yasal metinler taslaktır (Faz 15): yayından önce hukukçuya okutulmalı, VERBİS ve yurt dışına aktarım (Supabase, Vercel, Anthropic) için açık rıza gereği değerlendirilmelidir.
+- Yasal metinler taslaktır (Faz 15): yayından önce hukukçuya okutulmalı, VERBİS ve yurt dışına aktarım (Supabase, Vercel, Venice ve arkasındaki model sağlayıcısı Anthropic) için açık rıza gereği değerlendirilmelidir.
 
 ## 9. Kullanıcının yapması gerekenler (özet, sırasıyla)
 
@@ -190,6 +190,6 @@ git push origin v1.0.0
 4. Alan adı, DNS, SSL, `www`/çıplak yönlendirmesi, `NEXT_PUBLIC_SITE_URL` (3.2/5–6).
 5. KVKK başvuru adresi (`NEXT_PUBLIC_ILETISIM_EPOSTA`), veri sorumlusunun adı, hukukçu okuması.
 6. Örnek veri ve parolası (3.3).
-7. İsteğe bağlı: Claude API anahtarı ve **aylık harcama sınırı** (3.4).
+7. İsteğe bağlı: Venice API anahtarı ve **aylık harcama sınırı** (3.4).
 8. Duman testleri, gerçek telefon, Lighthouse, geri dönüş provası, ilk yedek (4. bölüm, 6–11).
 9. README künyesi (canlı adres, teslim tarihi), `v1.0.0` etiketi (6. bölüm), [TESLIM.md](TESLIM.md) son kontrol.

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parcaCiktisi, parcaGorevi, talepCiktisi, talepGorevi } from "./gorevler";
+import { parcaGorevi, talepGorevi } from "./gorevler";
 import { uret } from "./oneri";
 import type { ModelIstegi, Saglayici } from "./saglayici";
 import { sahteSaglayici } from "./sahte";
@@ -165,11 +165,4 @@ describe("komut enjeksiyonu", () => {
     });
     expect(sonuc).toEqual({ urun: "Masa", olcu: null, malzeme: null, adet: null, teslim_tarihi: null, sorular: [] });
   });
-});
-
-it("çıktı şemaları modele gönderilebilir JSON şemasına çevrilir", async () => {
-  const { zodOutputFormat } = await import("@anthropic-ai/sdk/helpers/zod");
-  for (const sema of [talepCiktisi, parcaCiktisi]) {
-    expect(zodOutputFormat(sema).schema).toMatchObject({ type: "object", additionalProperties: false });
-  }
 });
