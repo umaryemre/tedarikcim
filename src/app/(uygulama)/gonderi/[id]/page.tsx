@@ -27,7 +27,12 @@ type Ozellikler = PageProps<"/gonderi/[id]">;
 
 export async function generateMetadata({ params }: Ozellikler): Promise<Metadata> {
   const gonderi = await gonderiOku((await params).id);
-  return { title: gonderi?.baslik ?? "İlan bulunamadı" };
+  if (!gonderi) return { title: "İlan bulunamadı" };
+  const aciklama = gonderi.aciklama?.replace(/\s+/g, " ").trim();
+  return {
+    title: gonderi.baslik,
+    description: aciklama ? aciklama.slice(0, 155) : `${gonderi.baslik}: Tedarikçim'de ilan ayrıntısı.`,
+  };
 }
 
 export default function GonderiSayfasi({ params, searchParams }: Ozellikler) {

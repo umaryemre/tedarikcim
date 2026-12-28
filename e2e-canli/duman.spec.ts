@@ -71,7 +71,10 @@ test.describe("akış", () => {
       .fill("Ofis için 250 adet, 140x70 cm elektrikli yükselen masa istiyoruz; çelik iskelet, MDF tabla.");
     await sayfa.getByRole("button", { name: "Öneri al" }).click();
     await expect(sayfa.getByText(/Öneri hazır/)).toBeVisible({ timeout: 90_000 });
-    test.info().annotations.push({ type: "yapay zekâ", description: "öneri geldi" });
+    await sayfa.getByLabel("Başlık").fill("Elektrikli yükselen ofis masası");
+    await sayfa.getByRole("button", { name: "Parçalara ayır" }).click();
+    await expect(sayfa.getByRole("button", { name: "Parçaları listeye ekle" })).toBeVisible({ timeout: 90_000 });
+    test.info().annotations.push({ type: "yapay zekâ", description: "talep ve parça önerisi geldi" });
     await sayfa.context().close();
   });
 

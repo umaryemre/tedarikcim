@@ -117,7 +117,7 @@ Sırayla işaretlenir; sonuçlar [TEST_RAPORU.md](TEST_RAPORU.md) → "Canlı te
 2. [ ] Supabase projesi, geçişler, kimlik ayarları, SMTP (3.1/1–6).
 3. [ ] Yönetici hesabı (3.1/7) ve `canli-denetim.sql` 11/11 `tamam` (3.1/8).
 4. [ ] Vercel, bölge, değişkenler, alan adı, SSL "Valid Configuration" (3.2).
-5. [ ] Örnek veri yüklendi, denetim yinelendi (3.3).
+5. [x] Örnek veri yüklendi, denetim yinelendi (3.3).
 6. [ ] **HTTP duman testi:** `npm run canli:duman -- https://<alan-adı>` → `0 hata` (https ve sertifika, http ve www yönlendirmesi, güvenlik başlıkları, açık sayfalar, robots ve site haritası, paylaşım görseli, yazı tipi, Türkçe 404, KVKK adresi, örnek veri şeridi).
 7. [ ] **Tarayıcı duman testi** (dört rolle giriş, talep → teklif → kabul → kapora ve dekont yükleme → anlık mesaj, yapay zekâ; masaüstü ve 360 px telefon benzetimi):
    ```bash
@@ -126,9 +126,9 @@ Sırayla işaretlenir; sonuçlar [TEST_RAPORU.md](TEST_RAPORU.md) → "Canlı te
    ```
    Parolaları komut satırına yazmak yerine o terminal oturumunda `read -s CANLI_ORNEK_PAROLA; export CANLI_ORNEK_PAROLA` ile girin. Test "[Duman testi]" başlıklı bir talep ve anlaşma bırakır; yönetici panelinden kaldırılabilir.
 8. [ ] **Gerçek telefonla deneme** (bir Android, bir iPhone; mobil veriyle): ana sayfa ve şerit, kayıt e-postasındaki bağlantının canlı adrese gitmesi, giriş, talep açma (klavye alanı örtmüyor), fotoğraf yükleme, teklif karşılaştırmanın kart görünümü, sohbette mesaj, menünün parmakla kaydırılması, dokunma alanlarında yanlış tıklama olmaması, yazı tipinin ve görsellerin yüklenmesi.
-9. [ ] **Lighthouse** canlı adreste (telefon ayarı): `npx lighthouse https://<alan-adı>/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --view` ya da pagespeed.web.dev; ana sayfa, `/akis`, bir ilan ayrıntısı. Sonuçlar rapora; yerel ölçümle (performans 99–100, CLS 0) karşılaştırılır.
+9. [x] **Lighthouse** canlı adreste (telefon ayarı): `npx lighthouse https://<alan-adı>/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --view` ya da pagespeed.web.dev; ana sayfa, `/akis`, bir ilan ayrıntısı. Sonuçlar rapora; yerel ölçümle (performans 99–100, CLS 0) karşılaştırılır.
 10. [ ] **Geri dönüş provası** (5. bölüm): Vercel'de bir önceki dağıtıma "Instant Rollback", sitenin açıldığını görme, sonra son dağıtımı yeniden "Promote to Production". Süre ve sonuç rapora.
-11. [ ] **İlk yedek** (5. bölüm) alındı ve güvenli yerde.
+11. [x] **İlk yedek** (5. bölüm) alındı ve güvenli yerde.
 12. [ ] `npm run belge:baglanti -- --dis` → `0 sorun`; README künyesinde canlı adres ve teslim tarihi.
 13. [ ] `main`'de `v1.0.0` etiketi (6. bölüm).
 
@@ -137,8 +137,8 @@ Sırayla işaretlenir; sonuçlar [TEST_RAPORU.md](TEST_RAPORU.md) → "Canlı te
 **Yedek alma:** Supabase ücretsiz planı günlük yedek tutmaz; **canlıya geçişten hemen sonra, her geçiş yüklemesinden önce ve teslimden önce** elle yedek alınır:
 
 ```bash
-npx supabase db dump --linked -f .canli/yedek-sema-$(date +%Y%m%d).sql
-npx supabase db dump --linked --data-only -f .canli/yedek-veri-$(date +%Y%m%d).sql
+npx supabase db dump --remote -f .canli/yedek-sema-$(date +%Y%m%d).sql
+npx supabase db dump --remote --data-only -f .canli/yedek-veri-$(date +%Y%m%d).sql
 ```
 
 `.canli/` depoya girmez. Yedek kişisel veri içerir; şifreli bir diskte saklanır, paylaşılmaz. Ücretli planda Database → Backups günlük yedekleri gösterir.
