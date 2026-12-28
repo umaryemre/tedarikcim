@@ -191,7 +191,7 @@ git push origin v1.0.0
 
 ## 8. Bilinen riskler ve kararlar
 
-- **Benzerlik araması Venice'e bağlıdır.** Firma, ürün ve talep metinleri ile aramalar vektör için Venice'e gider (telefon, e-posta, IBAN ve vergi numarası gizlenerek). Anahtar yoksa, `AI_VEKTOR=kapali` ise ya da Venice 4 saniyede yanıt vermezse arama yalnızca sözcüklerle sürer.
+- **Benzerlik araması Venice'e bağlıdır.** Firma, ürün ve talep metinleri ile aramalar vektör için Venice'e gider (telefon, e-posta, IBAN ve vergi numarası gizlenerek). Anahtar yoksa, `AI_VEKTOR=kapali` ise ya da Venice 10 saniyede yanıt vermezse arama yalnızca sözcüklerle sürer.
 - **`pg_cron`:** süresi dolan puanları açan iş canlıda çalışmazsa tek taraflı puan gizli kalır; `canli-denetim.sql` 5. ve 6. satırları denetler.
 - **Supabase ücretsiz planı** bir hafta etkinlik olmazsa projeyi duraklatır; sunumdan bir gün önce siteyi açıp `canli-denetim.sql` çalıştırın, duraklatıldıysa panelden "Restore" edin.
 - Yasal metinler taslaktır (Faz 15): yayından önce hukukçuya okutulmalı, VERBİS ve yurt dışına aktarım (Supabase, Vercel, Venice ve arkasındaki model sağlayıcısı Anthropic) için açık rıza gereği değerlendirilmelidir.

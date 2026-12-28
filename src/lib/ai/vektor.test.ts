@@ -4,7 +4,9 @@ const vektorlestir = vi.hoisted(() => vi.fn());
 const bekleyenleriIsle = vi.hoisted(() => vi.fn());
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/server", () => ({ after: vi.fn() }));
+const after = vi.hoisted(() => vi.fn());
+vi.mock("next/server", () => ({ after }));
+vi.mock("next/cache", () => ({ unstable_cache: (is: unknown) => is }));
 vi.mock("@/lib/supabase/yonetim", () => ({ yonetimIstemcisi: () => ({}) }));
 vi.mock("./vektor-modeli", async (asil) => ({
   ...(await asil<object>()),
@@ -58,12 +60,32 @@ describe("aramaVektoru", () => {
     expect(JSON.stringify(gunluk.mock.calls)).not.toContain("gizli");
   });
 
-  it("geciken servis aramayı en çok 4 saniye bekletir", async () => {
-    vektorlestir.mockReturnValue(new Promise(() => {}));
+  it("6 saniyede gelen yanıtı bekler", async () => {
+    vektorlestir.mockReturnValue(new Promise((tamam) => setTimeout(() => tamam([[1]]), 6_000)));
     const { aramaVektoru } = await yukle();
     const sonuc = aramaVektoru("masa");
-    await vi.advanceTimersByTimeAsync(4_000);
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(await sonuc).toBe("[1]");
+  });
+
+  it("kişisel veri saklama anahtarına girmez", async () => {
+    vektorlestir.mockResolvedValue([[1]]);
+    const { aramaVektoru } = await yukle();
+    await aramaVektoru("masa, beni 0532 123 45 67 numaradan arayın");
+    expect(JSON.stringify(vektorlestir.mock.calls)).not.toContain("0532");
+  });
+
+  it("geciken servis aramayı en çok 10 saniye bekletir; hesap arkada biter", async () => {
+    let bitir!: (vektorler: number[][]) => void;
+    vektorlestir.mockReturnValue(new Promise((tamam) => (bitir = tamam)));
+    after.mockClear();
+    const { aramaVektoru } = await yukle();
+    const sonuc = aramaVektoru("masa");
+    await vi.advanceTimersByTimeAsync(10_000);
     expect(await sonuc).toBeNull();
+    const arkada = after.mock.calls[0][0]();
+    bitir([[2]]);
+    expect(await arkada).toBe("[2]");
   });
 });
 
