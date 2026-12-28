@@ -18,7 +18,7 @@ export function YasalMetin({
   bolumler: readonly YasalBolum[];
 }) {
   return (
-    <article className="flex max-w-3xl flex-col gap-8">
+    <article className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <div className="flex flex-col gap-2">
         <SayfaBasligi baslik={baslik}>{ozet}</SayfaBasligi>
         <p className="text-sm text-muted-foreground">Son güncelleme: {guncelleme}</p>

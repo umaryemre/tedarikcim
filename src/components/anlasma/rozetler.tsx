@@ -25,9 +25,9 @@ const GORUNUM = {
   numune_onaylandi: { simge: ThumbsUp, renk: undefined },
   uretimde: { simge: Factory, renk: undefined },
   teslim_edildi: { simge: Truck, renk: undefined },
-  tamamlandi: { simge: PackageCheck, renk: "border-success text-success" },
+  tamamlandi: { simge: PackageCheck, renk: "bg-success-zemin text-success" },
   iptal: { simge: Ban, renk: "text-muted-foreground" },
-  itirazda: { simge: TriangleAlert, renk: "border-destructive text-destructive" },
+  itirazda: { simge: TriangleAlert, renk: "bg-destructive-zemin text-destructive" },
 };
 
 export function AnlasmaDurumuRozeti({ durum }: { durum: AnlasmaDurumu }) {
@@ -41,16 +41,16 @@ export function AnlasmaDurumuRozeti({ durum }: { durum: AnlasmaDurumu }) {
 
 export function SiraSizdeRozeti() {
   return (
-    <Rozet simge={BellRing} className="border-primary text-primary">
+    <Rozet simge={BellRing} className="bg-primary-zemin text-primary">
       Sıra sizde
     </Rozet>
   );
 }
 
 const KAPORA_GORUNUMU = {
-  bekliyor: { simge: Clock, renk: "border-warning text-warning", ad: "Onay bekliyor" },
-  onaylandi: { simge: CircleCheck, renk: "border-success text-success", ad: "Alındı" },
-  ulasmadi: { simge: CircleX, renk: "border-destructive text-destructive", ad: "Ulaşmadı" },
+  bekliyor: { simge: Clock, renk: "bg-warning-zemin text-warning", ad: "Onay bekliyor" },
+  onaylandi: { simge: CircleCheck, renk: "bg-success-zemin text-success", ad: "Alındı" },
+  ulasmadi: { simge: CircleX, renk: "bg-destructive-zemin text-destructive", ad: "Ulaşmadı" },
 };
 
 export function KaporaSonucuRozeti({ sonuc }: { sonuc: KaporaSonucu }) {

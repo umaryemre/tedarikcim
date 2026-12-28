@@ -65,7 +65,7 @@ export function FiltreCubugu({
       aria-label="İlanlarda ara"
       action="/akis"
       onSubmit={gonderildi}
-      className="flex flex-col gap-4 rounded-lg border p-4"
+      className="flex flex-col gap-4 rounded-lg border bg-card p-4"
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-ara`}>İlanlarda ara</Label>
@@ -142,7 +142,7 @@ export function FiltreCubugu({
             ))}
           </select>
         </div>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 text-sm font-medium has-checked:border-primary has-focus-visible:ring-2 has-focus-visible:ring-ring">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-card px-3 text-sm font-medium has-checked:border-primary has-checked:bg-primary-zemin has-focus-visible:ring-2 has-focus-visible:ring-ring">
           <input
             type="checkbox"
             name="dogrulanmis"

@@ -10,7 +10,7 @@ import { KaporaSonucuRozeti } from "./rozetler";
 /** Kapora adımında her zaman görünür. */
 export function ParaNotu() {
   return (
-    <p className="flex gap-2 rounded-lg border p-4">
+    <p className="flex gap-2 rounded-lg border bg-card p-4">
       <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
       <span>
         Tedarikçim para tutmaz ve ödemeye aracılık etmez. Kapora alıcıdan doğrudan firmanın banka

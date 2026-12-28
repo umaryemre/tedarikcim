@@ -41,7 +41,7 @@ function Liste({
   if (anlasmalar.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">{baslik}</h2>
+      <h2 className="text-xl font-bold">{baslik}</h2>
       <ul className={IZGARA}>
         {anlasmalar.map((anlasma) => (
           <li key={anlasma.id} className="min-w-0">

@@ -4,9 +4,9 @@ import { SIKAYET_DURUMU_ETIKETI } from "@/lib/etiketler";
 import type { SikayetDurumu } from "@/lib/sikayet/sema";
 
 const GORUNUM = {
-  yeni: { simge: Flag, renk: "border-warning text-warning" },
-  hakli: { simge: Ban, renk: "border-destructive text-destructive" },
-  yersiz: { simge: CircleCheck, renk: "border-success text-success" },
+  yeni: { simge: Flag, renk: "bg-warning-zemin text-warning" },
+  hakli: { simge: Ban, renk: "bg-destructive-zemin text-destructive" },
+  yersiz: { simge: CircleCheck, renk: "bg-success-zemin text-success" },
 };
 
 export function SikayetDurumuRozeti({ durum }: { durum: SikayetDurumu }) {

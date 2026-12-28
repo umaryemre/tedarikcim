@@ -21,10 +21,12 @@ export function BosDurum({
   baslikEtiketi: Baslik = "h2",
 }: BosDurumProps) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed px-4 py-12 text-center">
-      <Simge aria-hidden className="size-8 text-muted-foreground" />
+    <div className="flex flex-col items-center gap-4 rounded-xl border bg-card px-4 py-12 text-center">
+      <span aria-hidden className="flex size-16 items-center justify-center rounded-lg bg-primary-zemin">
+        <Simge className="size-8 text-primary" />
+      </span>
       <div className="flex max-w-md flex-col gap-2">
-        <Baslik className="text-lg font-semibold">{baslik}</Baslik>
+        <Baslik className="text-xl font-bold">{baslik}</Baslik>
         <p className="text-muted-foreground">{aciklama}</p>
       </div>
       {eylem}

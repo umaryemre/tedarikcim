@@ -14,7 +14,7 @@ export async function AskiUyarisi() {
   }
   if (!oturum?.aski) return null;
   return (
-    <div role="alert" className="mb-6 flex gap-2 rounded-lg border border-destructive p-4">
+    <div role="alert" className="mb-10 flex gap-2 rounded-lg border border-destructive bg-destructive-zemin p-4">
       <Ban aria-hidden className="mt-0.5 size-5 shrink-0 text-destructive" />
       <div className="flex min-w-0 flex-col gap-1">
         <p>

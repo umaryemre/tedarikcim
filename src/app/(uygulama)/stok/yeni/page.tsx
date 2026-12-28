@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Ürün ekle" };
 
 export default function YeniUrunSayfasi() {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="Ürün ekle">
         Eklenen ürün katalogda herkese görünür. Dilediğinizde düzenleyebilir ya da
         kaldırabilirsiniz.

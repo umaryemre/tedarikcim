@@ -163,11 +163,11 @@ export function KarsilastirmaTablosu(tablo: TabloProps) {
   const alanlar = sutunlar(kapsam.adet);
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-lg border lg:block">
+      <div className="hidden overflow-x-auto rounded-lg border bg-card lg:block">
         <table className="w-full text-sm">
           <caption className="sr-only">{kapsam.ad} için teklifler</caption>
           <thead>
-            <tr className="border-b bg-muted text-muted-foreground">
+            <tr className="koyu-zemin">
               <th scope="col" className="p-3 text-left font-medium">
                 Firma
               </th>

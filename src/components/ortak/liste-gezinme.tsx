@@ -9,8 +9,8 @@ export function Sekme({ ad, yol, etkin }: { ad: string; yol: string; etkin: bool
       href={yol}
       aria-current={etkin ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-md border px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-        etkin && "border-primary text-primary underline underline-offset-4",
+        "inline-flex min-h-11 items-center rounded-md border bg-card px-4 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+        etkin && "border-primary bg-primary-zemin text-primary hover:bg-primary-zemin",
       )}
     >
       {ad}

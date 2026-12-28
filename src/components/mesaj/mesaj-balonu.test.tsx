@@ -13,9 +13,9 @@ describe("MesajBalonu", () => {
       <MesajBalonu benim={false} gonderen="Usta A.Ş." icerik="Merhaba" zaman={ZAMAN} />,
     );
     expect(benim).toContain("justify-end");
-    expect(benim).toContain("bg-accent");
+    expect(benim).toContain("bg-primary-zemin");
     expect(karsi).toContain("justify-start");
-    expect(karsi).not.toContain("bg-accent");
+    expect(karsi).not.toContain("bg-primary-zemin");
     expect(karsi).toContain("Usta A.Ş.");
   });
 

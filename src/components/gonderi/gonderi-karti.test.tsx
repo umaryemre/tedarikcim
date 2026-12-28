@@ -20,7 +20,7 @@ const ciz = (ek = {}) => renderToStaticMarkup(<GonderiKarti gonderi={{ ...GONDER
 
 describe("GonderiKarti", () => {
   it("tür, adet, kategori, firma, rozet ve tarihi gösterir", () => {
-    const html = ciz();
+    const metni = ciz().replace(/<[^>]+>/g, "");
     for (const metin of [
       "Üretim talebi",
       "12.500 adet",
@@ -29,7 +29,7 @@ describe("GonderiKarti", () => {
       "Doğrulanmış",
       "14 Aralık 2026",
     ]) {
-      expect(html).toContain(metin);
+      expect(metni).toContain(metin);
     }
   });
 
@@ -38,7 +38,7 @@ describe("GonderiKarti", () => {
   });
 
   it("görselsiz kart aynı alanı simgeyle doldurur", () => {
-    const alan = /size-20[^"]*sm:size-32/;
+    const alan = /aspect-3\/2/;
     expect(ciz()).toMatch(alan);
     expect(ciz()).not.toContain("<img");
     expect(ciz({ kapak: "/kapak.jpg" })).toMatch(alan);

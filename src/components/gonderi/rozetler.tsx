@@ -11,13 +11,13 @@ export const TUR_SIMGESI = {
 
 /** İlan türü. Üç tür aynı kartı kullanır, yalnızca bu etiketle ayrışır. */
 export function GonderiTuruRozeti({ tur }: { tur: GonderiTuru }) {
-  return <Rozet simge={TUR_SIMGESI[tur]}>{GONDERI_TURU_ETIKETI[tur]}</Rozet>;
+  return <Rozet simge={TUR_SIMGESI[tur]} className="bg-foreground text-card">{GONDERI_TURU_ETIKETI[tur]}</Rozet>;
 }
 
 const DURUM_GORUNUMU = {
-  yayinda: { simge: CircleCheck, renk: "border-success text-success" },
-  kapandi: { simge: CircleX, renk: "border-warning text-warning" },
-  kaldirildi: { simge: Ban, renk: "border-destructive text-destructive" },
+  yayinda: { simge: CircleCheck, renk: "bg-success-zemin text-success" },
+  kapandi: { simge: CircleX, renk: "bg-warning-zemin text-warning" },
+  kaldirildi: { simge: Ban, renk: "bg-destructive-zemin text-destructive" },
 };
 
 export function GonderiDurumuRozeti({ durum }: { durum: GonderiDurumu }) {

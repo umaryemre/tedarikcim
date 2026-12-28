@@ -75,7 +75,7 @@ async function Icerik({ searchParams }: Pick<PageProps<"/yonetim/islem-kaydi">, 
 
 function Filtre({ filtre, suzuluyor }: { filtre: KayitFiltresi; suzuluyor: boolean }) {
   return (
-    <Form action={YOL} role="search" className="flex flex-col gap-4 rounded-lg border p-4">
+    <Form action={YOL} role="search" className="flex flex-col gap-4 rounded-lg border bg-card p-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex min-w-0 flex-col gap-2">
           <Label htmlFor="kayit-kisi">Yapan kişi ya da firması</Label>

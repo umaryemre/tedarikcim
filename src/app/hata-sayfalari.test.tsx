@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "geist" }) }));
+vi.mock("next/font/google", () => ({ Archivo: () => ({ variable: "archivo" }) }));
 vi.mock("./globals.css", () => ({}));
 
 const { default: Hata } = await import("./error");

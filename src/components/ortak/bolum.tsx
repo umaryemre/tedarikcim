@@ -13,12 +13,12 @@ export function Bolum({
   children: ReactNode;
 }) {
   return (
-    <Card className="shadow-none">
-      <CardHeader className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{baslik}</h2>
+    <Card className="gap-4 py-5 shadow-none">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-2 px-5">
+        <h2 className="text-lg font-bold">{baslik}</h2>
         {ek}
       </CardHeader>
-      <CardContent className="flex flex-col gap-4">{children}</CardContent>
+      <CardContent className="flex flex-col gap-4 px-5">{children}</CardContent>
     </Card>
   );
 }

@@ -121,7 +121,7 @@ export function IslemFormu({
   }
 
   const basari = sonuc?.tamam && !tarayiciHatalari && !bekliyor && (
-    <p role="status" className="flex gap-2 rounded-lg border p-4">
+    <p role="status" className="flex gap-2 rounded-lg border border-success bg-success-zemin p-4">
       <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-success" />
       {sonuc.veri}
     </p>
@@ -140,7 +140,7 @@ export function IslemFormu({
       >
         {children}
         {genelHata && !bekliyor && (
-          <p role="alert" className="flex gap-2 text-destructive">
+          <p role="alert" className="flex gap-2 rounded-lg border border-destructive bg-destructive-zemin p-4 text-destructive">
             <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
             {genelHata}
           </p>

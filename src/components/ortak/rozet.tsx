@@ -14,7 +14,7 @@ export function Rozet({
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-md border px-2 py-1 text-sm font-medium",
+        "inline-flex w-fit items-center gap-1 rounded-sm bg-muted px-2 py-1 text-sm font-medium",
         className,
       )}
     >

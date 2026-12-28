@@ -4,7 +4,7 @@ import { kademeAraliklari, type Kademe } from "@/lib/stok/kurallar";
 /** Adet aralıkları ve birim fiyatları. */
 export function FiyatTablosu({ kademeler, birim }: { kademeler: readonly Kademe[]; birim: string }) {
   return (
-    <table className="w-full max-w-md text-right tabular-nums">
+    <table className="w-full text-right tabular-nums">
       <caption className="sr-only">Adede göre birim fiyat</caption>
       <thead>
         <tr className="border-b text-sm text-muted-foreground">
@@ -26,7 +26,7 @@ export function FiyatTablosu({ kademeler, birim }: { kademeler: readonly Kademe[
                   ? sayiYaz(enAz)
                   : `${sayiYaz(enAz)} – ${sayiYaz(enCok)}`}
             </th>
-            <td className="py-2 whitespace-nowrap">{paraYaz(birimFiyatKurus)}</td>
+            <td className="py-2 font-semibold whitespace-nowrap">{paraYaz(birimFiyatKurus)}</td>
           </tr>
         ))}
       </tbody>

@@ -49,7 +49,7 @@ async function Icerik({ searchParams }: Pick<PageProps<"/yonetim/kullanicilar">,
         key={kullanicilarAdresi(filtre)}
         action={YOL}
         role="search"
-        className="flex flex-col gap-2 rounded-lg border p-4"
+        className="flex flex-col gap-2 rounded-lg border bg-card p-4"
       >
         <Label htmlFor="kullanici-ara">Ad ya da firma adı</Label>
         <div className="flex gap-2">

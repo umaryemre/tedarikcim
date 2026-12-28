@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: "Firma doğrulama" };
 
 export default function DogrulamaSayfasi() {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="Firma doğrulama">
         Vergi levhanızı yönetici inceler. Onaylanınca firmanızın yanında “Doğrulanmış” rozeti
         görünür.

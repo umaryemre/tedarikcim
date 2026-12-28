@@ -1,8 +1,7 @@
+import { MapPin } from "lucide-react";
 import { OneriNedeni, OneriRozeti } from "@/components/ai/oneri-rozeti";
 import { DogrulanmisRozeti } from "@/components/ortak/dogrulanmis-rozeti";
-import { IZGARA, ListeKarti } from "@/components/ortak/liste-karti";
-import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { IZGARA, KartAltligi, KartIskeleti, ListeKarti } from "@/components/ortak/liste-karti";
 import { sayiYaz, tarihYaz } from "@/lib/bicim";
 import type { KartGonderisi } from "@/lib/gonderi/sorgular";
 import {
@@ -13,15 +12,28 @@ import {
 } from "./rozetler";
 
 /** Akıştaki ilan. `neden` verilirse kart "Öneri" etiketi ve öneri nedeniyle çizilir. */
-export function GonderiKarti({ gonderi, neden }: { gonderi: KartGonderisi; neden?: string }) {
+export function GonderiKarti({
+  gonderi,
+  neden,
+  oncelikli,
+  baslikEtiketi,
+}: {
+  gonderi: KartGonderisi;
+  neden?: string;
+  oncelikli?: boolean;
+  baslikEtiketi?: "h2" | "h3";
+}) {
   const { id, tur, baslik, adet, sehir, gorunurluk, durum, olusturulma, kategori, firma, kapak } =
     gonderi;
   return (
     <ListeKarti
       gorsel={kapak}
       simge={TUR_SIMGESI[tur]}
+      ust={kategori?.ad ?? "Kategorisiz"}
       baslik={baslik}
       yol={`/gonderi/${id}`}
+      oncelikli={oncelikli}
+      baslikEtiketi={baslikEtiketi}
       rozetler={
         <>
           {neden && <OneriRozeti />}
@@ -31,17 +43,20 @@ export function GonderiKarti({ gonderi, neden }: { gonderi: KartGonderisi; neden
         </>
       }
     >
+      <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <span>
+          <span className="text-xl font-bold tabular-nums">{sayiYaz(adet)}</span> adet
+        </span>
+        <span className="flex items-center gap-1 self-center wrap-anywhere">
+          <MapPin aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          {sehir}
+        </span>
+      </p>
       {neden && <OneriNedeni>{neden}</OneriNedeni>}
-      <p className="wrap-anywhere">
-        {sayiYaz(adet)} adet · {kategori?.ad ?? "Kategorisiz"} · {sehir}
-      </p>
-      <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
-        <span className="wrap-anywhere">{firma?.ad ?? "Firma bilgisi eklenmemiş"}</span>
-        {firma?.dogrulandi && <DogrulanmisRozeti />}
-      </div>
-      <p className="text-sm text-muted-foreground">
+      <KartAltligi firma={firma?.ad}>
         <time dateTime={olusturulma}>{tarihYaz(olusturulma)}</time>
-      </p>
+        {firma?.dogrulandi && <DogrulanmisRozeti />}
+      </KartAltligi>
     </ListeKarti>
   );
 }
@@ -49,16 +64,23 @@ export function GonderiKarti({ gonderi, neden }: { gonderi: KartGonderisi; neden
 export function GonderiListesi({
   gonderiler,
   nedenler,
+  baslikEtiketi,
 }: {
   gonderiler: readonly KartGonderisi[];
   /** Öneri listesinde ilan kimliğine göre öneri nedeni. */
   nedenler?: ReadonlyMap<string, string>;
+  baslikEtiketi?: "h2" | "h3";
 }) {
   return (
     <ul className={IZGARA}>
-      {gonderiler.map((gonderi) => (
+      {gonderiler.map((gonderi, sira) => (
         <li key={gonderi.id} className="min-w-0">
-          <GonderiKarti gonderi={gonderi} neden={nedenler?.get(gonderi.id)} />
+          <GonderiKarti
+            gonderi={gonderi}
+            neden={nedenler?.get(gonderi.id)}
+            oncelikli={sira === 0 && baslikEtiketi !== "h3"}
+            baslikEtiketi={baslikEtiketi}
+          />
         </li>
       ))}
     </ul>
@@ -78,18 +100,7 @@ export function GonderiListesiIskeleti({
       <span className="sr-only">{etiket}</span>
       <div aria-hidden className={IZGARA}>
         {Array.from({ length: kart }, (_, sira) => (
-          <Card key={sira} className="py-4 shadow-none">
-            <CardContent className="flex gap-4 px-4">
-              <Skeleton className="size-20 shrink-0 sm:size-32" />
-              <div className="flex flex-1 flex-col gap-2">
-                <Skeleton className="h-8 w-32" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-8 w-1/2" />
-                <Skeleton className="h-4 w-24" />
-              </div>
-            </CardContent>
-          </Card>
+          <KartIskeleti key={sira} />
         ))}
       </div>
     </div>

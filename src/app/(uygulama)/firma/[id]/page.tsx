@@ -32,7 +32,7 @@ async function Icerik({ params, searchParams }: Ozellikler) {
   if (!firma) notFound();
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <div className="flex flex-col items-start gap-3">
         <SayfaBasligi baslik={firma.ad}>
           {[firma.ilce, firma.sehir].filter(Boolean).join(", ")}
@@ -97,11 +97,11 @@ async function Yorumlar({ firma, imlec: ham }: { firma: FirmaProfili; imlec: unk
   const yol = `/firma/${firma.id}`;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Verilen puanlar ve yorumlar</h2>
+      <h2 className="text-xl font-bold">Verilen puanlar ve yorumlar</h2>
       {puanlar.length > 0 ? (
         <ul className="flex flex-col gap-4">
           {puanlar.map((puan) => (
-            <li key={puan.id} className="rounded-lg border p-4">
+            <li key={puan.id} className="rounded-lg border bg-card p-4">
               <PuanKaydi puan={puan} />
             </li>
           ))}

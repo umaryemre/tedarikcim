@@ -60,14 +60,14 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
   const enAz = enAzSiparis(kademeler);
 
   return (
-    <article className="flex max-w-3xl flex-col gap-6">
+    <article className="flex flex-col gap-6">
       {ileti && <SonucIletisi>{ileti}</SonucIletisi>}
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           <StokRozeti stokAdedi={stok_adedi} />
           {!aktif && <KatalogDisiRozeti />}
         </div>
-        <h1 className="text-2xl font-semibold text-balance wrap-anywhere">{ad}</h1>
+        <h1 className="text-3xl font-bold text-balance wrap-anywhere">{ad}</h1>
         <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <span className="wrap-anywhere">
             {firma ? (
@@ -83,7 +83,7 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
       </header>
 
       {kaldirildi && (
-        <p className="flex gap-2 rounded-lg border bg-muted p-4">
+        <p className="flex gap-2 rounded-lg border border-warning bg-warning-zemin p-4">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-warning" />
           <span>
             <strong className="font-semibold">Bu ürün yönetici tarafından kaldırıldı.</strong> Katalogda
@@ -97,67 +97,74 @@ async function Icerik({ params, searchParams }: Pick<Ozellikler, "params" | "sea
         </p>
       )}
 
-      {sahibi && !kaldirildi && (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <Button asChild variant="outline">
-            <Link href={`/stok/${id}/duzenle`}>Düzenle</Link>
-          </Button>
-          <UrunDurumuDugmesi urunId={id} aktif={aktif} />
+      {/* Telefonda sıra: fotoğraf, fiyat, bilgiler. Geniş ekranda fiyat ve bilgiler sağdadır. */}
+      <div className="grid gap-6 lg:grid-cols-5 lg:items-start">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
+          {gorsel && (
+            <div className="relative aspect-3/2 overflow-hidden rounded-xl bg-secondary">
+              <Image
+                src={gorsel}
+                alt={ad}
+                fill
+                preload
+                sizes="(min-width: 1152px) 728px, (min-width: 1024px) 66vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
+
+          {urun.aciklama && (
+            <Bolum baslik="Açıklama">
+              <p className="whitespace-pre-line wrap-anywhere">{urun.aciklama}</p>
+            </Bolum>
+          )}
+
         </div>
-      )}
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          <Bolum baslik="Fiyat">
+            {kademeler.length > 0 ? (
+              <div className="flex flex-col gap-6">
+                <FiyatTablosu kademeler={kademeler} birim={birim} />
+                <FiyatHesaplayici kademeler={kademeler} birim={birim} stokAdedi={stok_adedi} />
+              </div>
+            ) : (
+              <p>{sahibi ? "Fiyat girilmemiş. Ürünü düzenleyip fiyat ekleyin." : "Fiyat girilmemiş."}</p>
+            )}
+          </Bolum>
 
-      {gorsel && (
-        <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted">
-          <Image
-            src={gorsel}
-            alt={ad}
-            fill
-            preload
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="object-contain"
-          />
+          <Bolum baslik="Ürün bilgileri">
+            <dl className="grid grid-cols-2 gap-4">
+              <Bilgi ad="Stok adedi">
+                {sayiYaz(stok_adedi)} {birim}
+              </Bilgi>
+              <Bilgi ad="En az sipariş">{enAz === null ? "Belirtilmemiş" : `${sayiYaz(enAz)} ${birim}`}</Bilgi>
+              <Bilgi ad="Birim">{birim}</Bilgi>
+              <Bilgi ad="Kategori">{urun.kategori?.ad ?? "Kategorisiz"}</Bilgi>
+            </dl>
+          </Bolum>
+
+          {sahibi && !kaldirildi && (
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <Button asChild variant="outline">
+                <Link href={`/stok/${id}/duzenle`}>Düzenle</Link>
+              </Button>
+              <UrunDurumuDugmesi urunId={id} aktif={aktif} />
+            </div>
+          )}
+
+          {firma && (
+            <Button asChild variant="outline" className="sm:w-fit">
+              <Link href={`/stok?firma=${firma.id}`}>Toptancının bütün ürünleri</Link>
+            </Button>
+          )}
+
+          {yonetici && !kaldirildi && (
+            <Bolum baslik="Yönetici kararı">
+              <UrunKaldirmaFormu urunId={id} />
+            </Bolum>
+          )}
         </div>
-      )}
-
-      <Bolum baslik="Ürün bilgileri">
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Bilgi ad="Stok adedi">
-            {sayiYaz(stok_adedi)} {birim}
-          </Bilgi>
-          <Bilgi ad="En az sipariş">{enAz === null ? "Belirtilmemiş" : `${sayiYaz(enAz)} ${birim}`}</Bilgi>
-          <Bilgi ad="Birim">{birim}</Bilgi>
-          <Bilgi ad="Kategori">{urun.kategori?.ad ?? "Kategorisiz"}</Bilgi>
-        </dl>
-      </Bolum>
-
-      <Bolum baslik="Fiyat">
-        {kademeler.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2">
-            <FiyatTablosu kademeler={kademeler} birim={birim} />
-            <FiyatHesaplayici kademeler={kademeler} birim={birim} stokAdedi={stok_adedi} />
-          </div>
-        ) : (
-          <p>{sahibi ? "Fiyat girilmemiş. Ürünü düzenleyip fiyat ekleyin." : "Fiyat girilmemiş."}</p>
-        )}
-      </Bolum>
-
-      {urun.aciklama && (
-        <Bolum baslik="Açıklama">
-          <p className="whitespace-pre-line wrap-anywhere">{urun.aciklama}</p>
-        </Bolum>
-      )}
-
-      {firma && (
-        <Button asChild variant="outline" className="sm:w-fit">
-          <Link href={`/stok?firma=${firma.id}`}>Toptancının bütün ürünleri</Link>
-        </Button>
-      )}
-
-      {yonetici && !kaldirildi && (
-        <Bolum baslik="Yönetici kararı">
-          <UrunKaldirmaFormu urunId={id} />
-        </Bolum>
-      )}
+      </div>
     </article>
   );
 }

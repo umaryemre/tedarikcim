@@ -108,7 +108,7 @@ export function UzunMetinAlani({
 
 /** Açılır listenin görünümü; form dışındaki filtre de kullanır. */
 export const SECIM_SINIFI =
-  "h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive";
+  "h-11 w-full rounded-md border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive";
 
 export function SecimAlani({
   ad,
@@ -178,7 +178,7 @@ export function SecenekGrubu({
         {secenekler.map((secenek) => (
           <label
             key={secenek.deger}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 has-checked:border-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-card px-3 py-2 has-checked:border-primary has-checked:bg-primary-zemin has-focus-visible:ring-2 has-focus-visible:ring-ring"
           >
             <input
               type={tekli ? "radio" : "checkbox"}

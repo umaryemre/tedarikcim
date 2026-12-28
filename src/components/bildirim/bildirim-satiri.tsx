@@ -19,7 +19,7 @@ export function BildirimSatiri({ bildirim }: { bildirim: ListedekiBildirim }) {
         type="submit"
         disabled={bekliyor}
         className={cn(
-          "flex w-full cursor-pointer flex-col gap-1 rounded-lg border p-4 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+          "flex w-full cursor-pointer flex-col gap-1 rounded-lg border bg-card p-4 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
           !okundu && "border-primary",
         )}
       >

@@ -21,11 +21,11 @@ export function YonetimTablosu<T extends { id: string }>({
 }) {
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-lg border md:block">
+      <div className="hidden overflow-x-auto rounded-lg border bg-card md:block">
         <table className="w-full text-sm">
           <caption className="sr-only">{aciklama}</caption>
           <thead>
-            <tr className="border-b bg-muted text-muted-foreground">
+            <tr className="koyu-zemin">
               {[baslik, ...sutunlar].map(({ ad }) => (
                 <th key={ad} scope="col" className="p-3 text-left font-medium">
                   {ad}

@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "İlan aç" };
 
 export default function YeniGonderiSayfasi() {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <SayfaBasligi baslik="İlan aç">
         Yayınlanan ilan akışta görünür. Dilediğinizde düzenleyebilir ya da kapatabilirsiniz.
       </SayfaBasligi>

@@ -18,7 +18,7 @@ type Ozellikler = PageProps<"/tekliflerim/[id]/duzenle">;
 
 export default function TeklifDuzenleSayfasi({ params }: Ozellikler) {
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <Suspense fallback={<Yukleniyor satir={5} />}>
         <Icerik params={params} />
       </Suspense>

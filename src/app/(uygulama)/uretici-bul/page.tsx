@@ -50,7 +50,7 @@ async function Icerik({ searchParams }: Pick<Ozellikler, "searchParams">) {
         action={URETICI_BUL}
         role="search"
         aria-label="Üretici ve toptancı ara"
-        className="flex flex-col gap-2 rounded-lg border p-4"
+        className="flex flex-col gap-2 rounded-lg border bg-card p-4"
       >
         <Label htmlFor="ara">Bunu üreten ya da benzerini satan var mı?</Label>
         <div className="flex flex-col gap-2 sm:flex-row">
